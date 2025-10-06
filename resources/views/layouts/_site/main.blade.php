@@ -88,7 +88,7 @@
     <script type="text/javascript" src="{{ url('site/assets/js/subscription.js') }}"></script>
     <script type="text/javascript" src="{{ url('site/assets/js/comments.js') }}"></script>
     {{-- Link do Jquery Google CDN --}}
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    {{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> --}}
 </body>
 
 </html>
