@@ -6,11 +6,11 @@
         <div class="widget">
             <div class="th-widget-about">
                 <div class="about-logo">
-                    <a href="home-newspaper.html">
-                        <img class="light-img" src="assets/img/3-Photoroom.png" alt="Tnews">
+                    <a href="/">
+                        <img class="light-img" src="{{ url('site/assets/img/3-Photoroom.png') }}" alt="Tnews">
                     </a>
-                    <a href="home-newspaper.html">
-                        <img class="dark-img" src="assets/img/1-Photoroom.png" alt="Tnews">
+                    <a href="/">
+                        <img class="dark-img" src="{{ url('site/assets/img/1-Photoroom.png') }}" alt="Tnews">
                     </a>
                 </div>
                 <p class="about-text">As revistas abrangem uma ampla gama de assuntos, incluindo, entre

@@ -193,9 +193,9 @@
         </div>
     </section>
     {{-- Fim das Noticia de Hoje --}}
+
     {{-- =================== Video de exposição ==================== --}}
-    <section id="video-section" class="bg-fixed dark-theme"
-        data-bg-src="{{ url('site/assets/img/blog/blog_full_1.jpg') }}" data-overlay="black" data-opacity="7">
+    <section id="video-section" class="bg-fixed dark-theme" data-overlay="black" data-opacity="7">
         <div class="container-fluid px-0">
             <div class="row justify-content-center gx-0">
                 @isset($videos)
@@ -281,8 +281,7 @@
                                     @endif
                                 @endforeach
                                 <h3 class="box-title-20">
-                                    <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $newspolicy]) }}">
+                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $newspolicy]) }}">
                                         {{ Str::limit($newspolicy->title, 45) }}
                                     </a>
                                 </h3>
@@ -313,8 +312,7 @@
                                     @endif
                                 @endforeach
                                 <h3 class="box-title-20">
-                                    <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $newsculture]) }}">
+                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $newsculture]) }}">
                                         {{ Str::limit($newsculture->title, 45) }}
                                     </a>
                                 </h3>
@@ -547,7 +545,8 @@
                                 <div class="mb-4">
                                     <img src="{{ url('site/assets/img/bg/newsletter_img_2.png') }}" alt="Icon">
                                 </div>
-                                <h3 class="box-title-24 mb-20">Subscreve-se para receberes as atualizações das notícia em dastaque direitamente no seu email.</h3>
+                                <h3 class="box-title-24 mb-20">Subscreve-se para receberes as atualizações das notícia em
+                                    dastaque direitamente no seu email.</h3>
                                 {{-- <form id="subscribeForm" class="newsletter-form"
                                     data-action="{{ route('subscribe.store') }}">
                                     @csrf

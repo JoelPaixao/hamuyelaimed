@@ -105,22 +105,17 @@
                         <div class="widget widget_categories">
                             <h3 class="widget_title">Categorias</h3>
                             <ul>
-                                <li><a data-bg-src="assets/img/bg/category_bg_1_1.jpg"
-                                        href="{{ route('site.policy') }}">Políticas</a></li>
-                                <li><a data-bg-src="assets/img/bg/category_bg_1_2.jpg"
-                                        href="{{ route('site.society') }}">Sociedades</a>
+                                <li><a href="{{ route('site.policy') }}">Políticas</a></li>
+                                <li><a href="{{ route('site.society') }}">Sociedades</a>
                                 </li>
-                                <li><a data-bg-src="assets/img/bg/category_bg_1_3.jpg"
-                                        href="{{ route('site.economic') }}">Economia
+                                <li><a href="{{ route('site.economic') }}">Economia
                                         &
                                         Negócios</a>
                                 </li>
-                                <li><a data-bg-src="assets/img/bg/category_bg_1_4.jpg"
-                                        href="{{ route('site.culture') }}">Artes &
+                                <li><a href="{{ route('site.culture') }}">Artes &
                                         Culturas</a>
                                 </li>
-                                <li><a data-bg-src="assets/img/bg/category_bg_1_5.jpg"
-                                        href="{{ route('site.tech') }}">Ciências
+                                <li><a href="{{ route('site.tech') }}">Ciências
                                         Tecnologia</a>
                                 </li>
                                 {{-- <li><a data-bg-src="assets/img/bg/category_bg_1_6.jpg" href="blog.html">Entretenimento</a>
