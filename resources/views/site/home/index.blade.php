@@ -282,7 +282,9 @@
                                 @endforeach
                                 <h3 class="box-title-20">
                                     <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $newspolicy]) }}">{{ Str::limit($newspolicy->title, 50) }}</a>
+                                        href="{{ route('site.newsView', ['news' => $newspolicy]) }}">
+                                        {{ Str::limit($newspolicy->title, 45) }}
+                                    </a>
                                 </h3>
                                 <div class="blog-meta">
                                     <a href="blog.html">
@@ -312,7 +314,9 @@
                                 @endforeach
                                 <h3 class="box-title-20">
                                     <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $newsculture]) }}">{{ Str::limit($newsculture->title, 50) }}</a>
+                                        href="{{ route('site.newsView', ['news' => $newsculture]) }}">
+                                        {{ Str::limit($newsculture->title, 45) }}
+                                    </a>
                                 </h3>
                                 <div class="blog-meta">
                                     <a href="blog.html">
@@ -330,7 +334,7 @@
                 @foreach ($newsSports as $newssport)
                     <div class="col-xl-4 col-md-6 filter-item cat3">
                         <div class="blog-style2">
-                            <div class="blog-img img-big">
+                            <div class="blog-img img-big img-allnews">
                                 <img src="{{ asset('img/news/' . $newssport->image) }}" alt="blog image">
                             </div>
                             <div class="blog-content">
@@ -342,7 +346,9 @@
                                 @endforeach
                                 <h3 class="box-title-20">
                                     <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $newssport->id]) }}">{{ Str::limit($newssport->title, 50) }}</a>
+                                        href="{{ route('site.newsView', ['news' => $newssport->id]) }}">
+                                        {{ Str::limit($newssport->title, 45) }}
+                                    </a>
                                 </h3>
                                 <div class="blog-meta">
                                     <a href="blog.html">
