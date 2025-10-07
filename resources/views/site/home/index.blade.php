@@ -53,6 +53,7 @@
         {{-- Fim de Carrossel de Imagem --}}
     </div>
     {{-- Fim de Sessão dos noticias da categoria Politica com mais destaque e as mais recentes --}}
+    
     <!-- ==================== noticias por categoria  ==================== -->
     <div class="space-top">
         <div class="container">
