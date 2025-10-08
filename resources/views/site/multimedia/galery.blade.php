@@ -102,98 +102,36 @@
                                 <button type="submit"><i class="far fa-search"></i></button>
                             </form>
                         </div>
-                        <div class="widget widget_categories">
-                            <h3 class="widget_title">Categorias</h3>
-                            <ul>
-                                <li><a href="{{ route('site.policy') }}">Políticas</a></li>
-                                <li><a href="{{ route('site.society') }}">Sociedades</a>
-                                </li>
-                                <li><a href="{{ route('site.economic') }}">Economia
-                                        &
-                                        Negócios</a>
-                                </li>
-                                <li><a href="{{ route('site.culture') }}">Artes &
-                                        Culturas</a>
-                                </li>
-                                <li><a href="{{ route('site.tech') }}">Ciências
-                                        Tecnologia</a>
-                                </li>
-                                {{-- <li><a data-bg-src="assets/img/bg/category_bg_1_6.jpg" href="blog.html">Entretenimento</a>
-                                </li> --}}
-                            </ul>
-                        </div>
+
+                        {{-- Sessão de categorias --}}
+
+                        @include('layouts._site.categoryPages')
+
+                        {{-- Fim de Sessão de categorias --}}
+
                         {{-- Sessão dos Posts Recentes --}}
 
-                        <div class="widget">
-                            <h3 class="widget_title">Posts Recentes</h3>
-                            @forelse ($RecentPost as $recents)
-                                <div class="recent-post-wrap">
-                                    <div class="recent-post">
-                                        <div class="media-img img-footer">
-                                            <a href="blog-details.html"><img
-                                                    src="{{ asset('img/news/' . $recents->image) }}"
-                                                    alt="Blog Image" /></a>
-                                        </div>
-                                        <div class="media-body">
-                                            <h4 class="post-title">
-                                                <a class="hover-line" id="modallink"
-                                                    href="blog-details.html">{{ $recents->title }}</a>
-                                            </h4>
-                                            <div class="recent-post-meta">
-                                                <a href="blog.html"><i
-                                                        class="fal fa-calendar-days"></i>{{ $recents->updated_at->format('d M, Y') }}</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @empty
-                        </div>
+                        @include('layouts._site.RecentPosts')
 
-                        <div class="col-12 text-center my-5">
-                            <p class="alert alert-warning fs-5 py-4 px-5">
-                                Nenhum post recente de momento.
-                            </p>
-                        </div>
-                        @endforelse
                         {{-- Fim de Sesssão dos Postes Recentes --}}
                         <br>
-                        {{-- Publicidades --}}
-                        @foreach ($ads as $ad)
-                            <div class="widget">
-                                <div class="widget-ads img-ads2">
-                                    <a href="{{ $ad->link }}">
-                                        <img class="w-100" src="{{ url('img/ads/' . $ad->image) }}" alt="ads" />
-                                    </a>
-                                </div>
-                            </div>
-                        @endforeach
-                        {{-- Fim das Publicidades --}}
-                        <div class="widget widget_tag_cloud">
-                            <h3 class="widget_title">Tags Populares</h3>
-                            <div class="tagcloud">
-                                <a href="{{ route('site.policy') }}">Politicas</a>
-                                <a href="{{ route('site.economic') }}">Economia</a>
-                                <a href="{{ route('site.tech') }}">Tecnologia</a>
-                                <a href="{{ route('site.society') }}">sociedade</a>
-                            </div>
-                        </div>
-                        {{-- Subscrição --}}
-                        @if (!request()->cookie('subscribed'))
-                            <div class="widget newsletter-widget3"
-                                data-bg-src="{{ url('site/assets/img/bg/line_bg_1.png') }}">
-                                <div class="mb-4">
-                                    <img src="{{ url('site/assets/img/bg/newsletter_img_2.png') }}" alt="Icon">
-                                </div>
-                                <h3 class="box-title-24 mb-20">Subscreve Agora</h3>
-                                <form id="subscribeForm" class="newsletter-form"
-                                    data-action="{{ route('subscribe.store') }}">
-                                    @csrf
-                                    @include('form._formSubscription.index')
-                                </form>
 
-                                <div id="subscribeMessage" class="mt-2"></div>
-                            </div>
-                        @endif
+                        {{-- Publicidades --}}
+
+                        @include('layouts._site.Ads')
+
+                        {{-- Fim das Publicidades --}}
+
+                        {{-- Tags Populares --}}
+
+                        @include('layouts._site.PopularTags')
+
+                        {{-- Fim das Tags Populares --}}
+
+                        {{-- Subscrição --}}
+
+                        @include('layouts._site.subscriptionInPages')
+
                         {{-- Fim de Subscrição --}}
                     </aside>
                 </div>

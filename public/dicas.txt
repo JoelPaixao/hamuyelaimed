@@ -68,8 +68,30 @@ codigo que preciso guardar
                                 </li>
                             </ul>
                         </div>
-                        <div class="widget">
-                            <h3 class="widget_title">Recent Posts</h3>
+<div class="widget">
+                            <h3 class="widget_title">Posts Recentes</h3>
+                            @forelse ($RecentPost as $recents)
+                                <div class="recent-post-wrap">
+                                    <div class="recent-post">
+                                        <div class="media-img img-footer">
+                                            <a href="{{ route('site.newsView', ['news' => $recents->id]) }}"><img
+                                                    src="{{ asset('img/news/' . $recents->image) }}"
+                                                    alt="Blog Image" /></a>
+                                        </div>
+                                        <div class="media-body">
+                                            <h4 class="post-title">
+                                                <a class="hover-line"
+                                                    href="{{ route('site.newsView', ['news' => $recents->id]) }}">{{ Str::limit($recents->title, 50) }}</a>
+                                            </h4>
+                                            <div class="recent-post-meta">
+                                                <a href="#"><i
+                                                        class="fal fa-calendar-days"></i>{{ $recents->updated_at->format('d M, Y') }}</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @empty
+                        </div>                            <h3 class="widget_title">Recent Posts</h3>
                             <div class="recent-post-wrap">
                                 <div class="recent-post">
                                     <div class="media-img"><a href="blog-details.html"><img
@@ -114,8 +136,30 @@ codigo que preciso guardar
                                 </div>
                             </div>
                         </div>
-                        <div class="widget">
-                            <div class="widget-ads"><a
+<div class="widget">
+                            <h3 class="widget_title">Posts Recentes</h3>
+                            @forelse ($RecentPost as $recents)
+                                <div class="recent-post-wrap">
+                                    <div class="recent-post">
+                                        <div class="media-img img-footer">
+                                            <a href="{{ route('site.newsView', ['news' => $recents->id]) }}"><img
+                                                    src="{{ asset('img/news/' . $recents->image) }}"
+                                                    alt="Blog Image" /></a>
+                                        </div>
+                                        <div class="media-body">
+                                            <h4 class="post-title">
+                                                <a class="hover-line"
+                                                    href="{{ route('site.newsView', ['news' => $recents->id]) }}">{{ Str::limit($recents->title, 50) }}</a>
+                                            </h4>
+                                            <div class="recent-post-meta">
+                                                <a href="#"><i
+                                                        class="fal fa-calendar-days"></i>{{ $recents->updated_at->format('d M, Y') }}</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @empty
+                        </div>                            <div class="widget-ads"><a
                                     href="../../../../themeforest.net/user/themeholy/portfolio.html"><img class="w-100"
                                         src="assets/img/ads/siderbar_formAds_1.jpg" alt="ads"></a></div>
                         </div>
