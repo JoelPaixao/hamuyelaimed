@@ -53,6 +53,7 @@
         {{-- Fim de Carrossel de Imagem --}}
     </div>
     {{-- Fim de Sessão dos noticias da categoria Politica com mais destaque e as mais recentes --}}
+    
     <!-- ==================== noticias por categoria  ==================== -->
     <div class="space-top">
         <div class="container">
@@ -193,9 +194,9 @@
         </div>
     </section>
     {{-- Fim das Noticia de Hoje --}}
+
     {{-- =================== Video de exposição ==================== --}}
-    <section id="video-section" class="bg-fixed dark-theme"
-        data-bg-src="{{ url('site/assets/img/blog/blog_full_1.jpg') }}" data-overlay="black" data-opacity="7">
+    <section id="video-section" class="bg-fixed dark-theme" data-overlay="black" data-opacity="7">
         <div class="container-fluid px-0">
             <div class="row justify-content-center gx-0">
                 @isset($videos)
@@ -281,8 +282,9 @@
                                     @endif
                                 @endforeach
                                 <h3 class="box-title-20">
-                                    <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $newspolicy]) }}">{{ Str::limit($newspolicy->title, 50) }}</a>
+                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $newspolicy]) }}">
+                                        {{ Str::limit($newspolicy->title, 45) }}
+                                    </a>
                                 </h3>
                                 <div class="blog-meta">
                                     <a href="blog.html">
@@ -311,8 +313,9 @@
                                     @endif
                                 @endforeach
                                 <h3 class="box-title-20">
-                                    <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $newsculture]) }}">{{ Str::limit($newsculture->title, 50) }}</a>
+                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $newsculture]) }}">
+                                        {{ Str::limit($newsculture->title, 45) }}
+                                    </a>
                                 </h3>
                                 <div class="blog-meta">
                                     <a href="blog.html">
@@ -330,7 +333,7 @@
                 @foreach ($newsSports as $newssport)
                     <div class="col-xl-4 col-md-6 filter-item cat3">
                         <div class="blog-style2">
-                            <div class="blog-img img-big">
+                            <div class="blog-img img-big img-allnews">
                                 <img src="{{ asset('img/news/' . $newssport->image) }}" alt="blog image">
                             </div>
                             <div class="blog-content">
@@ -342,7 +345,9 @@
                                 @endforeach
                                 <h3 class="box-title-20">
                                     <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $newssport->id]) }}">{{ Str::limit($newssport->title, 50) }}</a>
+                                        href="{{ route('site.newsView', ['news' => $newssport->id]) }}">
+                                        {{ Str::limit($newssport->title, 45) }}
+                                    </a>
                                 </h3>
                                 <div class="blog-meta">
                                     <a href="blog.html">
@@ -541,7 +546,8 @@
                                 <div class="mb-4">
                                     <img src="{{ url('site/assets/img/bg/newsletter_img_2.png') }}" alt="Icon">
                                 </div>
-                                <h3 class="box-title-24 mb-20">Subscreve-se para receberes as atualizações das notícia em dastaque direitamente no seu email.</h3>
+                                <h3 class="box-title-24 mb-20">Subscreve-se para receberes as atualizações das notícia em
+                                    dastaque direitamente no seu email.</h3>
                                 {{-- <form id="subscribeForm" class="newsletter-form"
                                     data-action="{{ route('subscribe.store') }}">
                                     @csrf

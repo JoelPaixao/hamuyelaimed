@@ -1,17 +1,32 @@
-// JavaScript para controlar o vídeo do YouTube
 document.addEventListener("DOMContentLoaded", function () {
     const iframe = document.getElementById("video-frame");
     const videoSection = document.getElementById("video-section");
+    let playerReady = false;
 
-    // função para mandar "play" via API do YouTube
+    // Esperar até que o YouTube sinalize que está pronto
+    window.addEventListener("message", function (event) {
+        if (event.data && typeof event.data === "string" && event.data.indexOf("onReady") !== -1) {
+            playerReady = true;
+        }
+    });
+
+    function sendCommand(command) {
+        if (playerReady && iframe && iframe.contentWindow) {
+            iframe.contentWindow.postMessage(
+                JSON.stringify({ event: "command", func: command, args: [] }),
+                "*"
+            );
+        }
+    }
+
     function playVideo() {
-        iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
-    }
-    function pauseVideo() {
-        iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+        sendCommand("playVideo");
     }
 
-    // Detectar quando a seção está visível na tela
+    function pauseVideo() {
+        sendCommand("pauseVideo");
+    }
+
     const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -24,7 +39,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     observer.observe(videoSection);
 
-    // Play/pause ao passar o mouse
     videoSection.addEventListener("mouseenter", playVideo);
     videoSection.addEventListener("mouseleave", pauseVideo);
 });

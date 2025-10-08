@@ -259,9 +259,10 @@
                                                         <div class="comment-content email-alinhado">
                                                             <h3 class="name">
                                                                 @if ($reply->subscription)
-                                                                    {{ $reply->subscription->email }} <span class="commented-on">
-                                                                {{ $reply->created_at->diffForHumans() }}
-                                                            </span>
+                                                                    {{ $reply->subscription->email }} <span
+                                                                        class="commented-on">
+                                                                        {{ $reply->created_at->diffForHumans() }}
+                                                                    </span>
                                                                 @else
                                                                     Email não disponível
                                                                 @endif
@@ -356,38 +357,11 @@
                             <form class="search-form"><input type="text" placeholder="Enter Keyword"> <button
                                     type="submit"><i class="far fa-search"></i></button></form>
                         </div> --}}
-                        {{-- Sessão dos Posts Recentes --}}
-                        <div class="widget">
-                            <h3 class="widget_title">Posts Recentes</h3>
-                            @forelse ($RecentPost as $recents)
-                                <div class="recent-post-wrap">
-                                    <div class="recent-post">
-                                        <div class="media-img img-footer">
-                                            <a href="blog-details.html"><img
-                                                    src="{{ asset('img/news/' . $recents->image) }}"
-                                                    alt="Blog Image" /></a>
-                                        </div>
-                                        <div class="media-body">
-                                            <h4 class="post-title">
-                                                <a class="hover-line"
-                                                    href="blog-details.html">{{ Str::limit($recents->title, 50) }}</a>
-                                            </h4>
-                                            <div class="recent-post-meta">
-                                                <a href="blog.html"><i
-                                                        class="fal fa-calendar-days"></i>{{ $recents->updated_at->format('d M, Y') }}</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @empty
-                        </div>
 
-                        <div class="col-12 text-center my-5">
-                            <p class="alert alert-warning fs-5 py-4 px-5">
-                                Nenhum post recente de momento.
-                            </p>
-                        </div>
-                        @endforelse
+                        {{-- Sessão dos Posts Recentes --}}
+
+                        @include('layouts._site.RecentPosts')
+
                         {{-- Fim de Sesssão dos Postes Recentes --}}
                         <br>
                         @foreach ($ads as $ad)
@@ -405,22 +379,9 @@
                             </div>
                         </div>
                         {{-- Subscrição --}}
-                        @if (!request()->cookie('subscribed'))
-                            <div class="widget newsletter-widget3"
-                                data-bg-src="{{ url('site/assets/img/bg/line_bg_1.png') }}">
-                                <div class="mb-4">
-                                    <img src="{{ url('site/assets/img/bg/newsletter_img_2.png') }}" alt="Icon">
-                                </div>
-                                <h3 class="box-title-24 mb-20">Subscreve Agora</h3>
-                                <form id="subscribeForm" class="newsletter-form"
-                                    data-action="{{ route('subscribe.store') }}">
-                                    @csrf
-                                    @include('form._formSubscription.index')
-                                </form>
-
-                                <div id="subscribeMessage" class="mt-2"></div>
-                            </div>
-                        @endif
+                        {{-- Subscrição --}}
+                        @include('layouts._site.subscriptionInPages')
+                        {{-- Fim de Subscrição --}}
                         {{-- Fim de Subscrição --}}
                     </aside>
                 </div>
