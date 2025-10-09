@@ -76,19 +76,26 @@
         </svg>
     </div>
 
-    <script type="text/javascript" src="http://code.jquery.com/jquery-1.7.1.min.js"></script>
+
+    {{-- script para o modal flipbook --}}
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/turn.js@4/turn.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
-    {{-- <script type="text/javascript" src="{{ url('flipbook/assets/turn.min.js') }}"></script> --}}
-    <script type="text/javascript" src="{{ url('flipbook/assets/turn.js') }}"></script>
-    <script type="text/javascript" src="{{ url('flipbook/assets/script.js') }}"></script>
+
+    {{-- Link para a publication js --}}
+    <script type="text/javascript" src="{{ url('site/assets/js/publication.js') }}"></script>
+
     <script type="text/javascript" src="{{ url('site/assets/js/app.min.js') }}"></script>
     <script type="text/javascript" src="{{ url('site/assets/js/main.js') }}"></script>
+
+
+    {{-- Link para o video.js --}}
     <script type="text/javascript" src="{{ url('site/assets/js/video.js') }}"></script>
     {{-- Link para o modal de subscrição e para o processo de comentários --}}
     <script type="text/javascript" src="{{ url('site/assets/js/subscription.js') }}"></script>
     <script type="text/javascript" src="{{ url('site/assets/js/comments.js') }}"></script>
-    {{-- Link do Jquery Google CDN --}}
-    {{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> --}}
+
 </body>
 
 </html>

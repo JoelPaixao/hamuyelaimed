@@ -421,3 +421,43 @@
     border: 1px solid #eee;
     border-radius: 6px;
 }
+
+
+/* trabalhando no menu de publicação */
+
+/* flipbook styling */
+#book {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.flipbook {
+    margin: 0 auto;
+}
+
+.flipbook .page {
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    /* padding se quiseres margem entre conteúdo e borda
+  padding: 12px;
+  */
+}
+
+.flipbook .page.blank {
+    background: transparent;
+    box-shadow: none;
+}
+
+.flipbook .page.hard {
+    background: linear-gradient(180deg, #e6e6e6, #cfcfcf);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.flipbook .page canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
