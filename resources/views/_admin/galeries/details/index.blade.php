@@ -91,7 +91,7 @@
                                         <div
                                             class="flex-fill py-3 px-4 rounded-1 d-none d-sm-block border border-dashed border-gray-5">
                                             <h6 class="fs-15 fw-bolder">Descrição</h6>
-                                            <p class="fs-12 text-muted mb-0">{{ $galery->description }}</p>
+                                            <p class="fs-12 text-muted mb-0">{{ $galery->description ?? 'N/A'}}</p>
                                         </div>
                                     </div>
                                 </div>

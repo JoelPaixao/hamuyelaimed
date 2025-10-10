@@ -22,29 +22,24 @@
                                 <div class="filter-item col-xl-4 col-sm-6">
                                     <div class="blog-style1">
                                         <div class="blog-img img-size">
-                                            <a class="hover-line" id="modallink" data-bs-toggle="modal"
-                                                data-bs-target="#exampleModal">
-                                                <img @if ($publication->cover) src="{{ asset('img/publication/' . $publication->cover) }}"
-                                            @else
-                                                src="{{ asset('img/publication/pdfimg.png') }}" @endif
+                                            <a class="hover-line openModalBtn" data-bs-toggle="modal"
+                                                data-bs-target="#exampleModal" data-title="{{ $publication->title }}"
+                                                data-file="{{ asset('files/publication/' . $publication->file) }}">
+                                                <img src="{{ $publication->cover ? asset('img/publication/' . $publication->cover) : asset('img/publication/pdfimg.png') }}"
                                                     alt="blog image">
                                             </a>
                                         </div>
                                         <h3 class="box-title-20">
-                                            <a class="hover-line" id="modallink" data-bs-toggle="modal"
-                                                data-bs-target="#exampleModal">{{ $publication->title }}</a>
+                                            <a class="hover-line openModalBtn" data-bs-toggle="modal"
+                                                data-bs-target="#exampleModal" data-title="{{ $publication->title }}"
+                                                data-file="{{ asset('files/publication/' . $publication->file) }}">
+                                                {{ $publication->title }}
+                                            </a>
                                         </h3>
-                                        <div class="blog-meta">
-                                            @if ($publication->file && file_exists(public_path('files/publication/' . $publication->file)))
-                                                <a href="{{ asset('files/publication/' . $publication->file) }}" download>
-                                                    <i class="fas fa-file-pdf me-1"></i> Baixar PDF
-                                                </a>
-                                            @else
-                                                <span class="text-muted">Nenhum arquivo PDF disponível</span>
-                                            @endif
-                                            <a href="#"><i
-                                                    class="fal fa-calendar-days"></i>{{ $publication->updated_at->format('d M, Y') }}</a>
-                                        </div>
+                                        <a href="{{ asset('files/publication/' . $publication->file) }}"
+                                            class="btn btn-sm btn-light" download>
+                                            <i class="fas fa-file-pdf me-1"></i> Baixar PDF
+                                        </a>
                                     </div>
                                 </div>
                             @endforeach
@@ -55,32 +50,30 @@
                                 </p>
                             </div>
                         @endif
+
                         <!-- Modal -->
                         <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
                             aria-hidden="true">
-                            <div class="modal-dialog modal-xl">
-                                <div class="modal-content">
+                            <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                                <div class="modal-content bg-dark text-light">
                                     <div class="modal-header">
-                                        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        <h1 class="modal-title fs-5" id="exampleModalLabel">Carregando...</h1>
+                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                                             aria-label="Close"></button>
                                     </div>
-                                    <div class="modal-body">
-                                        <!-- Botão para abrir flipbook -->
-                                        <button class="btn btn-success"
-                                            onclick="openFlipbook('{{ asset('files/publication/' . $publication->file) }}')">Abrir
-                                            {{ $publication->title }}</button>
-                                        <div id="book"></div>
-                                        <input type="text" id="page-number"
-                                            style="background-color: #0909096f; color:#fff; width:140px;">
-                                        <span id="number-pages"
-                                            style="background-color: #0909096f; color:#fff; width:140px; padding:15px 50px; border-radius:5px"><br>
-                                            <span class="btn btn-warning" id="prev-page">Anterior</span>
-                                            <span class="btn btn-dark" id="next-page">Próxima</span>
+                                    <div class="modal-body text-center">
+                                        <div id="book" class="book mx-auto"></div>
+                                        <div class="mt-3 d-flex justify-content-center align-items-center gap-2">
+                                            <button class="btn btn-warning" id="prev-page">Anterior</button>
+                                            <input type="text" id="page-number"
+                                                style="background-color:#000000b0; color:#fff; border:none; width:150px; text-align:center;"
+                                                readonly>
+                                            <button class="btn btn-warning" id="next-page">Próxima</button>
+                                        </div>
                                     </div>
-                                    <div class="modal-footer">
+                                    <div class="modal-footer border-0">
                                         <button type="button" class="btn btn-secondary"
-                                            data-bs-dismiss="modal">Close</button>
+                                            data-bs-dismiss="modal">Fechar</button>
                                     </div>
                                 </div>
                             </div>
@@ -131,23 +124,6 @@
             </div>
         </div>
     </section>
-    <script>
-        $(document).ready(function() {
-            $("#flipbook{{ $publication->id ?? '' }}").turn({
-                width: 800,
-                height: 600,
-                autoCenter: true
-            });
 
 
-            function openPublicationModal(title, img, description, date) {
-                document.getElementById('PublicationModalLabel').textContent = title;
-                document.getElementById('PublicationModalImg').src = img;
-                document.getElementById('PublicationModalDescription').textContent = description;
-                document.getElementById('PublicationModalDate').textContent = date;
-                var modal = new bootstrap.Modal(document.getElementById('PublicationModal'));
-                modal.show();
-            }
-        });
-    </script>
 @endsection
