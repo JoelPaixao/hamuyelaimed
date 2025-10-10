@@ -275,7 +275,7 @@
                                                 </td>
                                                 <td>
                                                     <div href="apps-mail.html">
-                                                        {{ Str::limit($galery->description, 50, '...') }}</div>
+                                                        {{ Str::limit($galery->description ?? 'N/A', 50, '...') }}</div>
                                                 </td>
                                                 <td>
                                                     <div class="hstack gap-2 justify-content-end">

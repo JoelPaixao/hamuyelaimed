@@ -124,7 +124,7 @@
                                     </div>
                                 </div>
                                 <div class="progress mt-2 ht-3">
-                                    <div class="progress-bar bg-primary" role="progressbar"
+                                    <div class="progress-bar bg-success" role="progressbar"
                                         style="width: {{ $publicNewsPrecent ?? '10' }}%"></div>
                                 </div>
                             </div>
@@ -200,7 +200,7 @@
                                     </div>
                                 </div>
                                 <div class="progress mt-2 ht-3">
-                                    <div class="progress-bar bg-success" role="progressbar"
+                                    <div class="progress-bar bg-primary" role="progressbar"
                                         style="width: {{ $draftNewsPrecent ?? '' }}%"></div>
                                 </div>
                             </div>
@@ -208,18 +208,21 @@
                     </div>
                 </div>
                 <!-- [Notícias em Rascunho] end -->
-                <!-- [Conversion Rate] start -->
+
+                <!-- [Noticias Premium] start -->
                 <div class="col-xxl-3 col-md-6">
                     <div class="card stretch stretch-full">
                         <div class="card-body">
                             <div class="d-flex align-items-start justify-content-between mb-4">
                                 <div class="d-flex gap-4 align-items-center">
                                     <div class="avatar-text avatar-lg bg-gray-200">
-                                        <i class="feather-activity"></i>
+                                        <i class="feather-award"></i>
                                     </div>
                                     <div>
-                                        <div class="fs-4 fw-bold text-dark"><span class="counter">46.59</span>%</div>
-                                        <h3 class="fs-13 fw-semibold text-truncate-1-line">Conversion Rate</h3>
+                                        <div class="fs-4 fw-bold text-dark"><span
+                                                class="counter">{{ $premiumNews ?? '' }}</span>/<span
+                                                class="counter">{{ $qtdNews ?? '' }}</span></div>
+                                        <h3 class="fs-13 fw-semibold text-truncate-1-line">Notícias Premium</h3>
                                     </div>
                                 </div>
                                 <a href="javascript:void(0);" class="">
@@ -228,21 +231,22 @@
                             </div>
                             <div class="pt-4">
                                 <div class="d-flex align-items-center justify-content-between">
-                                    <a href="javascript:void(0);" class="fs-12 fw-medium text-muted text-truncate-1-line">
-                                        Conversion Rate </a>
+                                    <a href="javascript:void(0);"
+                                        class="fs-12 fw-medium text-muted text-truncate-1-line">Notícias Premium</a>
                                     <div class="w-100 text-end">
-                                        <span class="fs-12 text-dark">$2,254</span>
-                                        <span class="fs-11 text-muted">(46%)</span>
+                                        <span class="fs-12 text-dark">{{ $premiumNews ?? '' }} Completadas</span>
+                                        <span class="fs-11 text-muted">({{ $premiumNewsPrecent ?? '' }}%)</span>
                                     </div>
                                 </div>
                                 <div class="progress mt-2 ht-3">
-                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 46%"></div>
+                                    <div class="progress-bar bg-warning" role="progressbar"
+                                        style="width: {{ $premiumNewsPrecent ?? '' }}%"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <!-- [Conversion Rate] end -->
+                <!-- [Notícias Premium] end -->
                 <!-- [Notícias Por Categoria] start -->
                 <div class="col-xxl-8">
                     <div class="card stretch stretch-full">
@@ -667,8 +671,13 @@
                                                 <td>
                                                     <div class="d-flex align-items-center gap-3">
                                                         <div class="avatar-image">
-                                                            <img src="{{ url('img/users/' . $user->image) }}"
-                                                                alt=" User-Img" class="img-fluid" />
+                                                            @if ($user->image)
+                                                                <img src="{{ url('img/users/' . $user->image) }}"
+                                                                    alt=" User-Img" class="img-fluid" />
+                                                            @else
+                                                                <img src="{{ url('site/assets/img/user-2.png') }}"
+                                                                    alt=" User-Img" class="img-fluid" />
+                                                            @endif
                                                         </div>
                                                         <a href="javascript:void(0);">
                                                             <span class="d-block">{{ $user->name }}</span>

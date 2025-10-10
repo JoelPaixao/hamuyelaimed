@@ -15,10 +15,15 @@ class dashController extends Controller
         $publicNews = count(News::where('status', 'publicado')->get());//número de noticias publicadas
         $filedNews = count(News::where('status', 'arquivado')->get());//número de notícias arquivadas
         $draftNews = count(News::where('status', 'rascunho')->get());//número de notícias em rascunho
+        $premiumNews = count(News::where('detach', 'premium')->get());//número de notícias premium
+
         $qtdNews = count(News::all());//número total de notícias
+
         $publicNewsPrecent = number_format((100 * $publicNews)/$qtdNews,1);//porcentagem de notícias publicadas
         $filedNewsPrecent = number_format((100 * $filedNews)/$qtdNews,1);//porcentagem de notícias arquivadas
         $draftNewsPrecent = number_format((100 * $draftNews)/$qtdNews,1);//porcentagem de notícias em rascunho
+        $premiumNewsPrecent = number_format((100 * $premiumNews)/$qtdNews,1);//porcentagem de notícias premium
+
         $users = User::paginate(5);//bucando ustilizadores
 
         //número de notícias por categoria
@@ -50,7 +55,9 @@ class dashController extends Controller
             'filedNews',
             'filedNewsPrecent',
             'draftNews',
+            'premiumNews',
             'draftNewsPrecent',
+            'premiumNewsPrecent',
             'economicNews',
             'economicNewsPercent',
             'politicsNews',

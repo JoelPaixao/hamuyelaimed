@@ -461,3 +461,29 @@
     width: 100%;
     height: auto;
 }
+
+/* tratamentos de imagens e descrições no menu galeria */
+.img-size img {
+    width: 200px;
+    height: 200px;
+}
+
+/* Modal */
+.img-galery {
+    width: 95%;
+    height: 95%;
+    overflow: hidden;
+}
+
+.img-galery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.description-galery {
+    text-align: center;
+    margin-left: 95px;
+    margin-top: 20px;
+    width: 80%;
+}

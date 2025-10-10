@@ -36,6 +36,10 @@
                                                 {{ $publication->title }}
                                             </a>
                                         </h3>
+                                        <a href="{{ asset('files/publication/' . $publication->file) }}"
+                                            class="btn btn-sm btn-primary" download>
+                                            <i class="fas fa-file-pdf me-1"></i> Baixar PDF
+                                        </a>
                                     </div>
                                 </div>
                             @endforeach
@@ -58,7 +62,7 @@
                                             aria-label="Close"></button>
                                     </div>
                                     <div class="modal-body text-center">
-                                        <div id="book" class="mx-auto"></div>
+                                        <div id="book" class="book mx-auto"></div>
                                         <div class="mt-3 d-flex justify-content-center align-items-center gap-2">
                                             <button class="btn btn-warning" id="prev-page">Anterior</button>
                                             <input type="text" id="page-number"
