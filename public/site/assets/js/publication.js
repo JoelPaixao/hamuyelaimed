@@ -1,4 +1,4 @@
-// publication.js (substituir o ficheiro atual)
+// publication.js — versão final otimizada
 pdfjsLib.GlobalWorkerOptions.workerSrc =
     "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js";
 
@@ -7,27 +7,29 @@ let totalPages = 0;
 let currentPage = 1;
 let flipbook = null;
 
+// Função principal: abre o flipbook com o PDF
 async function openFlipbook(pdfUrl) {
     const bookContainer = document.getElementById("book");
 
-    // Destroi qualquer instância antiga
+    // Destroi instância anterior, se existir
     if (flipbook && typeof flipbook.turn === "function" && flipbook.data("turn")) {
-        flipbook.turn("destroy").remove();
+        try {
+            flipbook.turn("destroy").remove();
+        } catch { }
     }
     bookContainer.innerHTML = '<div id="flipbook" class="flipbook"></div>';
     flipbook = $("#flipbook");
 
-    // Carregar PDF
+    // Carrega o PDF
     currentPDF = await pdfjsLib.getDocument(pdfUrl).promise;
     totalPages = currentPDF.numPages;
     currentPage = 1;
 
     const pagesElems = [];
 
-    // Renderizar cada página do PDF para um <canvas>, envolver em .page
+    // Renderiza cada página do PDF
     for (let i = 1; i <= totalPages; i++) {
         const page = await currentPDF.getPage(i);
-        // Ajusta escala conforme preciso (podes aumentar se as páginas ficarem pequenas)
         const viewport = page.getViewport({ scale: 1.2 });
 
         const canvas = document.createElement("canvas");
@@ -37,33 +39,31 @@ async function openFlipbook(pdfUrl) {
 
         await page.render({ canvasContext: ctx, viewport }).promise;
 
-        // Wrapper .page
         const pageDiv = document.createElement("div");
         pageDiv.className = "page";
-        // Garante que o canvas ocupe 100% do wrapper
         canvas.style.width = "100%";
         canvas.style.height = "auto";
         pageDiv.appendChild(canvas);
-
         pagesElems.push(pageDiv);
     }
 
-    // Se número de páginas for ímpar, adiciona uma página em branco para completar o spread
+    // Adiciona página em branco se for ímpar
     if (pagesElems.length % 2 !== 0) {
         const blank = document.createElement("div");
         blank.className = "page blank";
         pagesElems.push(blank);
-        totalPages = totalPages + 1; // atualiza contagem para exibição
+        totalPages++;
     }
 
-    // Marca capa e contracapa como 'hard' (opcional)
+    // Define capa e contracapa
     if (pagesElems.length > 0) pagesElems[0].classList.add("hard");
-    if (pagesElems.length > 1) pagesElems[pagesElems.length - 1].classList.add("hard");
+    if (pagesElems.length > 1)
+        pagesElems[pagesElems.length - 1].classList.add("hard");
 
-    // Anexa todas as páginas ao flipbook
+    // Anexa páginas ao flipbook
     pagesElems.forEach((el) => flipbook.append(el));
 
-    // Inicializa o turn.js com opções para efeito realista (duas páginas em telas maiores)
+    // Inicializa Turn.js
     flipbook.turn({
         width: Math.min(1000, document.getElementById("book").clientWidth || 1000),
         height: 600,
@@ -80,7 +80,7 @@ async function openFlipbook(pdfUrl) {
         },
     });
 
-    // Ajuste fino do tamanho do livro com base no conteúdo (opcional, tenta ajustar para caber)
+    // Ajuste fino do tamanho do flipbook
     try {
         const firstCanvas = flipbook.find(".page canvas")[0];
         if (firstCanvas) {
@@ -88,10 +88,12 @@ async function openFlipbook(pdfUrl) {
             const modalWidth = document.getElementById("book").clientWidth || 900;
 
             if (flipbook.turn("display") === "double") {
-                // queremos duas páginas lado a lado: largura total = 2 * pageDesiredWidth
                 const pageDesired = Math.min(pageWidth, Math.floor(modalWidth * 0.46));
                 const bookW = pageDesired * 2;
-                const bookH = Math.floor((firstCanvas.height * bookW) / (pageWidth * (flipbook.turn("display") === "double" ? 2 : 1)));
+                const bookH = Math.floor(
+                    (firstCanvas.height * bookW) /
+                    (pageWidth * (flipbook.turn("display") === "double" ? 2 : 1))
+                );
                 flipbook.turn("size", bookW, bookH);
             } else {
                 const bookW = Math.min(pageWidth, Math.floor(modalWidth * 0.9));
@@ -100,20 +102,19 @@ async function openFlipbook(pdfUrl) {
             }
         }
     } catch (err) {
-        // falha no ajuste fino não impede funcionamento
         console.warn("Ajuste fino do tamanho falhou:", err);
     }
 
     updatePageDisplay();
 }
 
-// Atualiza indicador de página
+// Atualiza contador de páginas
 function updatePageDisplay() {
     const input = document.getElementById("page-number");
-    if (input) input.value = `Página ${currentPage} / ${totalPages}`;
+    if (input) input.value = `${currentPage} / ${totalPages}`;
 }
 
-// Navegação com botões
+// Navegação pelos botões
 document.addEventListener("click", function (e) {
     if (!flipbook) return;
     if (e.target && e.target.id === "next-page") {
@@ -123,17 +124,18 @@ document.addEventListener("click", function (e) {
     }
 });
 
-// Abrir PDF ao clicar em um item (.openModalBtn)
+// Abre PDF ao clicar na miniatura ou título
 document.querySelectorAll(".openModalBtn").forEach((btn) => {
     btn.addEventListener("click", function () {
         const title = this.dataset.title || "Publicação";
         const fileUrl = this.dataset.file;
 
-        const modalTitleEl = document.getElementById("exampleModalLabel") || document.querySelector(".modal-title");
+        const modalTitleEl =
+            document.getElementById("exampleModalLabel") ||
+            document.querySelector(".modal-title");
         if (modalTitleEl) modalTitleEl.textContent = title;
 
         const modal = document.getElementById("exampleModal");
-        // Carrega o flipbook quando o modal for realmente mostrado (evita problemas de tamanho)
         modal.addEventListener(
             "shown.bs.modal",
             function () {
@@ -144,16 +146,14 @@ document.querySelectorAll(".openModalBtn").forEach((btn) => {
     });
 });
 
-// Ao fechar o modal, destrói o flipbook para limpar memória e evitar conflitos
+// Limpa memória ao fechar o modal
 const modalEl = document.getElementById("exampleModal");
 if (modalEl) {
     modalEl.addEventListener("hidden.bs.modal", function () {
         if (flipbook && flipbook.data && flipbook.data("turn")) {
             try {
                 flipbook.turn("destroy").remove();
-            } catch (err) {
-                // ignora
-            }
+            } catch { }
         }
         const book = document.getElementById("book");
         if (book) book.innerHTML = "";

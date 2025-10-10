@@ -80,7 +80,9 @@
     {{-- script para o modal flipbook --}}
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/turn.js@4/turn.min.js"></script>
+    {{-- <script src="https://cdn.jsdelivr.net/npm/turn.js@4/turn.min.js"></script> --}}
+    <script type="text/javascript" src="{{ url('flipbook/assets/turn.js') }}"></script>
+    <script type="text/javascript" src="{{ url('flipbook/assets/script.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
 
     {{-- Link para a publication js --}}

@@ -37,7 +37,7 @@
                                             </a>
                                         </h3>
                                         <a href="{{ asset('files/publication/' . $publication->file) }}"
-                                            class="btn btn-sm btn-primary" download>
+                                            class="btn btn-sm btn-light" download>
                                             <i class="fas fa-file-pdf me-1"></i> Baixar PDF
                                         </a>
                                     </div>
