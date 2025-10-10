@@ -21,11 +21,14 @@
                             <div class="filter-item col-xl-4 col-sm-6">
                                 <div class="blog-style1">
                                     <div class="blog-img img-size">
-                                        <img class="rounded"
+                                        <a class="hover-line" data-bs-toggle="modal"
+                                            data-bs-target="#modalGalery{{ $galery->id }}" id="img">
+                                            <img class="rounded"
                                             @if ($galery->image) src="{{ asset('img/galeries/' . $galery->image) }}"
                                             @else
                                                 src="{{ asset('img/galeries/pdfimg.png') }}" @endif
                                             alt="{{ $galery->title }}">
+                                        </a>
                                     </div>
 
                                     <h3 class="box-title-20">
@@ -55,20 +58,20 @@
                                         </div>
                                         <div class="modal-body">
                                             <div class="row align-items-start">
-                                                <div class="col-md-4 ms-4">
+                                                <div class="col-md-4 ms-4 img-galery">
                                                     <img src="{{ asset('img/galeries/' . $galery->image) }}"
                                                         alt="">
                                                 </div>
-                                                <div class="col-md-4 ms-4">
-                                                    <ul class="list-group list-group-flush" style="background: ">
-                                                        <li class="list-group-item">Título: <b> {{ $galery->title }}</b>
-                                                        </li>
-                                                        <li class="list-group-item">Data:
-                                                            {{ $galery->updated_at->format('d M, Y') }}</li>
-                                                        <li class="list-group-item">Descrição: {{ $galery->description }}
-                                                        </li>
-                                                    </ul>
-                                                </div>
+                                            </div>
+                                            <div class="description-galery">
+                                                <ul class="list-group list-group-flush" style="background: ">
+                                                    <li class="list-group-item">Título: <b> {{ $galery->title }}</b>
+                                                    </li>
+                                                    <li class="list-group-item">Data:
+                                                        {{ $galery->updated_at->format('d M, Y') }}</li>
+                                                    <li class="list-group-item">Descrição: {{ $galery->description ?? 'N/A' }}
+                                                    </li>
+                                                </ul>
                                             </div>
                                         </div>
                                         <div class="modal-footer">
