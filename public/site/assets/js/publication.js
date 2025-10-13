@@ -1,4 +1,4 @@
-// publication.js — versão final otimizada
+// versão otimizada
 pdfjsLib.GlobalWorkerOptions.workerSrc =
     "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js";
 

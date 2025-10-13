@@ -3,26 +3,39 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Notifications\NewsArchivedAlert;
 use Illuminate\Http\Request;
 use App\Models\News;
 use App\Models\Tag;
 use App\Models\Category;
-use App\Models\Advertisement;
 use App\Models\User;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Subscription;
 use App\Mail\HighlightNewsNotificationMail;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use App\Notifications\NewsArchivedNotification;
+use Illuminate\Support\Facades\Notification;
 
 class NewsController extends Controller
 {
     public function index()
     {
         $news = News::orderByDesc('id')->get();
-        return view('_admin.news.list.index', compact('news'));
+
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.news.list.index', compact(
+            'news',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     public function create()
@@ -31,7 +44,21 @@ class NewsController extends Controller
         $categories = Category::all();
         $tags = Tag::all();
         $users = User::all(); // ou request()->user();
-        return view('_admin.news.create.index', compact('categories', 'tags', 'users'));
+
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.news.create.index', compact(
+            'categories',
+            'tags',
+            'users',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     public function store(Request $request)
@@ -65,6 +92,12 @@ class NewsController extends Controller
         // Tags
         $news->tags()->sync($request->tags ?? []);
 
+        // Se for arquivada, notificar administradores
+        if ($news->status === 'arquivado') {
+            $admins = User::where('role', ['admin', 'editor'])->get();
+            Notification::send($admins, new NewsArchivedAlert($news));
+        }
+
         // Enviar notificação se for destaque e publicado
         if ($news->status === 'publicado' && $news->detach === 'destaque') {
             $subscribers = Subscription::all();
@@ -94,7 +127,20 @@ class NewsController extends Controller
         $tags = Tag::all();
         $users = User::all(); // ou request()->user();
 
-        return view('_admin.news.edit.index', ['news' => $news], compact('categories', 'tags', 'users'));
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.news.edit.index', ['news' => $news], compact(
+            'categories',
+            'tags',
+            'users',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     public function update(Request $request, News $news)
@@ -151,6 +197,12 @@ class NewsController extends Controller
         // Atualiza todos os campos
         $news->update($data);
 
+        // Se for arquivada, notificar administradores
+        if ($news->status === 'arquivado') {
+            $admins = User::where('role', ['admin', 'editor'])->get();
+            Notification::send($admins, new NewsArchivedAlert($news));
+        }
+
         // Tags
         if ($request->has('tags')) {
             $news->tags()->sync($request->tags);
@@ -185,5 +237,31 @@ class NewsController extends Controller
         $news->delete();
         return redirect()->route('admin.news.index')
             ->with('success', 'Notícia eliminado com sucesso');
+    }
+
+    public function arquivadas(Request $request)
+    {
+        // Busca notícias com status 'arquivado' ordenadas por id desc e paginadas
+        $newsList = News::where('status', 'arquivado')
+                        ->orderByDesc('id')
+                        ->paginate(15); // ajusta o número por página se quiseres
+
+        // Mantém filtros/queries (opcional)
+        if ($request->wantsJson()) {
+            return response()->json($newsList);
+        }
+
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.news.listarchived.index', compact(
+            'newsList',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 }

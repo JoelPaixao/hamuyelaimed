@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Advertisement;
+use Illuminate\Support\Facades\Auth;
 
 class AdvertisementController extends Controller
 {
@@ -16,7 +17,18 @@ class AdvertisementController extends Controller
     public function index()
     {
         $ads = Advertisement::orderByDesc('id')->take(1)->get();
-        return view('_admin.ads.list.index', compact('ads'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.ads.list.index', compact(
+            'ads',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -26,7 +38,16 @@ class AdvertisementController extends Controller
      */
     public function create()
     {
-        return view('_admin.ads.create.index');
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.ads.create.index', compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\TypeCategory;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Auth;
 
 class CategoryController extends Controller
 {
@@ -19,7 +20,19 @@ class CategoryController extends Controller
     {
         $categories = Category::with('typeCategory')->orderByDesc('id')->get();
         //$categories = Category::all();
-        return view('_admin.categories.list.index', compact('categories'));
+
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.categories.list.index', compact(
+            'categories',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -31,7 +44,19 @@ class CategoryController extends Controller
     {
         /*  $typeCategories = typeCategory::where('name->name')->get(); */
         $typeCategories = TypeCategory::all();
-        return view('_admin.categories.create.index', compact('typeCategories'));
+
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.categories.create.index', compact(
+            'typeCategories',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -96,7 +121,20 @@ class CategoryController extends Controller
     {
         //
         $typeCategories = TypeCategory::all();
-        return view('_admin.categories.edit.index', compact('category', 'typeCategories'));
+
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.categories.edit.index', compact(
+            'category',
+            'typeCategories',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**

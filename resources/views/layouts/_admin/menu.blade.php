@@ -79,21 +79,6 @@
                         </ul>
                     </li>
 
-                    {{-- Menu Events --}}
-                    {{-- <li class="nxl-item nxl-hasmenu">
-                    <a href="javascript:void(0);" class="nxl-link">
-                        <span class="nxl-micon"><i class="feather-cast"></i></span>
-                        <span class="nxl-mtext">Eventos</span><span class="nxl-arrow"><i
-                                class="feather-chevron-right"></i></span>
-                    </a>
-                    <ul class="nxl-submenu">
-                        <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.event.index') }}">Lista de
-                                Eventos </a></li>
-                        <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.event.create') }}">Novo
-                                Evento</a></li>
-                        <!-- <li class="nxl-item"><a class="nxl-link" href="/events/eventsTimesheets">Timesheets Report</a></li> -->
-                    </ul>
-                </li> --}}
                     {{-- Menu Tags --}}
                     <li class="nxl-item nxl-hasmenu">
                         <a href="javascript:void(0);" class="nxl-link">
@@ -116,16 +101,48 @@
                                 class="feather-chevron-right"></i></span>
                     </a>
                     <ul class="nxl-submenu">
-                        <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.news.index') }}">Lista de
-                                Notícias</a></li>
+                        <li class="nxl-item nxl-hasmenu">
+                            <a href="javascript:void(0);" class="nxl-link">
+                                <span class="nxl-mtext">Publicações de Notícias</span><span class="nxl-arrow"><i
+                                        class="feather-chevron-right"></i></span>
+                            </a>
+                            <ul class="nxl-submenu">
+                                <li class="nxl-item"><a class="nxl-link"
+                                        href="{{ route('admin.news.index') }}">Listar de
+                                        Notícias</a></li>
+                                <li class="nxl-item"><a class="nxl-link"
+                                        href="{{ route('admin.news.create') }}">Nova Notícia</a>
+                                </li>
+                        </li>
+                    </ul>
                 </li>
-                <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.news.create') }}">Nova Notícia</a>
+                <li class="nxl-item nxl-hasmenu">
+                    <a href="javascript:void(0);" class="nxl-link">
+                        <span class="nxl-mtext">Notícias Arquivadas</span><span class="nxl-arrow"><i
+                                class="feather-chevron-right"></i></span>
+                    </a>
+                    <ul class="nxl-submenu">
+                        <li class="nxl-item"><a class="nxl-link"
+                            href="{{ route('admin.newsArchived.index') }}">Listar de Notícias</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nxl-item nxl-hasmenu">
+                    <a href="javascript:void(0);" class="nxl-link">
+                        <span class="nxl-mtext">Notícias em Rascunho</span><span class="nxl-arrow"><i
+                                class="feather-chevron-right"></i></span>
+                    </a>
+                    <ul class="nxl-submenu">
+                        <li class="nxl-item"><a class="nxl-link"
+                            href="auth-404-cover.html">Listar de Notícias</a>
+                        </li>
+                    </ul>
                 </li>
             </ul>
             </li>
 
             {{-- Menu Comments --}}
-            <li class="nxl-item nxl-hasmenu">
+            {{-- <li class="nxl-item nxl-hasmenu">
                 <a href="javascript:void(0);" class="nxl-link">
                     <span class="nxl-micon"><i class="feather-edit"></i></span>
                     <span class="nxl-mtext">Comentários</span><span class="nxl-arrow"><i
@@ -137,14 +154,14 @@
                     </li>
                     <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.comment.create') }}">Criar
                             Comentário</a></li>
-                    <!-- <li class="nxl-item"><a class="nxl-link" href="/events/eventsTimesheets">Timesheets Report</a></li> -->
                 </ul>
-            </li>
+            </li> --}}
+
             {{-- Menu publications --}}
             <li class="nxl-item nxl-hasmenu">
                 <a href="javascript:void(0);" class="nxl-link">
-                    <span class="nxl-micon"><i class="feather-archive"></i></span>
-                    <span class="nxl-mtext">Publicações</span><span class="nxl-arrow"><i
+                    <span class="nxl-micon"><i class="feather-book"></i></span>
+                    <span class="nxl-mtext">Biblioteca Digital</span><span class="nxl-arrow"><i
                             class="feather-chevron-right"></i></span>
                 </a>
                 <ul class="nxl-submenu">

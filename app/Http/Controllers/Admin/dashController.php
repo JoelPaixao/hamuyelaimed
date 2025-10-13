@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\News;
@@ -30,24 +31,37 @@ class dashController extends Controller
         $economicNews = count( News::whereHas('category', function ($query) {
             $query->where('name', ['Política', 'Políticas']);
         })->orderByDesc('id')->get());
+
         $economicNewsPercent = number_format((100 * $economicNews)/$qtdNews,1);//porcentagem de notícias econômicas
         $politicsNews = count(News::whereHas('category', function ($query) {
             $query->where('name', 'Política');
         })->get());
+
         $politicsNewsPercent = number_format((100 * $politicsNews)/$qtdNews,1);//porcentagem de notícias políticas
         $cultureNews = count(News::whereHas('category', function ($query) {
             $query->where('name', 'Cultura');
         })->get());
+
         $cultureNewsPercent = number_format((100 * $cultureNews)/$qtdNews,1);//porcentagem de notícias culturais
         $technologyNews = count(News::whereHas('category', function ($query) {
             $query->where('name', 'Tecnologia');
         })->get());
+
         $technologyNewsPercent = number_format((100 * $technologyNews)/$qtdNews,1);//porcentagem de notícias tecnológicas
         $socialNews = count(News::whereHas('category', function ($query) {
             $query->where('name', 'Sociedade');
         })->get());
+
         $socialNewsPercent = number_format((100 * $socialNews)/$qtdNews,1);//porcentagem de notícias sociais
         //fim número de notícias por categoria
+
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+
         return view('_admin.dashboard.crm.index',compact(
             'qtdNews',
             'publicNews',
@@ -68,7 +82,10 @@ class dashController extends Controller
             'technologyNewsPercent',
             'socialNews',
             'socialNewsPercent',
-            'users'
+            'users',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
         ));
     }
 }

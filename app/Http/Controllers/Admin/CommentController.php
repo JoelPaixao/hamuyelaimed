@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Comment;
 use App\Models\News;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class CommentController extends Controller
@@ -20,7 +21,19 @@ class CommentController extends Controller
     {
         //
         $comments = Comment::orderByDesc('id')->get();
-        return view('_admin.comments.list.index', compact('comments'));
+
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.comments.list.index', compact(
+            'comments',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -34,7 +47,20 @@ class CommentController extends Controller
         $comment = new Comment();
         $news = News::all(); // Busca todas as notícias cadastradas
         $users = User::all();
-        return view('_admin.comments.create.index', compact('comment', 'news', 'users'));
+
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.comments.create.index', compact(
+            'comment',
+            'news', 'users',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -97,7 +123,21 @@ class CommentController extends Controller
         $comment = Comment::findOrFail($comment->id);
         $news = News::all();
         $users = User::all();
-        return view('_admin.comments.edit.index', compact('comment', 'news', 'users'));
+
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.comments.edit.index', compact(
+            'comment',
+            'news',
+            'users',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**

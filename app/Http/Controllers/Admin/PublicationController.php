@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Publication;
+use Illuminate\Support\Facades\Auth;
 
 class PublicationController extends Controller
 {
@@ -58,7 +59,7 @@ class PublicationController extends Controller
             'date' => $request->date,
             'file' => $fileName,
             'cover' => $imageName,
-           
+
         ]);
 
         return redirect()->route('admin.publication.index')->with('success', 'Publicação criada com sucesso!');
@@ -128,7 +129,7 @@ class PublicationController extends Controller
 
     public function destroy(Publication $publication)
     {
-        
+
         $publication->delete();
         return redirect()->route('admin.publication.index')->with('success', 'Publicação excluída com sucesso!');
     }
