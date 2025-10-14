@@ -2300,12 +2300,12 @@
                             @forelse($notifications->take(3) as $notif)
                                 <div class="notifications-item">
                                     {{-- Imagem do autor (usuário que arquivou/publicou) --}}
-                                    @if ($notif->user && $notif->users->image)
-                                        <img src="{{ asset('img/users/' . $notif->users->image) }}" alt="Autor"
+                                    @if ($notif->user && $notif->user->image)
+                                        <img src="{{ url('img/users/' . $notif->user->image) }}" alt="Autor"
                                             class="rounded-circle me-3 border"
                                             style="width: 40px; height: 40px; object-fit: cover;">
                                     @else
-                                        <img src="{{ asset('img/users/default.png') }}" alt="Sem foto"
+                                        <img src="{{ url('assets/images/user.png') }}" alt="Sem foto"
                                             class="rounded-circle me-3 border"
                                             style="width: 40px; height: 40px; object-fit: cover;">
                                     @endif

@@ -29,7 +29,7 @@ class News extends Model
         /* 'user_id' */
     ];
 
-    protected static function booted()
+    /* protected static function booted()
     {
         static::creating(function ($news) {
             $news->status = 'arquivado';
@@ -38,7 +38,7 @@ class News extends Model
         static::updating(function ($news) {
             $news->status = 'arquivado';
         });
-    }
+    } */
 
     /* função para criar o relacionamento 1:N entre notícias e comentários */
     public function comments()

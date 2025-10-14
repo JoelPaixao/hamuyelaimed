@@ -30,7 +30,7 @@ class NewsArchivedAlert extends Notification
             'id' => $this->news->id,
             'title' => $this->news->title,
             'user_id' => $this->news->user_id ?? 'Desconhecido',
-            'message' => "A notícia <b>{$this->news->title}</b> foi arquivada.",
+            'message' => "A notícia '<b>{$this->news->title}</b>' foi arquivada.",
         ];
     }
 }

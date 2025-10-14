@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Notifications\NewsArchivedAlert;
+use App\Notifications\NewsPublichedAlert;
 use Illuminate\Http\Request;
 use App\Models\News;
 use App\Models\Tag;
@@ -26,16 +27,16 @@ class NewsController extends Controller
 
         /* Alerts */
         $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        $notifications = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
+        // Adiciona o usuário autor de cada notificação
+        $notifications->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
         $unreadCount = auth()->user()->unreadNotifications->count();
 
@@ -57,16 +58,16 @@ $notifications->each(function ($notif) {
 
         /* Alerts */
         $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        $notifications = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
+        // Adiciona o usuário autor de cada notificação
+        $notifications->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
         $unreadCount = auth()->user()->unreadNotifications->count();
 
@@ -114,8 +115,15 @@ $notifications->each(function ($notif) {
 
         // Se for arquivada, notificar administradores
         if ($news->status === 'arquivado') {
-            $admins = User::where('role', ['admin', 'editor'])->get();
-            Notification::send($admins, new NewsArchivedAlert($news));
+
+            Notification::send(User::whereIn('role', ['admin', 'editor'])->get(),
+            new NewsArchivedAlert($news)
+            );
+        } else if($news->status === 'publicado') {
+            // Se for aprovado/publicado, notificar administradores e jornalistas
+            Notification::send(User::whereIn('role', ['admin', 'editor', 'jornalista'])->get(),
+            new NewsPublichedAlert($news)
+            );
         }
 
         // Enviar notificação se for destaque e publicado
@@ -169,16 +177,16 @@ $notifications->each(function ($notif) {
 
         /* Alerts */
         $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        $notifications = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
+        // Adiciona o usuário autor de cada notificação
+        $notifications->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
         $unreadCount = auth()->user()->unreadNotifications->count();
 
@@ -249,9 +257,14 @@ $notifications->each(function ($notif) {
 
         // Se for arquivada, notificar administradores
         if ($news->status === 'arquivado') {
-            /* $admins = User::whereIn('role', ['admin', 'editor'])->get(); */
+
             Notification::send(User::whereIn('role', ['admin', 'editor'])->get(),
             new NewsArchivedAlert($news)
+            );
+        } else if($news->status === 'publicado') {
+            // Se for aprovado/publicado, notificar administradores e jornalistas
+            Notification::send(User::whereIn('role', ['admin', 'editor', 'jornalista'])->get(),
+            new NewsPublichedAlert($news)
             );
         }
 
