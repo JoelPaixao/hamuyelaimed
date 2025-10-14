@@ -18,6 +18,7 @@ class AdvertisementController extends Controller
     {
         $ads = Advertisement::orderByDesc('id')->take(1)->get();
 
+        /* Alerts */
         $admin = Auth::user();
         $notifications = $admin->notifications;          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas

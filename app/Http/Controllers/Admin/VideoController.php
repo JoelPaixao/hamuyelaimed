@@ -12,11 +12,32 @@ class VideoController extends Controller
     public function index()
     {
         $videos = Video::orderByDesc('id')->get();
-        return view('_admin.videos.list.index', compact('videos'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.videos.list.index', compact(
+            'videos',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
     public function create()
     {
-        return view('_admin.videos.create.index');
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.videos.create.index', compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
     public function store(Request $request)
     {
@@ -38,11 +59,33 @@ class VideoController extends Controller
     }
     public function show(Video $video)
     {
-        return view('_admin.videos.details.index', compact('video'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.videos.details.index', compact(
+            'video',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
     public function edit(Video $video)
     {
-        return view('_admin.videos.edit.index', compact('video'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.videos.edit.index', compact(
+            'video',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
     public function update(Request $request, Video $video)
     {

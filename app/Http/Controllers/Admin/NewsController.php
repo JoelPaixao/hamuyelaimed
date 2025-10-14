@@ -118,7 +118,17 @@ class NewsController extends Controller
 
     public function show(News $news)
     {
-        return view('_admin.news.details.index', ['news' => $news]);
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.news.details.index', ['news' => $news], compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     public function edit(News $news)

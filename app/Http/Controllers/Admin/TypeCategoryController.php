@@ -19,7 +19,18 @@ class TypeCategoryController extends Controller
         //
         // This method can be used to return a list of type categories.
         $typeCategories = TypeCategory::orderByDesc('id')->get();
-        return view('_admin.typeCategories.list.index', compact('typeCategories'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.typeCategories.list.index', compact(
+            'typeCategories',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -29,9 +40,18 @@ class TypeCategoryController extends Controller
      */
     public function create()
     {
-        //
         // This method can be used to return a view for creating a new type category.
-        return view('_admin.typeCategories.create.index');
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.typeCategories.create.index', compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -79,7 +99,17 @@ class TypeCategoryController extends Controller
     {
         //
         // This method can be used to show a specific type category.
-        return view('_admin.typeCategories.details.index', ['typeCategory' => $typeCategory]);
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.typeCategories.details.index', ['typeCategory' => $typeCategory], compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -92,7 +122,17 @@ class TypeCategoryController extends Controller
     {
         //
         // This method can be used to return a view for editing a specific type category.
-        return view('_admin.typeCategories.edit.index', ['typeCategory' => $typeCategory]);
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.typeCategories.edit.index', ['typeCategory' => $typeCategory], compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**

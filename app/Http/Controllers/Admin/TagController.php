@@ -20,7 +20,18 @@ class TagController extends Controller
         //
         // This method should return a view for listing tags.
         $tags = Tag::orderByDesc('id')->get();
-        return view('_admin.tags.list.index', compact('tags'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.tags.list.index', compact(
+            'tags',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -33,7 +44,18 @@ class TagController extends Controller
         //
         // This method should return a view for creating a new tag.
         $news = News::all(); // Fetch all news for potential tag association
-        return view('_admin.tags.create.index', compact('news'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.tags.create.index', compact(
+            'news',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -78,7 +100,18 @@ class TagController extends Controller
     {
         //
         // This method should return a view for showing a specific tag.
-        return view('_admin.tags.details.index', compact('tag'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.tags.details.index', compact(
+            'tag',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -92,8 +125,19 @@ class TagController extends Controller
         //
         // This method should return a view for editing a specific tag.
         $news = News::all(); // Fetch all news for potential tag association
-        return view('_admin.tags.edit
-.index', compact('tag', 'news'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.tags.edit.index', compact(
+            'tag',
+            'news',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**

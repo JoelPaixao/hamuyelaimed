@@ -68,7 +68,18 @@ class GaleryController extends Controller
 
     public function show(Galery $galery)
     {
-        return view('_admin.galeries.details.index', compact('galery'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.galeries.details.index', compact(
+            'galery',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     public function edit(Galery $galery)
@@ -85,7 +96,7 @@ class GaleryController extends Controller
             'unreadCount'
         ));
     }
-    
+
     public function update(Request $request, Galery $galery)
     {
        // Validação

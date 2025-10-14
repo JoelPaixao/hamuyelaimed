@@ -72,7 +72,17 @@ class AuthorController extends Controller
     }
     public function show(Author $author)
     {
-        return view('_admin.authors.authorView.index', ['author' => $author]);
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.authors.authorView.index', ['author' => $author], compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
     public function edit(Author $author)
     {

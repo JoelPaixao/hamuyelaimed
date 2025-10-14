@@ -108,7 +108,17 @@ class CategoryController extends Controller
     {
         //
 
-        return view('_admin.categories.details.index', ['category' => $category]);
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.categories.details.index', ['category' => $category], compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**

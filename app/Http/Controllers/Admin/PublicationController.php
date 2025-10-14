@@ -12,11 +12,32 @@ class PublicationController extends Controller
     public function index()
     {
         $publications = Publication::orderByDesc('id')->get();
-        return view('_admin.publications.list.index', compact('publications'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.publications.list.index', compact(
+            'publications',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
     public function create()
     {
-        return view('_admin.publications.create.index');
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.publications.create.index', compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     public function store(Request $request)
@@ -69,12 +90,34 @@ class PublicationController extends Controller
 
     public function show(Publication $publication)
     {
-        return view('_admin.publications.details.index', compact('publication'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+        
+        return view('_admin.publications.details.index', compact(
+            'publication',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     public function edit(Publication $publication)
     {
-        return view('_admin.publications.edit.index', compact('publication'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.publications.edit.index', compact(
+            'publication',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     public function update(Request $request, Publication $publication)

@@ -109,7 +109,18 @@ class CommentController extends Controller
     public function show(Comment $comment)
     {
         //
-        return view('_admin.comments.details.index', compact('comment'));
+
+        $admin = Auth::user();
+        $notifications = $admin->notifications;          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = $unreadNotifications->count();
+
+        return view('_admin.comments.details.index', compact(
+            'comment',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
