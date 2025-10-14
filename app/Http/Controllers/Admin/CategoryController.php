@@ -23,9 +23,19 @@ class CategoryController extends Controller
 
         /* Alerts */
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.categories.list.index', compact(
             'categories',
@@ -47,9 +57,19 @@ class CategoryController extends Controller
 
         /* Alerts */
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.categories.create.index', compact(
             'typeCategories',
@@ -110,9 +130,19 @@ class CategoryController extends Controller
 
         /* Alerts */
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.categories.details.index', ['category' => $category], compact(
             'notifications',
@@ -134,9 +164,19 @@ class CategoryController extends Controller
 
         /* Alerts */
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.categories.edit.index', compact(
             'category',

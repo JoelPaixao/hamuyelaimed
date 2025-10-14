@@ -14,9 +14,19 @@ class VideoController extends Controller
         $videos = Video::orderByDesc('id')->get();
 
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.videos.list.index', compact(
             'videos',
@@ -29,9 +39,19 @@ class VideoController extends Controller
     {
 
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.videos.create.index', compact(
             'notifications',
@@ -61,9 +81,19 @@ class VideoController extends Controller
     {
 
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.videos.details.index', compact(
             'video',
@@ -76,9 +106,19 @@ class VideoController extends Controller
     {
 
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.videos.edit.index', compact(
             'video',

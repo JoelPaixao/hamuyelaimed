@@ -26,9 +26,19 @@ class NewsController extends Controller
 
         /* Alerts */
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.news.list.index', compact(
             'news',
@@ -47,9 +57,19 @@ class NewsController extends Controller
 
         /* Alerts */
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.news.create.index', compact(
             'categories',
@@ -120,9 +140,19 @@ class NewsController extends Controller
     {
 
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+        // Adiciona o usuário autor de cada notificação
+        $notifications->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.news.details.index', ['news' => $news], compact(
             'notifications',
@@ -139,9 +169,19 @@ class NewsController extends Controller
 
         /* Alerts */
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.news.edit.index', ['news' => $news], compact(
             'categories',
@@ -209,8 +249,10 @@ class NewsController extends Controller
 
         // Se for arquivada, notificar administradores
         if ($news->status === 'arquivado') {
-            $admins = User::where('role', ['admin', 'editor'])->get();
-            Notification::send($admins, new NewsArchivedAlert($news));
+            /* $admins = User::whereIn('role', ['admin', 'editor'])->get(); */
+            Notification::send(User::whereIn('role', ['admin', 'editor'])->get(),
+            new NewsArchivedAlert($news)
+            );
         }
 
         // Tags
@@ -263,9 +305,19 @@ class NewsController extends Controller
 
         /* Alerts */
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.news.listarchived.index', compact(
             'newsList',

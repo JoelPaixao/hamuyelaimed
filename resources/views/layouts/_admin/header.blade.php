@@ -2297,10 +2297,18 @@
                                 @endif
                             </div>
 
-                            @forelse($notifications->take(5) as $notif)
+                            @forelse($notifications->take(3) as $notif)
                                 <div class="notifications-item">
-                                    <img src="{{ url('assets/images/avatar/2.png') }}" alt=""
-                                        class="rounded me-3 border">
+                                    {{-- Imagem do autor (usuário que arquivou/publicou) --}}
+                                    @if ($notif->user && $notif->users->image)
+                                        <img src="{{ asset('img/users/' . $notif->users->image) }}" alt="Autor"
+                                            class="rounded-circle me-3 border"
+                                            style="width: 40px; height: 40px; object-fit: cover;">
+                                    @else
+                                        <img src="{{ asset('img/users/default.png') }}" alt="Sem foto"
+                                            class="rounded-circle me-3 border"
+                                            style="width: 40px; height: 40px; object-fit: cover;">
+                                    @endif
                                     <div class="notifications-desc">
                                         <a href="{{ route('admin.news.view', $notif->data['id']) }}" class="font-body">
                                             {!! $notif->data['message'] !!}
@@ -2318,7 +2326,8 @@
                             @endforelse
 
                             <div class="text-center notifications-footer">
-                                <a href="{{ route('admin.newsArchived.index') }}" class="fs-13 fw-semibold text-dark">Ver
+                                <a href="{{ route('admin.newsArchived.index') }}"
+                                    class="fs-13 fw-semibold text-dark">Ver
                                     todas</a>
                             </div>
                         </div>
@@ -2342,13 +2351,15 @@
                                     <a href="javascript:void(0);" data-bs-toggle="dropdown" role="button"
                                         data-bs-auto-close="outside">
                                         <img src="{{ url('img/users/' . Auth::user()->image) }}" alt="user-image"
-                                            class="img-fluid user-avtar me-0">
+                                            class="img-fluid user-avtar me-0 "
+                                            style="width: 50px; height: 50px; object-fit: cover;">
                                     </a>
                                 @else
                                     <a href="javascript:void(0);" data-bs-toggle="dropdown" role="button"
                                         data-bs-auto-close="outside">
                                         <img src="{{ url('assets/images/user.png') }}" alt="user-image"
-                                            class="img-fluid user-avtar me-0">
+                                            class="img-fluid user-avtar me-0"
+                                            style="width: 40px; height: 40px; object-fit: cover;">
                                     </a>
                                 @endif
                                 <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">

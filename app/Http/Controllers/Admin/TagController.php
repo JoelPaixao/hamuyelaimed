@@ -22,9 +22,19 @@ class TagController extends Controller
         $tags = Tag::orderByDesc('id')->get();
 
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.tags.list.index', compact(
             'tags',
@@ -46,9 +56,19 @@ class TagController extends Controller
         $news = News::all(); // Fetch all news for potential tag association
 
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.tags.create.index', compact(
             'news',
@@ -102,9 +122,19 @@ class TagController extends Controller
         // This method should return a view for showing a specific tag.
 
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.tags.details.index', compact(
             'tag',
@@ -127,9 +157,19 @@ class TagController extends Controller
         $news = News::all(); // Fetch all news for potential tag association
 
         $admin = Auth::user();
-        $notifications = $admin->notifications;          // todas
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = $unreadNotifications->count();
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
 
         return view('_admin.tags.edit.index', compact(
             'tag',
