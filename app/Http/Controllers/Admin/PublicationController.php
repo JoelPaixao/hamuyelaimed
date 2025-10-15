@@ -5,17 +5,59 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Publication;
+use Illuminate\Support\Facades\Auth;
 
 class PublicationController extends Controller
 {
     public function index()
     {
         $publications = Publication::orderByDesc('id')->get();
-        return view('_admin.publications.list.index', compact('publications'));
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.publications.list.index', compact(
+            'publications',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
     public function create()
     {
-        return view('_admin.publications.create.index');
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.publications.create.index', compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     public function store(Request $request)
@@ -58,7 +100,7 @@ class PublicationController extends Controller
             'date' => $request->date,
             'file' => $fileName,
             'cover' => $imageName,
-           
+
         ]);
 
         return redirect()->route('admin.publication.index')->with('success', 'Publicação criada com sucesso!');
@@ -68,12 +110,54 @@ class PublicationController extends Controller
 
     public function show(Publication $publication)
     {
-        return view('_admin.publications.details.index', compact('publication'));
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.publications.details.index', compact(
+            'publication',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     public function edit(Publication $publication)
     {
-        return view('_admin.publications.edit.index', compact('publication'));
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.publications.edit.index', compact(
+            'publication',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     public function update(Request $request, Publication $publication)
@@ -128,7 +212,7 @@ class PublicationController extends Controller
 
     public function destroy(Publication $publication)
     {
-        
+
         $publication->delete();
         return redirect()->route('admin.publication.index')->with('success', 'Publicação excluída com sucesso!');
     }

@@ -162,7 +162,7 @@
                                     </div>
                                 </div>
                                 <div class="progress mt-2 ht-3">
-                                    <div class="progress-bar bg-warning" role="progressbar"
+                                    <div class="progress-bar bg-secondary" role="progressbar"
                                         style="width: {{ $filedNewsPrecent ?? '63' }}%"></div>
                                 </div>
                             </div>

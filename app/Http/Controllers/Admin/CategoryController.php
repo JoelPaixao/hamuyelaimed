@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\TypeCategory;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Auth;
 
 class CategoryController extends Controller
 {
@@ -19,7 +20,29 @@ class CategoryController extends Controller
     {
         $categories = Category::with('typeCategory')->orderByDesc('id')->get();
         //$categories = Category::all();
-        return view('_admin.categories.list.index', compact('categories'));
+
+        /* Alerts */
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.categories.list.index', compact(
+            'categories',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -31,7 +54,29 @@ class CategoryController extends Controller
     {
         /*  $typeCategories = typeCategory::where('name->name')->get(); */
         $typeCategories = TypeCategory::all();
-        return view('_admin.categories.create.index', compact('typeCategories'));
+
+        /* Alerts */
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.categories.create.index', compact(
+            'typeCategories',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -83,7 +128,27 @@ class CategoryController extends Controller
     {
         //
 
-        return view('_admin.categories.details.index', ['category' => $category]);
+        /* Alerts */
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.categories.details.index', ['category' => $category], compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -96,7 +161,30 @@ class CategoryController extends Controller
     {
         //
         $typeCategories = TypeCategory::all();
-        return view('_admin.categories.edit.index', compact('category', 'typeCategories'));
+
+        /* Alerts */
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.categories.edit.index', compact(
+            'category',
+            'typeCategories',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**

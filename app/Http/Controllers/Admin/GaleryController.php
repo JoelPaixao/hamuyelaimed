@@ -5,18 +5,61 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Galery;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class GaleryController extends Controller
 {
     public function index()
     {
         $galeries = Galery::orderByDesc('id')->get();
-        return view('_admin.galeries.list.index', compact('galeries'));
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
     }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.galeries.list.index', compact(
+            'galeries',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
+    }
+
     public function create()
     {
-        return view('_admin.galeries.create.index');
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
     }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.galeries.create.index', compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
+    }
+
     public function store(Request $request)
     {
         $request->validate([
@@ -42,14 +85,58 @@ class GaleryController extends Controller
         ]);
         return redirect()->route('admin.galery.index')->with('success', 'Galeria criada com sucesso.');
     }
+
     public function show(Galery $galery)
     {
-        return view('_admin.galeries.details.index', compact('galery'));
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
     }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.galeries.details.index', compact(
+            'galery',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
+    }
+
     public function edit(Galery $galery)
     {
-        return view('_admin.galeries.edit.index', compact('galery'));
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
     }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.galeries.edit.index', compact(
+            'galery',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
+    }
+
     public function update(Request $request, Galery $galery)
     {
        // Validação

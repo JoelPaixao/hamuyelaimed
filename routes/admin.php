@@ -4,11 +4,9 @@
 
 /* Admin controllers */
 use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\CommentController;
-use App\Http\Controllers\Admin\AuthorController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\TypeCategoryController;
 use App\Http\Controllers\Admin\PublicationController;
@@ -17,7 +15,8 @@ use App\Http\Controllers\Admin\GaleryController;
 use App\Http\Controllers\Admin\AdvertisementController;
 use App\Http\Controllers\Admin\dashController;
 use App\Http\Controllers\Auth\SocialAuthController;
-use App\Http\Controllers\Auth\VerificationController;
+use App\Http\Controllers\Admin\AlertsController;
+use App\Http\Controllers\Admin\ActivityLogController;
 /* end admin controllers */
 
 /* auth controllers */
@@ -35,19 +34,18 @@ route::get('/analytics', function () {
 Auth::routes(['verify' => true]);
 
 /* Routas de admin */
-Route::group(['middleware' => ['auth', 'role:admin']], function () {
+Route::group([
+    'middleware' => ['auth', 'role:admin', \App\Http\Middleware\LogUserActivity::class]
+], function () {
 
-    /* dasboard */
-    /* Route::get('/admin', 'HomeController@index')->name('home'); */
+    /* Dashboard */
     Route::redirect('/admin', 'admin/dashboard')->name('dashboard');
-    /* Route::get('admin/dashboard', function () { */
-
     Route::get('/admin/dashboard', [dashController::class, 'management'])->name('admin.dashboard');
-        /* return view('_admin.dashboard.crm.index'); */
-    /* }); */
-    /* end dasboard */
 
-    /* users routes */
+    /* Rota de Logging (página de visualização de logs) */
+    Route::get('/admin/activity-logs', [ActivityLogController::class, 'index'])->name('activity.logs');
+
+    /* Users routes */
     Route::prefix('admin.users')->name('admin.')->group(function () {
         Route::get('user', [UserController::class, 'index'])->name('user.index');
         Route::get('create', [UserController::class, 'create'])->name('user.create');
@@ -60,8 +58,19 @@ Route::group(['middleware' => ['auth', 'role:admin']], function () {
     /* end users routes */
 
 });
+
+
 /* Routas Editor */
-Route::group(['middleware' => ['auth', 'role:admin,editor']], function () {
+Route::group([
+    'middleware' => ['auth', 'role:admin,editor', \App\Http\Middleware\LogUserActivity::class]
+], function () {
+
+    /* Users Route - Profile */
+    Route::prefix('admin.users')->name('admin.')->group(function () {
+        Route::get('details/{user}', [UserController::class, 'show'])->name('user.show');
+        Route::get('edit/{user}', [UserController::class, 'edit'])->name('user.edit');
+    });
+    /* end users routes */
 
     /*Category routes*/
     Route::prefix('admin.categories')->name('admin.')->group(function () {
@@ -74,6 +83,9 @@ Route::group(['middleware' => ['auth', 'role:admin,editor']], function () {
         Route::get('delete/{category}', [CategoryController::class, 'destroy'])->name('category.delete');
     });
 
+    Route::post('/notifications/mark-all-read', [AlertsController::class, 'markAllRead'])->name('notifications.markAllRead');
+    Route::get('/notifications', [AlertsController::class, 'index'])->name('notifications.all');
+
     /* news routes */
     Route::prefix('admin.news')->name('admin.')->group(function () {
         Route::get('news', [NewsController::class, 'index'])->name('news.index');
@@ -84,6 +96,18 @@ Route::group(['middleware' => ['auth', 'role:admin,editor']], function () {
         Route::get('details/{news}', [NewsController::class, 'show'])->name('news.view');
         Route::get('newsDelete/{news}', [NewsController::class, 'destroy'])->name('news.delete');
         Route::resource('tags', TagController::class);
+    });
+
+    /* news routes */
+    Route::prefix('admin.news')->name('admin.')->group(function () {
+        Route::get('newsArchived', [NewsController::class, 'arquivadas'])->name('newsArchived.index');
+        /* Route::get('create', [NewsController::class, 'create'])->name('news.create');
+        Route::post('newsStore', [NewsController::class, 'store'])->name('news.store');
+        Route::get('edit/{news}', [NewsController::class, 'edit'])->name('news.edit');
+        Route::put('newsUpdate/{news}', [NewsController::class, 'update'])->name('news.update');
+        Route::get('details/{news}', [NewsController::class, 'show'])->name('news.view');
+        Route::get('newsDelete/{news}', [NewsController::class, 'destroy'])->name('news.delete'); */
+        /* Route::resource('tags', TagController::class); */
     });
 
     /* comments routes */
@@ -101,8 +125,7 @@ Route::group(['middleware' => ['auth', 'role:admin,editor']], function () {
         Route::get('tags', [TagController::class, 'index'])->name('tags.index');
         Route::get('create', [TagController::class, 'create'])->name('tag.create');
         Route::post('tagStore', [TagController::class, 'store'])->name('tag.store');
-        Route::get('edit
-/{tag}', [TagController::class, 'edit'])->name('tag.edit');
+        Route::get('edit/{tag}', [TagController::class, 'edit'])->name('tag.edit');
         Route::put('tagUpdate/{tag}', [TagController::class, 'update'])->name('tag.update');
         Route::get('tagView/{tag}', [TagController::class, 'show'])->name('tag.view');
         Route::get('tagDelete/{tag}', [TagController::class, 'destroy'])->name('tag.delete');
@@ -151,7 +174,16 @@ Route::group(['middleware' => ['auth', 'role:admin,editor']], function () {
 
 });
 /* Routas Jornalista*/
-Route::group(['middleware' => ['auth', 'role:admin,editor,jornalista']], function () {
+Route::group([
+    'middleware' => ['auth', 'role:admin,editor,jornalista', \App\Http\Middleware\LogUserActivity::class]
+], function () {
+
+    /* Users Route - Profile */
+    Route::prefix('admin.users')->name('admin.')->group(function () {
+        Route::get('details/{user}', [UserController::class, 'show'])->name('user.show');
+        Route::get('edit/{user}', [UserController::class, 'edit'])->name('user.edit');
+    });
+    /* end users routes */
 
     /* news routes */
     Route::prefix('admin.news')->name('admin.')->group(function () {

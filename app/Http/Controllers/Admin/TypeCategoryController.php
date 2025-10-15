@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\TypeCategory;
-use App\Models\Category;
+use Illuminate\Support\Facades\Auth;
 
 class TypeCategoryController extends Controller
 {
@@ -19,7 +19,28 @@ class TypeCategoryController extends Controller
         //
         // This method can be used to return a list of type categories.
         $typeCategories = TypeCategory::orderByDesc('id')->get();
-        return view('_admin.typeCategories.list.index', compact('typeCategories'));
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.typeCategories.list.index', compact(
+            'typeCategories',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -29,9 +50,28 @@ class TypeCategoryController extends Controller
      */
     public function create()
     {
-        //
         // This method can be used to return a view for creating a new type category.
-        return view('_admin.typeCategories.create.index');
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.typeCategories.create.index', compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -79,7 +119,27 @@ class TypeCategoryController extends Controller
     {
         //
         // This method can be used to show a specific type category.
-        return view('_admin.typeCategories.details.index', ['typeCategory' => $typeCategory]);
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.typeCategories.details.index', ['typeCategory' => $typeCategory], compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**
@@ -92,7 +152,27 @@ class TypeCategoryController extends Controller
     {
         //
         // This method can be used to return a view for editing a specific type category.
-        return view('_admin.typeCategories.edit.index', ['typeCategory' => $typeCategory]);
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.typeCategories.edit.index', ['typeCategory' => $typeCategory], compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
 
     /**

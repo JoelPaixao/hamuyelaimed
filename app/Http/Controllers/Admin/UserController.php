@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
@@ -17,12 +18,54 @@ class UserController extends Controller
     public function index()
     {
         $users = User::all();
-        return view('_admin.users.list.index', compact('users'));
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
+    }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.users.list.index', compact(
+            'users',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
     }
     public function create()
     {
-        return view('_admin.users.create.index');
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
     }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.users.create.index', compact(
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
+    }
+
     /*
     {
         // Validação dos campos
@@ -82,6 +125,7 @@ class UserController extends Controller
             $image->move(public_path('img/users'), $imageName);
             $dados['image'] = $imageName;
         }
+
         $senha = Hash::make($request->password);
         $dados['password'] = $senha;
         //criando um novo user
@@ -92,14 +136,58 @@ class UserController extends Controller
             return redirect()->back()->with('Error', 'Erro ao cadastrar utilizador');
         }
     }
+
     public function show(User $user)
     {
-        return view('_admin.users.details.index', compact('user'));
+
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
     }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.users.details.index', compact(
+            'user',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
+    }
+
     public function edit(User $user)
     {
-        return view('_admin.users.edit.index', compact('user'));
+        $admin = Auth::user();
+       $notifications = auth()->user()->notifications()->latest()->get();
+
+// Adiciona o usuário autor de cada notificação
+$notifications->each(function ($notif) {
+    if (isset($notif->data['user_id'])) {
+        $notif->user = User::find($notif->data['user_id']);
+    } else {
+        $notif->user = null;
     }
+});          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.users.edit.index', compact(
+            'user',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
+    }
+
     public function update(Request $request, User $user)
     {
         //validação dos dados

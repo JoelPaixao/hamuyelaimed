@@ -8,7 +8,7 @@
         <div class="container">
             <ul class="breadcumb-menu">
                 <li><a href="home-newspaper.html">Home</a></li>
-                <li>Blog Masonary</li>
+                <li>Biblioteca Digital</li>
             </ul>
         </div>
     </div>

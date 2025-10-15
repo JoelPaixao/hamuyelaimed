@@ -17,7 +17,7 @@
                         <p class="fs-12 fw-medium text-muted">Sorry, the page you are looking for can't be found. Please
                             check the URL or try to a different page on our site.</p>
                         <div class="mt-5">
-                            <a href="/" class="btn btn-light-brand w-100">Back Home</a>
+                            <a href="/login" class="btn btn-light-brand w-100">Back Home</a>
                         </div>
                     </div>
                 </div>

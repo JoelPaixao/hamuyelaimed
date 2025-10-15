@@ -2274,93 +2274,66 @@
                             </div>
                         </div>
                     </div> --}}
+
+                    {{-- Notificações - Alerts --}}
                     <div class="dropdown nxl-h-item">
                         <a class="nxl-head-link me-3" data-bs-toggle="dropdown" href="#" role="button"
                             data-bs-auto-close="outside">
                             <i class="feather-bell"></i>
-                            <span class="badge bg-danger nxl-h-badge">3</span>
+                            @if ($unreadCount > 0)
+                                <span class="badge bg-danger nxl-h-badge">{{ $unreadCount }}</span>
+                            @endif
                         </a>
+
                         <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-notifications-menu">
                             <div class="d-flex justify-content-between align-items-center notifications-head">
-                                <h6 class="fw-bold text-dark mb-0">Notifications</h6>
-                                <a href="javascript:void(0);" class="fs-11 text-success text-end ms-auto"
-                                    data-bs-toggle="tooltip" title="Make as Read">
-                                    <i class="feather-check"></i>
-                                    <span>Make as Read</span>
-                                </a>
+                                <h6 class="fw-bold text-dark mb-0">Notificações</h6>
+                                @if ($unreadCount > 0)
+                                    <form action="{{ route('notifications.markAllRead') }}" method="POST">
+                                        @csrf
+                                        <button class="btn btn-link fs-11 text-success p-0">Marcar todas como
+                                            lidas</button>
+                                    </form>
+                                @endif
                             </div>
-                            <div class="notifications-item">
-                                <img src="{{ url('assets/images/avatar/2.png') }}" alt=""
-                                    class="rounded me-3 border">
-                                <div class="notifications-desc">
-                                    <a href="javascript:void(0);" class="font-body text-truncate-2-line"> <span
-                                            class="fw-semibold text-dark">Malanie Hanvey</span> We should talk about
-                                        that at lunch!</a>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <div class="notifications-date text-muted border-bottom border-bottom-dashed">
-                                            2 minutes ago</div>
-                                        <div class="d-flex align-items-center float-end gap-2">
-                                            <a href="javascript:void(0);"
-                                                class="d-block wd-8 ht-8 rounded-circle bg-gray-300"
-                                                data-bs-toggle="tooltip" title="Make as Read"></a>
-                                            <a href="javascript:void(0);" class="text-danger"
-                                                data-bs-toggle="tooltip" title="Remove">
-                                                <i class="feather-x fs-12"></i>
-                                            </a>
+
+                            @forelse($notifications->take(3) as $notif)
+                                <div class="notifications-item">
+                                    {{-- Imagem do autor (usuário que arquivou/publicou) --}}
+                                    @if ($notif->user && $notif->user->image)
+                                        <img src="{{ url('img/users/' . $notif->user->image) }}" alt="Autor"
+                                            class="rounded-circle me-3 border"
+                                            style="width: 40px; height: 40px; object-fit: cover;">
+                                    @else
+                                        <img src="{{ url('assets/images/user.png') }}" alt="Sem foto"
+                                            class="rounded-circle me-3 border"
+                                            style="width: 40px; height: 40px; object-fit: cover;">
+                                    @endif
+                                    <div class="notifications-desc">
+                                        <a href="{{ route('admin.news.view', $notif->data['id']) }}" class="font-body">
+                                            {!! $notif->data['message'] !!}
+                                        </a>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div
+                                                class="notifications-date text-muted border-bottom border-bottom-dashed">
+                                                {{ $notif->created_at->diffForHumans() }}
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="notifications-item">
-                                <img src="{{ url('assets/images/avatar/3.png') }}" alt=""
-                                    class="rounded me-3 border">
-                                <div class="notifications-desc">
-                                    <a href="javascript:void(0);" class="font-body text-truncate-2-line"> <span
-                                            class="fw-semibold text-dark">Valentine Maton</span> You can download the
-                                        latest invoices now.</a>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <div class="notifications-date text-muted border-bottom border-bottom-dashed">
-                                            36 minutes ago</div>
-                                        <div class="d-flex align-items-center float-end gap-2">
-                                            <a href="javascript:void(0);"
-                                                class="d-block wd-8 ht-8 rounded-circle bg-gray-300"
-                                                data-bs-toggle="tooltip" title="Make as Read"></a>
-                                            <a href="javascript:void(0);" class="text-danger"
-                                                data-bs-toggle="tooltip" title="Remove">
-                                                <i class="feather-x fs-12"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="notifications-item">
-                                <img src="{{ url('assets/images/avatar/4.png') }}" alt=""
-                                    class="rounded me-3 border">
-                                <div class="notifications-desc">
-                                    <a href="javascript:void(0);" class="font-body text-truncate-2-line"> <span
-                                            class="fw-semibold text-dark">Archie Cantones</span> Don't forget to
-                                        pickup Jeremy after school!</a>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <div class="notifications-date text-muted border-bottom border-bottom-dashed">
-                                            53 minutes ago</div>
-                                        <div class="d-flex align-items-center float-end gap-2">
-                                            <a href="javascript:void(0);"
-                                                class="d-block wd-8 ht-8 rounded-circle bg-gray-300"
-                                                data-bs-toggle="tooltip" title="Make as Read"></a>
-                                            <a href="javascript:void(0);" class="text-danger"
-                                                data-bs-toggle="tooltip" title="Remove">
-                                                <i class="feather-x fs-12"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            @empty
+                                <div class="text-center text-muted p-3">Sem notificações.</div>
+                            @endforelse
+
                             <div class="text-center notifications-footer">
-                                <a href="javascript:void(0);" class="fs-13 fw-semibold text-dark">Alls
-                                    Notifications</a>
+                                <a href="{{ route('admin.newsArchived.index') }}"
+                                    class="fs-13 fw-semibold text-dark">Ver
+                                    todas</a>
                             </div>
                         </div>
                     </div>
+                    {{-- Fim de Alerts --}}
+
                     <ul class="dropdown nxl-h-item">
                         <!-- Authentication Links -->
                         @guest
@@ -2378,13 +2351,15 @@
                                     <a href="javascript:void(0);" data-bs-toggle="dropdown" role="button"
                                         data-bs-auto-close="outside">
                                         <img src="{{ url('img/users/' . Auth::user()->image) }}" alt="user-image"
-                                            class="img-fluid user-avtar me-0">
+                                            class="img-fluid user-avtar me-0 "
+                                            style="width: 50px; height: 50px; object-fit: cover;">
                                     </a>
                                 @else
                                     <a href="javascript:void(0);" data-bs-toggle="dropdown" role="button"
                                         data-bs-auto-close="outside">
                                         <img src="{{ url('assets/images/user.png') }}" alt="user-image"
-                                            class="img-fluid user-avtar me-0">
+                                            class="img-fluid user-avtar me-0"
+                                            style="width: 40px; height: 40px; object-fit: cover;">
                                     </a>
                                 @endif
                                 <div class="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">
@@ -2397,6 +2372,7 @@
                                         </div>
                                         <p class="fs-11 text-muted mb-0">{{ Auth::user()->email }}</p>
                                     </div>
+                                    <a class="dropdown-item" href="{{ route('admin.user.show', Auth::id()) }}">Meu Perfil</a>
                                     <a class="dropdown-item" href="/">Website</a>
                                     <a class="dropdown-item" href="/login"
                                         onclick="event.preventDefault();

@@ -11,7 +11,7 @@ use App\Models\Comment;
 class User extends Authenticatable implements MustVerifyEmail
 {
     use Notifiable;
-    
+
     protected $fillable = [
         'name',
         'email',

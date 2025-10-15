@@ -12,8 +12,12 @@
                     <h5 class="m-b-10">user</h5>
                 </div>
                 <ul class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="/admin">Home</a></li>
-                    <li class="breadcrumb-item">Edit</li>
+                    <li class="breadcrumb-item">
+                        @can('is-admin')
+                            <a href="/admin">Home</a>
+                        @endcan
+                    </li>
+                    <li class="breadcrumb-item">Editar Perfil</li>
                 </ul>
             </div>
             <div class="page-header-right ms-auto">
@@ -25,7 +29,7 @@
                         </a>
                     </div>
                     <div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
-                        <div class="dropdown filter-dropdown">
+                        {{-- <div class="dropdown filter-dropdown">
                             <a class="btn btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 10"
                                 data-bs-auto-close="outside">
                                 <i class="feather-filter me-2"></i>
@@ -69,17 +73,9 @@
                                     </div>
                                 </div>
                                 <div class="dropdown-divider"></div>
-                                {{-- <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="feather-plus me-3"></i>
-                                    <span>Create New</span>
-                                </a> --}}
-                                {{-- <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="feather-filter me-3"></i>
-                                    <span>Manage Filter</span>
-                                </a> --}}
                             </div>
-                        </div>
-                        <a href="{{ route('admin.user.index') }}" class="btn btn-danger">
+                        </div> --}}
+                        <a href="{{ route('admin.user.show', Auth::id()) }}" class="btn btn-danger">
                             <i class="feather-chevron-left me-2"></i>
                             <span>Voltar</span>
                         </a>
