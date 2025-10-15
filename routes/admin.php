@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\AdvertisementController;
 use App\Http\Controllers\Admin\dashController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Admin\AlertsController;
+use App\Http\Controllers\Admin\ActivityLogController;
 /* end admin controllers */
 
 /* auth controllers */
@@ -33,19 +34,18 @@ route::get('/analytics', function () {
 Auth::routes(['verify' => true]);
 
 /* Routas de admin */
-Route::group(['middleware' => ['auth', 'role:admin']], function () {
+Route::group([
+    'middleware' => ['auth', 'role:admin', \App\Http\Middleware\LogUserActivity::class]
+], function () {
 
-    /* dasboard */
-    /* Route::get('/admin', 'HomeController@index')->name('home'); */
+    /* Dashboard */
     Route::redirect('/admin', 'admin/dashboard')->name('dashboard');
-    /* Route::get('admin/dashboard', function () { */
-
     Route::get('/admin/dashboard', [dashController::class, 'management'])->name('admin.dashboard');
-        /* return view('_admin.dashboard.crm.index'); */
-    /* }); */
-    /* end dasboard */
 
-    /* users routes */
+    /* Rota de Logging (página de visualização de logs) */
+    Route::get('/admin/activity-logs', [ActivityLogController::class, 'index'])->name('activity.logs');
+
+    /* Users routes */
     Route::prefix('admin.users')->name('admin.')->group(function () {
         Route::get('user', [UserController::class, 'index'])->name('user.index');
         Route::get('create', [UserController::class, 'create'])->name('user.create');
@@ -58,8 +58,19 @@ Route::group(['middleware' => ['auth', 'role:admin']], function () {
     /* end users routes */
 
 });
+
+
 /* Routas Editor */
-Route::group(['middleware' => ['auth', 'role:admin,editor']], function () {
+Route::group([
+    'middleware' => ['auth', 'role:admin,editor', \App\Http\Middleware\LogUserActivity::class]
+], function () {
+
+    /* Users Route - Profile */
+    Route::prefix('admin.users')->name('admin.')->group(function () {
+        Route::get('details/{user}', [UserController::class, 'show'])->name('user.show');
+        Route::get('edit/{user}', [UserController::class, 'edit'])->name('user.edit');
+    });
+    /* end users routes */
 
     /*Category routes*/
     Route::prefix('admin.categories')->name('admin.')->group(function () {
@@ -163,7 +174,16 @@ Route::group(['middleware' => ['auth', 'role:admin,editor']], function () {
 
 });
 /* Routas Jornalista*/
-Route::group(['middleware' => ['auth', 'role:admin,editor,jornalista']], function () {
+Route::group([
+    'middleware' => ['auth', 'role:admin,editor,jornalista', \App\Http\Middleware\LogUserActivity::class]
+], function () {
+
+    /* Users Route - Profile */
+    Route::prefix('admin.users')->name('admin.')->group(function () {
+        Route::get('details/{user}', [UserController::class, 'show'])->name('user.show');
+        Route::get('edit/{user}', [UserController::class, 'edit'])->name('user.edit');
+    });
+    /* end users routes */
 
     /* news routes */
     Route::prefix('admin.news')->name('admin.')->group(function () {

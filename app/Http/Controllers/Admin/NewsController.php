@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
 use App\Notifications\NewsArchivedNotification;
 use Illuminate\Support\Facades\Notification;
+use App\Models\ActivityLog;
 
 class NewsController extends Controller
 {
@@ -296,10 +297,21 @@ class NewsController extends Controller
     public function destroy(News $news)
     {
         $user = Auth::user(); // ou request()->user();
+
         if (!$user->isEditor()) {
             abort(403, 'Você não tem permissão para deletar esta notícia.');
         }
         $news->delete();
+
+        /* Criando os logging - Registrando as atividades do site */
+        ActivityLog::create([
+            'user_id' => Auth::id(),
+            'route' => request()->path(),
+            'action' => 'DELETE',
+            'description' => 'Eliminou a notícia: ' . $news->title,
+            'ip_address' => request()->ip(),
+        ]);
+
         return redirect()->route('admin.news.index')
             ->with('success', 'Notícia eliminado com sucesso');
     }
@@ -318,16 +330,16 @@ class NewsController extends Controller
 
         /* Alerts */
         $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        $notifications = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
+        // Adiciona o usuário autor de cada notificação
+        $notifications->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
         $unreadNotifications = $admin->unreadNotifications; // não lidas
         $unreadCount = auth()->user()->unreadNotifications->count();
 

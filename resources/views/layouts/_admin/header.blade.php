@@ -2372,6 +2372,7 @@
                                         </div>
                                         <p class="fs-11 text-muted mb-0">{{ Auth::user()->email }}</p>
                                     </div>
+                                    <a class="dropdown-item" href="{{ route('admin.user.show', Auth::id()) }}">Meu Perfil</a>
                                     <a class="dropdown-item" href="/">Website</a>
                                     <a class="dropdown-item" href="/login"
                                         onclick="event.preventDefault();

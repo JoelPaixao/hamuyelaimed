@@ -123,7 +123,7 @@
                     </a>
                     <ul class="nxl-submenu">
                         <li class="nxl-item"><a class="nxl-link"
-                            href="{{ route('admin.newsArchived.index') }}">Listar de Notícias</a>
+                                href="{{ route('admin.newsArchived.index') }}">Listar de Notícias</a>
                         </li>
                     </ul>
                 </li>
@@ -133,8 +133,7 @@
                                 class="feather-chevron-right"></i></span>
                     </a>
                     <ul class="nxl-submenu">
-                        <li class="nxl-item"><a class="nxl-link"
-                            href="auth-404-cover.html">Listar de Notícias</a>
+                        <li class="nxl-item"><a class="nxl-link" href="auth-404-cover.html">Listar de Notícias</a>
                         </li>
                     </ul>
                 </li>
@@ -218,6 +217,23 @@
                     </li>
                 </ul>
             </li>
+            {{-- Menu Auditorias --}}
+            @can('is-admin')
+                <li class="nxl-item nxl-hasmenu">
+                    <a href="javascript:void(0);" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-activity"></i></span>
+                        <span class="nxl-mtext">Auditorias de Atividades</span><span class="nxl-arrow"><i
+                                class="feather-chevron-right"></i></span>
+                    </a>
+                    <ul class="nxl-submenu">
+                        <li class="nxl-item"><a class="nxl-link" href="{{ route('activity.logs') }}">Auditorias</a>
+                        </li>
+                        {{-- <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.galery.create') }}">Criar
+                            Galeria</a></li> --}}
+                        <!-- <li class="nxl-item"><a class="nxl-link" href="/events/eventsTimesheets">Timesheets Report</a></li> -->
+                    </ul>
+                </li>
+            @endcan
             </ul>
         </div>
     </div>
