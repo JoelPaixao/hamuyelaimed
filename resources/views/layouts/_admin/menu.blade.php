@@ -134,7 +134,7 @@
                                     class="feather-chevron-right"></i></span>
                         </a>
                         <ul class="nxl-submenu">
-                            <li class="nxl-item"><a class="nxl-link" href="#">Lista de Notícias</a>
+                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.newsDraft.index') }}">Lista de Notícias</a>
                             </li>
                         </ul>
                     </li>
