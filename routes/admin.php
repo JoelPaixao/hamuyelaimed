@@ -89,6 +89,8 @@ Route::group([
     /* news routes */
     Route::prefix('admin.news')->name('admin.')->group(function () {
         Route::get('news', [NewsController::class, 'index'])->name('news.index');
+        Route::get('newsArchived', [NewsController::class, 'arquivadas'])->name('newsArchived.index');
+        Route::get('newsDraft', [NewsController::class, 'rascunho'])->name('newsDraft.index');
         Route::get('create', [NewsController::class, 'create'])->name('news.create');
         Route::post('newsStore', [NewsController::class, 'store'])->name('news.store');
         Route::get('edit/{news}', [NewsController::class, 'edit'])->name('news.edit');
@@ -100,7 +102,7 @@ Route::group([
 
     /* news routes */
     Route::prefix('admin.news')->name('admin.')->group(function () {
-        Route::get('newsArchived', [NewsController::class, 'arquivadas'])->name('newsArchived.index');
+        
         /* Route::get('create', [NewsController::class, 'create'])->name('news.create');
         Route::post('newsStore', [NewsController::class, 'store'])->name('news.store');
         Route::get('edit/{news}', [NewsController::class, 'edit'])->name('news.edit');

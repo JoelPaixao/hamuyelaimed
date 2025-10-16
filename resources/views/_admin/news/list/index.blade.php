@@ -11,7 +11,13 @@
                     <h5 class="m-b-10">Notícias</h5>
                 </div>
                 <ul class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="/admin">Home</a></li>
+                    @can('is-admin')
+                        <li class="breadcrumb-item">
+
+                            <a href="/admin">Home</a>
+
+                        </li>
+                    @endcan
                     <li class="breadcrumb-item">Listagem</li>
                 </ul>
             </div>

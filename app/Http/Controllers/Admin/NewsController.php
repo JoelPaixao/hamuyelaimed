@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Notifications\NewsArchivedAlert;
 use App\Notifications\NewsPublichedAlert;
+use App\Notifications\NewsDraftAlert;
 use Illuminate\Http\Request;
 use App\Models\News;
 use App\Models\Tag;
@@ -114,20 +115,27 @@ class NewsController extends Controller
         // Tags
         $news->tags()->sync($request->tags ?? []);
 
-        // Se for arquivada, notificar administradores
+        // Se for arquivada, notificar(alert) administradores
         if ($news->status === 'arquivado') {
 
+            /* Se for arquivada envia um alert no admin e editor */
             Notification::send(User::whereIn('role', ['admin', 'editor'])->get(),
             new NewsArchivedAlert($news)
             );
-        } else if($news->status === 'publicado') {
+        } else if($news->status === 'rascunho') {
+            /* Se estiver em rascunho envia alert o editor e o admin */
+            Notification::send(user::whereIn('role', ['admin', 'editor'])->get(),
+            new NewsDraftAlert($news)
+            );
+        }else if($news->status === 'publicado') {
+
             // Se for aprovado/publicado, notificar administradores e jornalistas
             Notification::send(User::whereIn('role', ['admin', 'editor', 'jornalista'])->get(),
             new NewsPublichedAlert($news)
             );
         }
 
-        // Enviar notificação se for destaque e publicado
+        // Enviar notificação por email se for destaque e publicado
         if ($news->status === 'publicado' && $news->detach === 'destaque') {
             $subscribers = Subscription::all();
             foreach ($subscribers as $subscriber) {
@@ -210,7 +218,7 @@ class NewsController extends Controller
             'status' => 'nullable|in:rascunho,publicado,arquivado',
             'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'date' => 'required|date|after_or_equal:today',
+            /* 'date' => 'required|date|after_or_equal:today', */
             'detach' => 'nullable|in:normal,destaque,premium',
             'category_id' => 'required|exists:categories,id',
             'tags' => 'array',
@@ -223,9 +231,9 @@ class NewsController extends Controller
             'image.image' => 'O arquivo deve ser uma imagem.',
             'image.mimes' => 'A imagem deve ser do tipo: jpeg, png, jpg ou gif.',
             'image.max' => 'A imagem não pode ter mais de 2MB.',
-            'date.required' => 'A data é obrigatória.',
+            /* 'date.required' => 'A data é obrigatória.',
             'date.date' => 'Informe uma data válida.',
-            'date.after_or_equal' => 'A data não pode ser anterior à data atual.',
+            'date.after_or_equal' => 'A data não pode ser anterior à data atual.', */
             'detach.required' => 'O campo destaque é obrigatório.',
             'detach.in' => 'O valor do destaque é inválido.',
             'category_id.required' => 'A categoria é obrigatória.',
@@ -256,13 +264,20 @@ class NewsController extends Controller
         // Atualiza todos os campos
         $news->update($data);
 
-        // Se for arquivada, notificar administradores
+        // Se for arquivada, notificar(alert) administradores
         if ($news->status === 'arquivado') {
 
+            /* Se for arquivada envia um alert no admin e editor */
             Notification::send(User::whereIn('role', ['admin', 'editor'])->get(),
             new NewsArchivedAlert($news)
             );
-        } else if($news->status === 'publicado') {
+        } else if($news->status === 'rascunho') {
+            /* Se estiver em rascunho envia alert o editor e o admin */
+            Notification::send(user::whereIn('role', ['admin', 'editor'])->get(),
+            new NewsDraftAlert($news)
+            );
+        }else if($news->status === 'publicado') {
+
             // Se for aprovado/publicado, notificar administradores e jornalistas
             Notification::send(User::whereIn('role', ['admin', 'editor', 'jornalista'])->get(),
             new NewsPublichedAlert($news)
@@ -344,7 +359,43 @@ class NewsController extends Controller
         $unreadCount = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.news.listarchived.index', compact(
+        return view('_admin.news.list.archived.index', compact(
+            'newsList',
+            'notifications',
+            'unreadNotifications',
+            'unreadCount'
+        ));
+    }
+
+    public function rascunho(Request $request)
+    {
+        // Busca notícias com status 'arquivado' ordenadas por id desc e paginadas
+        $newsList = News::where('status', 'rascunho')
+                        ->orderByDesc('id')
+                        ->paginate(15); // ajusta o número por página se quiseres
+
+        // Mantém filtros/queries (opcional)
+        if ($request->wantsJson()) {
+            return response()->json($newsList);
+        }
+
+        /* Alerts */
+        $admin = Auth::user();
+        $notifications = auth()->user()->notifications()->latest()->get();
+
+        // Adiciona o usuário autor de cada notificação
+        $notifications->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $unreadNotifications = $admin->unreadNotifications; // não lidas
+        $unreadCount = auth()->user()->unreadNotifications->count();
+
+
+        return view('_admin.news.list.draft.index', compact(
             'newsList',
             'notifications',
             'unreadNotifications',

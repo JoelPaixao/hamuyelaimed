@@ -2367,16 +2367,23 @@
                                         <div class="d-flex align-items-center">
                                             <h6 class="text-dark mb-0">
                                                 {{ Auth::user()->name }}
-                                                <span class="badge bg-soft-success text-success ms-1">PRO</span>
+                                                <span class="badge bg-soft-success text-success ms-1">{{Auth::user()->role}}</span>
                                             </h6>
                                         </div>
                                         <p class="fs-11 text-muted mb-0">{{ Auth::user()->email }}</p>
                                     </div>
-                                    <a class="dropdown-item" href="{{ route('admin.user.show', Auth::id()) }}">Meu Perfil</a>
-                                    <a class="dropdown-item" href="/">Website</a>
+                                    <a class="dropdown-item" href="{{ route('admin.user.show', Auth::id()) }}"><i class="feather-user"></i>Meu
+                                        Perfil</a>
+                                    @can('is-admin')
+                                        <a class="dropdown-item" href="{{ route('activity.logs') }}"><i class="feather-activity"></i>Auditoria de
+                                            Atividades</a>
+                                    @endcan
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item" href="/"><i class="feather-globe"></i>Website</a>
+                                    <div class="dropdown-divider"></div>
                                     <a class="dropdown-item" href="/login"
                                         onclick="event.preventDefault();
-                                    document.getElementById('logout-form').submit();">
+                                    document.getElementById('logout-form').submit();"><i class="feather-log-out"></i>
                                         {{ __('Termirar Sessão') }}
                                     </a>
                                 </div>

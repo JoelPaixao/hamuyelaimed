@@ -72,7 +72,7 @@
                         </a>
                         <ul class="nxl-submenu">
                             <li class="nxl-item"><a class="nxl-link"
-                                    href="{{ route('admin.categories.index') }}">Categoria</a></li>
+                                    href="{{ route('admin.categories.index') }}">Lista de Categoria</a></li>
                             <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.category.create') }}">Criar
                                     Categoria</a>
                             </li>
@@ -87,7 +87,7 @@
                                     class="feather-chevron-right"></i></span>
                         </a>
                         <ul class="nxl-submenu">
-                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.tags.index') }}">Tag</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.tags.index') }}">Lista de Tags</a></li>
                             <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.tag.create') }}">Nova Tag</a>
                             </li>
                         </ul>
@@ -108,7 +108,7 @@
                             </a>
                             <ul class="nxl-submenu">
                                 <li class="nxl-item"><a class="nxl-link"
-                                        href="{{ route('admin.news.index') }}">Listar de
+                                        href="{{ route('admin.news.index') }}">Lista de
                                         Notícias</a></li>
                                 <li class="nxl-item"><a class="nxl-link"
                                         href="{{ route('admin.news.create') }}">Nova Notícia</a>
@@ -116,45 +116,31 @@
                         </li>
                     </ul>
                 </li>
-                <li class="nxl-item nxl-hasmenu">
-                    <a href="javascript:void(0);" class="nxl-link">
-                        <span class="nxl-mtext">Notícias Arquivadas</span><span class="nxl-arrow"><i
-                                class="feather-chevron-right"></i></span>
-                    </a>
-                    <ul class="nxl-submenu">
-                        <li class="nxl-item"><a class="nxl-link"
-                                href="{{ route('admin.newsArchived.index') }}">Listar de Notícias</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="nxl-item nxl-hasmenu">
-                    <a href="javascript:void(0);" class="nxl-link">
-                        <span class="nxl-mtext">Notícias em Rascunho</span><span class="nxl-arrow"><i
-                                class="feather-chevron-right"></i></span>
-                    </a>
-                    <ul class="nxl-submenu">
-                        <li class="nxl-item"><a class="nxl-link" href="auth-404-cover.html">Listar de Notícias</a>
-                        </li>
-                    </ul>
-                </li>
+                @can('is-editor')
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-mtext">Notícias Arquivadas</span><span class="nxl-arrow"><i
+                                    class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link"
+                                    href="{{ route('admin.newsArchived.index') }}">Lista de Notícias</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-mtext">Notícias em Rascunho</span><span class="nxl-arrow"><i
+                                    class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.newsDraft.index') }}">Lista de Notícias</a>
+                            </li>
+                        </ul>
+                    </li>
+                @endcan
             </ul>
             </li>
-
-            {{-- Menu Comments --}}
-            {{-- <li class="nxl-item nxl-hasmenu">
-                <a href="javascript:void(0);" class="nxl-link">
-                    <span class="nxl-micon"><i class="feather-edit"></i></span>
-                    <span class="nxl-mtext">Comentários</span><span class="nxl-arrow"><i
-                            class="feather-chevron-right"></i></span>
-                </a>
-                <ul class="nxl-submenu">
-                    <li class="nxl-item"><a class="nxl-link"
-                            href="{{ route('admin.comments.index') }}">Comentários</a>
-                    </li>
-                    <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.comment.create') }}">Criar
-                            Comentário</a></li>
-                </ul>
-            </li> --}}
 
             {{-- Menu publications --}}
             <li class="nxl-item nxl-hasmenu">
@@ -164,8 +150,8 @@
                             class="feather-chevron-right"></i></span>
                 </a>
                 <ul class="nxl-submenu">
-                    <li class="nxl-item"><a class="nxl-link"
-                            href="{{ route('admin.publication.index') }}">Publicações</a>
+                    <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.publication.index') }}">Lista de
+                            Publicações</a>
                     </li>
                     <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.publication.create') }}">Criar
                             Publicação</a></li>
@@ -180,7 +166,8 @@
                             class="feather-chevron-right"></i></span>
                 </a>
                 <ul class="nxl-submenu">
-                    <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.video.index') }}">Videos</a>
+                    <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.video.index') }}">Lista de
+                            Videos</a>
                     </li>
                     <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.video.create') }}">Criar
                             Vídeo</a></li>
@@ -195,7 +182,8 @@
                             class="feather-chevron-right"></i></span>
                 </a>
                 <ul class="nxl-submenu">
-                    <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.galery.index') }}">Galeria</a>
+                    <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.galery.index') }}">Lista de
+                            Galeria</a>
                     </li>
                     <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.galery.create') }}">Criar
                             Galeria</a></li>
@@ -205,15 +193,16 @@
             {{-- Menu Publicidade --}}
             <li class="nxl-item nxl-hasmenu">
                 <a href="javascript:void(0);" class="nxl-link">
-                    <span class="nxl-micon"><i class="feather-at-sign"></i></span>
-                    <span class="nxl-mtext">Publicidade</span><span class="nxl-arrow"><i
+                    <span class="nxl-micon"><i class="feather-volume-2"></i></span>
+                    <span class="nxl-mtext">Anúncios</span><span class="nxl-arrow"><i
                             class="feather-chevron-right"></i></span>
                 </a>
                 <ul class="nxl-submenu">
-                    <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.ads.index') }}">Publicidade</a>
+                    <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.ads.index') }}">Lista de
+                            Anúncios</a>
                     </li>
                     <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.ads.create') }}">Criar
-                            Publicidade</a>
+                            Anúncios</a>
                     </li>
                 </ul>
             </li>
