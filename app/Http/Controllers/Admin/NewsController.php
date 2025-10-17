@@ -25,63 +25,51 @@ class NewsController extends Controller
 {
     public function index()
     {
-        $news = News::orderByDesc('id')->get();
+        $response['news'] = News::orderByDesc('id')->get();
 
         /* Alerts */
-        $admin = Auth::user();
-        $notifications = auth()->user()->notifications()->latest()->get();
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
         // Adiciona o usuário autor de cada notificação
-        $notifications->each(function ($notif) {
+        $response['notifications']->each(function ($notif) {
             if (isset($notif->data['user_id'])) {
                 $notif->user = User::find($notif->data['user_id']);
             } else {
                 $notif->user = null;
             }
         });          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.news.list.index', compact(
-            'news',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.news.list.published.index', $response);
     }
 
     public function create()
     {
         //trazendo as categorias
-        $categories = Category::all();
-        $tags = Tag::all();
-        $users = User::all(); // ou request()->user();
+        $response['categories'] = Category::all();
+        $response['tags'] = Tag::all();
+        $response['users'] = User::all(); // ou request()->user();
 
         /* Alerts */
-        $admin = Auth::user();
-        $notifications = auth()->user()->notifications()->latest()->get();
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
         // Adiciona o usuário autor de cada notificação
-        $notifications->each(function ($notif) {
+        $response['notifications']->each(function ($notif) {
             if (isset($notif->data['user_id'])) {
                 $notif->user = User::find($notif->data['user_id']);
             } else {
                 $notif->user = null;
             }
         });          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.news.create.index', compact(
-            'categories',
-            'tags',
-            'users',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.news.create.index', $response);
     }
 
     public function store(Request $request)
@@ -156,58 +144,48 @@ class NewsController extends Controller
     public function show(News $news)
     {
 
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        /* Alerts */
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
         // Adiciona o usuário autor de cada notificação
-        $notifications->each(function ($notif) {
+        $response['notifications']->each(function ($notif) {
             if (isset($notif->data['user_id'])) {
                 $notif->user = User::find($notif->data['user_id']);
             } else {
                 $notif->user = null;
             }
         });          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.news.details.index', ['news' => $news], compact(
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.news.details.index', ['news' => $news], $response);
     }
 
     public function edit(News $news)
     {
-        $categories = Category::all(); // Or any other query to fetch categories
-        $tags = Tag::all();
-        $users = User::all(); // ou request()->user();
+        $response['categories'] = Category::all(); // Or any other query to fetch categories
+        $response['tags'] = Tag::all();
+        $response['users'] = User::all(); // ou request()->user();
 
         /* Alerts */
-        $admin = Auth::user();
-        $notifications = auth()->user()->notifications()->latest()->get();
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
         // Adiciona o usuário autor de cada notificação
-        $notifications->each(function ($notif) {
+        $response['notifications']->each(function ($notif) {
             if (isset($notif->data['user_id'])) {
                 $notif->user = User::find($notif->data['user_id']);
             } else {
                 $notif->user = null;
             }
         });          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.news.edit.index', ['news' => $news], compact(
-            'categories',
-            'tags',
-            'users',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.news.edit.index', ['news' => $news], $response);
     }
 
     public function update(Request $request, News $news)
@@ -334,72 +312,62 @@ class NewsController extends Controller
     public function arquivadas(Request $request)
     {
         // Busca notícias com status 'arquivado' ordenadas por id desc e paginadas
-        $newsList = News::where('status', 'arquivado')
+        $response['newsList'] = News::where('status', 'arquivado')
                         ->orderByDesc('id')
                         ->paginate(15); // ajusta o número por página se quiseres
 
         // Mantém filtros/queries (opcional)
         if ($request->wantsJson()) {
-            return response()->json($newsList);
+            return response()->json($response['newsList']);
         }
 
         /* Alerts */
-        $admin = Auth::user();
-        $notifications = auth()->user()->notifications()->latest()->get();
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
         // Adiciona o usuário autor de cada notificação
-        $notifications->each(function ($notif) {
+        $response['notifications']->each(function ($notif) {
             if (isset($notif->data['user_id'])) {
                 $notif->user = User::find($notif->data['user_id']);
             } else {
                 $notif->user = null;
             }
         });          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.news.list.archived.index', compact(
-            'newsList',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.news.list.archived.index', $response);
     }
 
     public function rascunho(Request $request)
     {
         // Busca notícias com status 'arquivado' ordenadas por id desc e paginadas
-        $newsList = News::where('status', 'rascunho')
+        $response['newsList'] = News::where('status', 'rascunho')
                         ->orderByDesc('id')
                         ->paginate(15); // ajusta o número por página se quiseres
 
         // Mantém filtros/queries (opcional)
         if ($request->wantsJson()) {
-            return response()->json($newsList);
+            return response()->json($response['newsList']);
         }
 
         /* Alerts */
-        $admin = Auth::user();
-        $notifications = auth()->user()->notifications()->latest()->get();
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
         // Adiciona o usuário autor de cada notificação
-        $notifications->each(function ($notif) {
+        $response['notifications']->each(function ($notif) {
             if (isset($notif->data['user_id'])) {
                 $notif->user = User::find($notif->data['user_id']);
             } else {
                 $notif->user = null;
             }
         });          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.news.list.draft.index', compact(
-            'newsList',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.news.list.draft.index', $response);
     }
 }

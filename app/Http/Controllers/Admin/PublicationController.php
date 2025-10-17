@@ -5,59 +5,53 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Publication;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 class PublicationController extends Controller
 {
     public function index()
     {
-        $publications = Publication::orderByDesc('id')->get();
+        $response['publications'] = Publication::orderByDesc('id')->get();
 
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        /* Alerts */
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        // Adiciona o usuário autor de cada notificação
+        $response['notifications']->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.publications.list.index', compact(
-            'publications',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.publications.list.index', $response);
     }
     public function create()
     {
 
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+       /* Alerts */
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        // Adiciona o usuário autor de cada notificação
+        $response['notifications']->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.publications.create.index', compact(
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.publications.create.index', $response);
     }
 
     public function store(Request $request)
@@ -111,53 +105,45 @@ $notifications->each(function ($notif) {
     public function show(Publication $publication)
     {
 
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        /* Alerts */
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        // Adiciona o usuário autor de cada notificação
+        $response['notifications']->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.publications.details.index', compact(
-            'publication',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.publications.details.index', ['publication' => $publication], $response);
     }
 
     public function edit(Publication $publication)
     {
 
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        /* Alerts */
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        // Adiciona o usuário autor de cada notificação
+        $response['notifications']->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.publications.edit.index', compact(
-            'publication',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.publications.edit.index', ['publication' => $publication], $response);
     }
 
     public function update(Request $request, Publication $publication)

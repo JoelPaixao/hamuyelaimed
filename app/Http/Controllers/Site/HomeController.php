@@ -15,7 +15,7 @@ class HomeController extends Controller
     {
 
         /* Noticia da Categoria Politica com mais destaques */
-        $newsDetach = News::where('status', 'publicado')
+        $response['newsDetach'] = News::where('status', 'publicado')
             ->whereIn('detach', ['destaque','premium']) // apenas notícias destaque
             ->whereHas('category', function ($query) {
                 $query->whereIn('name', [
@@ -29,7 +29,7 @@ class HomeController extends Controller
         /* fim */
 
         /* Sessão Noticia por Categoria - Puxando a noticia mais recente de cada categoria */
-        $news = News::where('status', 'publicado')
+        $response['news'] = News::where('status', 'publicado')
             ->whereIn('id', function ($query) {
                 $query->selectRaw('MAX(id)')
                     ->from('news')
@@ -41,20 +41,20 @@ class HomeController extends Controller
             ->get();
         /* fim */
 
-        $categories = Category::all();
+        $response['categories'] = Category::all();
 
         /* Sessão das Noticias de Hoje */
-        $today = News::where('status', 'publicado')->orderBy('created_at', 'desc')->take(2)->get();
-        $today1 = News::where('status', 'publicado')->where('detach', 'destaque')->orderByDesc('id')->first();
-        $breaknews = News::where('status', 'publicado')->where('detach', 'destaque')->orderByDesc('id')->take(3)->get();
+        $response['today'] = News::where('status', 'publicado')->orderBy('created_at', 'desc')->take(2)->get();
+        $response['today1'] = News::where('status', 'publicado')->where('detach', 'destaque')->orderByDesc('id')->first();
+        $response['breaknews'] = News::where('status', 'publicado')->where('detach', 'destaque')->orderByDesc('id')->take(3)->get();
 
         /* Modal de Subscrição */
-        $subscription = News::where('status', 'publicado')->where('detach', 'destaque')->orderByDesc('id')->first();
+        $response['subscription'] = News::where('status', 'publicado')->where('detach', 'destaque')->orderByDesc('id')->first();
 
         /* --------- Sessão da Categoria de Notícias (algumas categorias) ----------------- */
 
         /* Noticias da categoria Politicas */
-        $newsPolicy = News::where('status', 'publicado')
+        $response['newsPolicy'] = News::where('status', 'publicado')
             ->whereHas('category', function ($query) {
                 $query->whereIn('name', ['Política', 'Politícas']);
             })
@@ -62,7 +62,7 @@ class HomeController extends Controller
             ->get();
 
         /* Noticias da categoria Culturas */
-        $newsCulture = News::where('status', 'publicado')
+        $response['newsCulture'] = News::where('status', 'publicado')
             ->whereHas('category', function ($query) {
                 $query->whereIn('name', ['Cultura', 'Culturas']);
             })
@@ -70,7 +70,7 @@ class HomeController extends Controller
             ->get();
 
         /* Noticias de Categoria Desportos */
-        $newsSports = News::where('status', 'publicado')
+        $response['newsSports'] = News::where('status', 'publicado')
             ->whereHas('category', function ($query) {
                 $query->whereIn('name', ['Desporto', 'Desportos']);
             })
@@ -80,7 +80,7 @@ class HomeController extends Controller
         /* --------- Sessão Ciências e Tecnologia */
 
         /* exibindo a mais recente e destacada */
-        $newsTech1 = News::where('status', 'publicado')
+        $response['newsTech1'] = News::where('status', 'publicado')
             ->where('detach', 'destaque') // apenas notícias destaque
             ->whereHas('category', function ($query) {
                 $query->whereIn('name', [
@@ -95,7 +95,7 @@ class HomeController extends Controller
 
 
         /* exibindo as 4 primeiras mais recentas */
-        $newsTech = News::where('status', 'publicado')
+        $response['newsTech'] = News::where('status', 'publicado')
             ->whereHas('category', function ($query) {
             $query->whereIn('name', ['Tecnologia', 'Tecnologia'])->orderByDesc('id');
         })
@@ -103,7 +103,7 @@ class HomeController extends Controller
         ->get();
 
         /* Sessão de Economia e Negocio */
-        $Economic = News::where('status', 'publicado')
+        $response['Economic'] = News::where('status', 'publicado')
             ->whereHas('category', function ($query) {
             $query->whereIn('name', ['Economia', 'Economias'])->orderByDesc('id');
         })
@@ -111,47 +111,28 @@ class HomeController extends Controller
         ->get();
 
         /* Sessão de Sociedade */
-        $Society = News::where('status', 'publicado')
+        $response['Society'] = News::where('status', 'publicado')
         ->whereHas('category', function ($query) {
             $query->whereIn('name', ['Sociedade', 'Sociedades'])->orderByDesc('id');
         })
         ->take(5)
         ->get();
 
-        $categories = Category::where('name')->get();
+        $response['categories'] = Category::where('name')->get();
 
-        $footerCategory = Category::select('name')
+        $response['footerCategory'] = Category::select('name')
             ->distinct()
             ->take(5)
             ->get();
 
         /* Sessão de Videos */
-        $videos = Video::where('detach', 'destaque')->orderByDesc('id')->first();
+        $response['videos'] = Video::where('detach', 'destaque')->orderByDesc('id')->first();
 
         /* Posts Recentes no Footer */
-        $Recent = News::where('status', 'publicado')->orderBy('updated_at', 'desc')->take(2)->get();
+        $response['Recent'] = News::where('status', 'publicado')->orderBy('updated_at', 'desc')->take(2)->get();
 
-        $ads = Advertisement::orderByDesc('id')->take(1)->get();
+        $response['ads'] = Advertisement::orderByDesc('id')->take(1)->get();
 
-        return view('site.home.index', compact(
-            'categories',
-            'footerCategory',
-            'news',
-            'today',
-            'today1',
-            'newsPolicy',
-            'newsTech',
-            'newsTech1',
-            'newsCulture',
-            'newsSports',
-            'breaknews',
-            'videos',
-            'subscription',
-            'newsDetach',
-            'Recent',
-            'Economic',
-            'Society',
-            'ads'
-        ));
+        return view('site.home.index', $response);
     }
 }

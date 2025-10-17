@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\News;
+use App\Models\User;
 use App\Models\Tag; // Assuming you have a Tag model
 use Illuminate\Support\Facades\Auth;
 
@@ -19,29 +20,25 @@ class TagController extends Controller
     {
         //
         // This method should return a view for listing tags.
-        $tags = Tag::orderByDesc('id')->get();
+        $response['tags'] = Tag::orderByDesc('id')->get();
 
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        /* Alerts */
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        // Adiciona o usuário autor de cada notificação
+        $response['notifications']->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.tags.list.index', compact(
-            'tags',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.tags.list.index', $response);
     }
 
     /**
@@ -53,29 +50,25 @@ $notifications->each(function ($notif) {
     {
         //
         // This method should return a view for creating a new tag.
-        $news = News::all(); // Fetch all news for potential tag association
+        $response['news'] = News::all(); // Fetch all news for potential tag association
 
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        /* Alerts */
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        // Adiciona o usuário autor de cada notificação
+        $response['notifications']->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.tags.create.index', compact(
-            'news',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.tags.create.index', $response);
     }
 
     /**
@@ -118,30 +111,24 @@ $notifications->each(function ($notif) {
      */
     public function show(Tag $tag)
     {
-        //
-        // This method should return a view for showing a specific tag.
 
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        /* Alerts */
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        // Adiciona o usuário autor de cada notificação
+        $response['notifications']->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.tags.details.index', compact(
-            'tag',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.tags.details.index', ['tag' => $tag], $response);
     }
 
     /**
@@ -154,30 +141,25 @@ $notifications->each(function ($notif) {
     {
         //
         // This method should return a view for editing a specific tag.
-        $news = News::all(); // Fetch all news for potential tag association
+        $response['news'] = News::all(); // Fetch all news for potential tag association
 
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        /* Alerts */
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        // Adiciona o usuário autor de cada notificação
+        $response['notifications']->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.tags.edit.index', compact(
-            'tag',
-            'news',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.tags.edit.index', ['tag' => $tag], $response);
     }
 
     /**

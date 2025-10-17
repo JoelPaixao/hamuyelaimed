@@ -14,28 +14,23 @@ class ActivityLogController extends Controller
     //
     public function index()
 {
-    $logs = ActivityLog::with('user')->latest()->paginate(20);
+    $response['logs'] = ActivityLog::with('user')->latest()->paginate(20);
 
     /* Alerts */
-        $admin = Auth::user();
-        $notifications = auth()->user()->notifications()->latest()->get();
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
         // Adiciona o usuário autor de cada notificação
-        $notifications->each(function ($notif) {
+        $response['notifications']->each(function ($notif) {
             if (isset($notif->data['user_id'])) {
                 $notif->user = User::find($notif->data['user_id']);
             } else {
                 $notif->user = null;
             }
         });          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
-    return view('_admin.logging.index', compact(
-        'logs',
-        'notifications',
-            'unreadNotifications',
-            'unreadCount'
-    ));
+    return view('_admin.logging.index', $response);
 }
 }
