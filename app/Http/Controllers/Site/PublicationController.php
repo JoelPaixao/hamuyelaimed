@@ -14,31 +14,23 @@ class PublicationController extends Controller
     public function publication()
     {
 
-        $publications = Publication::orderBy('updated_at', 'desc')->paginate(12);
+        $response['publications'] = Publication::orderBy('updated_at', 'desc')->paginate(12);
 
-        $breaknews = News::where('detach', 'destaque')->orderByDesc('id')->get()->take(3);
+        $response['breaknews'] = News::where('detach', 'destaque')->orderByDesc('id')->get()->take(3);
 
-        $subscription = News::where('detach', 'destaque')->orderByDesc('id')->first();
+        $response['subscription'] = News::where('detach', 'destaque')->orderByDesc('id')->first();
 
-        $footerCategory = Category::select('name')
+        $response['footerCategory'] = Category::select('name')
             ->distinct()
             ->get()
             ->take(5);
 
-        $Recent = News::orderBy('updated_at', 'desc')->get()->take(2);
+        $response['Recent'] = News::orderBy('updated_at', 'desc')->get()->take(2);
 
-        $RecentPost = News::orderBy('updated_at', 'desc')->get()->take(4);
+        $response['RecentPost'] = News::orderBy('updated_at', 'desc')->get()->take(4);
 
-        $ads = Advertisement::orderByDesc('id')->take(1)->get();
+        $response['ads'] = Advertisement::orderByDesc('id')->take(1)->get();
 
-        return view('site.multimedia.publication', compact(
-            'publications',
-            'breaknews',
-            'footerCategory',
-            'subscription',
-            'Recent',
-            'RecentPost',
-            'ads'
-        ));
+        return view('site.multimedia.publication', $response);
     }
 }

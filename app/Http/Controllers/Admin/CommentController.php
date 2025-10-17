@@ -20,30 +20,25 @@ class CommentController extends Controller
     public function index()
     {
         //
-        $comments = Comment::orderByDesc('id')->get();
+        $response['comments'] = Comment::orderByDesc('id')->get();
 
         /* Alerts */
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        // Adiciona o usuário autor de cada notificação
+        $response['notifications']->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.comments.list.index', compact(
-            'comments',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.comments.list.index', $response);
     }
 
     /**
@@ -54,33 +49,27 @@ $notifications->each(function ($notif) {
     public function create()
     {
         //
-        $comment = new Comment();
-        $news = News::all(); // Busca todas as notícias cadastradas
-        $users = User::all();
+        $response['comment'] = new Comment();
+        $response['news'] = News::all(); // Busca todas as notícias cadastradas
+        $response['users'] = User::all();
 
         /* Alerts */
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        // Adiciona o usuário autor de cada notificação
+        $response['notifications']->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.comments.create.index', compact(
-            'comment',
-            'news', 'users',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.comments.create.index', $response);
     }
 
     /**
@@ -130,27 +119,23 @@ $notifications->each(function ($notif) {
     {
         //
 
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+       /* Alerts */
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        // Adiciona o usuário autor de cada notificação
+        $response['notifications']->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.comments.details.index', compact(
-            'comment',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.comments.details.index', $response);
     }
 
     /**
@@ -161,34 +146,27 @@ $notifications->each(function ($notif) {
      */
     public function edit(Comment $comment)
     {
-        $comment = Comment::findOrFail($comment->id);
-        $news = News::all();
-        $users = User::all();
+        $response['comment'] = Comment::findOrFail($comment->id);
+        $response['news'] = News::all();
+        $response['users'] = User::all();
 
         /* Alerts */
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-// Adiciona o usuário autor de cada notificação
-$notifications->each(function ($notif) {
-    if (isset($notif->data['user_id'])) {
-        $notif->user = User::find($notif->data['user_id']);
-    } else {
-        $notif->user = null;
-    }
-});          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        // Adiciona o usuário autor de cada notificação
+        $response['notifications']->each(function ($notif) {
+            if (isset($notif->data['user_id'])) {
+                $notif->user = User::find($notif->data['user_id']);
+            } else {
+                $notif->user = null;
+            }
+        });          // todas
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.comments.edit.index', compact(
-            'comment',
-            'news',
-            'users',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.comments.edit.index', $response);
     }
 
     /**

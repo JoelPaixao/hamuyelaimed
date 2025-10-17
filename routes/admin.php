@@ -102,7 +102,7 @@ Route::group([
 
     /* news routes */
     Route::prefix('admin.news')->name('admin.')->group(function () {
-        
+
         /* Route::get('create', [NewsController::class, 'create'])->name('news.create');
         Route::post('newsStore', [NewsController::class, 'store'])->name('news.store');
         Route::get('edit/{news}', [NewsController::class, 'edit'])->name('news.edit');

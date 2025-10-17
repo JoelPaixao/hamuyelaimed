@@ -12,54 +12,45 @@ class PolicyController extends Controller
 {
     public function policy()
     {
-        $news = News::where('status', 'publicado')
+        $response['news'] = News::where('status', 'publicado')
             ->whereHas('category', function ($query) {
                 $query->whereIn('name', ['Política', 'Políticas']);
             })->orderByDesc('id')->paginate(6);
 
-        $categories = Category::where('name')->get();
+        $response['categories'] = Category::where('name')->get();
 
         /* Ultimas noticias - Trás as 3 ultimas noticias*/
-        $breaknews = News::where('status', 'publicado')
+        $response['breaknews'] = News::where('status', 'publicado')
             ->where('detach', 'destaque')
             ->orderByDesc('id')
             ->get()
             ->take(3);
 
         /* Subscrição - mostrando um  modal com a imagem da noticia mais recentes */
-        $subscription = News::where('status', 'publicado')
+        $response['subscription'] = News::where('status', 'publicado')
             ->where('detach', 'destaque')
             ->orderByDesc('id')
             ->first();
 
         /* Footer - trazendo os primeiros 5 nomes das categorias sem repetir nenhum e trás tmbm as duas ultimas noticias*/
-        $footerCategory = Category::select('name')
+        $response['footerCategory'] = Category::select('name')
             ->distinct()
             ->get()
             ->take(5);
 
 
-        $Recent = News::where('status', 'publicado')
+        $response['Recent'] = News::where('status', 'publicado')
             ->orderBy('updated_at', 'desc')
             ->get()
             ->take(2);
 
-        $RecentPost = News::where('status', 'publicado')
+        $response['RecentPost'] = News::where('status', 'publicado')
             ->orderBy('updated_at', 'desc')
             ->get()
             ->take(4);
 
-        $ads = Advertisement::orderByDesc('id')->take(1)->get();
+        $response['ads'] = Advertisement::orderByDesc('id')->take(1)->get();
 
-        return view('site.category.policy.policy', compact(
-            'news',
-            'categories',
-            'breaknews',
-            'footerCategory',
-            'subscription',
-            'Recent',
-            'RecentPost',
-            'ads'
-        ));
+        return view('site.category.policy.policy', $response);
     }
 }

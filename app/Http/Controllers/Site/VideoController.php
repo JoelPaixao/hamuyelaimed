@@ -13,33 +13,24 @@ class VideoController extends Controller
 {
     public function videos()
     {
-        $videos = Video::where('detach', 'destaque')->orderByDesc('id')->get();
-        $videosExpo = Video::orderBy('updated_at', 'desc')->paginate(12);
+        $response['videos'] = Video::where('detach', 'destaque')->orderByDesc('id')->get();
+        $response['videosExpo'] = Video::orderBy('updated_at', 'desc')->paginate(12);
 
-        $breaknews = News::where('detach', 'destaque')->orderByDesc('id')->get()->take(3);
+        $response['breaknews'] = News::where('detach', 'destaque')->orderByDesc('id')->get()->take(3);
 
-        $subscription = News::where('detach', 'destaque')->orderByDesc('id')->first();
+        $response['subscription'] = News::where('detach', 'destaque')->orderByDesc('id')->first();
 
-        $footerCategory = Category::select('name')
+        $response['footerCategory'] = Category::select('name')
             ->distinct()
             ->get()
             ->take(5);
 
-        $Recent = News::orderBy('updated_at', 'desc')->get()->take(2);
+        $response['Recent'] = News::orderBy('updated_at', 'desc')->get()->take(2);
 
-        $RecentPost = News::orderBy('updated_at', 'desc')->get()->take(4);
+        $response['RecentPost'] = News::orderBy('updated_at', 'desc')->get()->take(4);
 
-        $ads = Advertisement::orderByDesc('id')->take(1)->get();
+        $response['ads'] = Advertisement::orderByDesc('id')->take(1)->get();
 
-        return view('site.multimedia.videos', compact(
-            'videos',
-            'breaknews',
-            'footerCategory',
-            'subscription',
-            'Recent',
-            'RecentPost',
-            'ads',
-            'videosExpo'
-        ));
+        return view('site.multimedia.videos', $response);
     }
 }

@@ -13,89 +13,67 @@ class dashController extends Controller
     //
     public function management()
     {
-        $publicNews = count(News::where('status', 'publicado')->get());//número de noticias publicadas
-        $filedNews = count(News::where('status', 'arquivado')->get());//número de notícias arquivadas
-        $draftNews = count(News::where('status', 'rascunho')->get());//número de notícias em rascunho
-        $premiumNews = count(News::where('detach', 'premium')->get());//número de notícias premium
+        $response['publicNews'] = count(News::where('status', 'publicado')->get());//número de noticias publicadas
+        $response['filedNews'] = count(News::where('status', 'arquivado')->get());//número de notícias arquivadas
+        $response['draftNews'] = count(News::where('status', 'rascunho')->get());//número de notícias em rascunho
+        $response['premiumNews'] = count(News::where('detach', 'premium')->get());//número de notícias premium
 
-        $qtdNews = count(News::all());//número total de notícias
+        $response['qtdNews'] = count(News::all());//número total de notícias
 
-        $publicNewsPrecent = number_format((100 * $publicNews)/$qtdNews,1);//porcentagem de notícias publicadas
-        $filedNewsPrecent = number_format((100 * $filedNews)/$qtdNews,1);//porcentagem de notícias arquivadas
-        $draftNewsPrecent = number_format((100 * $draftNews)/$qtdNews,1);//porcentagem de notícias em rascunho
-        $premiumNewsPrecent = number_format((100 * $premiumNews)/$qtdNews,1);//porcentagem de notícias premium
+        $response['publicNewsPrecent'] = number_format((100 * $response['publicNews'])/$response['qtdNews'],1);//porcentagem de notícias publicadas
+        $response['filedNewsPrecent'] = number_format((100 * $response['filedNews'])/$response['qtdNews'],1);//porcentagem de notícias arquivadas
+        $response['draftNewsPrecent'] = number_format((100 * $response['draftNews'])/$response['qtdNews'],1);//porcentagem de notícias em rascunho
+        $response['premiumNewsPrecent'] = number_format((100 * $response['premiumNews'])/$response['qtdNews'],1);//porcentagem de notícias premium
 
-        $users = User::paginate(5);//bucando ustilizadores
+        $response['users'] = User::paginate(5);//bucando ustilizadores
 
         //número de notícias por categoria
-        $economicNews = count( News::whereHas('category', function ($query) {
+        $response['economicNews'] = count( News::whereHas('category', function ($query) {
             $query->where('name', ['Política', 'Políticas']);
         })->orderByDesc('id')->get());
 
-        $economicNewsPercent = number_format((100 * $economicNews)/$qtdNews,1);//porcentagem de notícias econômicas
-        $politicsNews = count(News::whereHas('category', function ($query) {
+        $response['economicNewsPercent'] = number_format((100 * $response['economicNews'])/$response['qtdNews'],1);//porcentagem de notícias econômicas
+        $response['politicsNews'] = count(News::whereHas('category', function ($query) {
             $query->where('name', 'Política');
         })->get());
 
-        $politicsNewsPercent = number_format((100 * $politicsNews)/$qtdNews,1);//porcentagem de notícias políticas
-        $cultureNews = count(News::whereHas('category', function ($query) {
+        $response['politicsNewsPercent'] = number_format((100 * $response['politicsNews'])/$response['qtdNews'],1);//porcentagem de notícias políticas
+        $response['cultureNews'] = count(News::whereHas('category', function ($query) {
             $query->where('name', 'Cultura');
         })->get());
 
-        $cultureNewsPercent = number_format((100 * $cultureNews)/$qtdNews,1);//porcentagem de notícias culturais
-        $technologyNews = count(News::whereHas('category', function ($query) {
+        $response['cultureNewsPercent'] = number_format((100 * $response['cultureNews'])/$response['qtdNews'],1);//porcentagem de notícias culturais
+        $response['technologyNews'] = count(News::whereHas('category', function ($query) {
             $query->where('name', 'Tecnologia');
         })->get());
 
-        $technologyNewsPercent = number_format((100 * $technologyNews)/$qtdNews,1);//porcentagem de notícias tecnológicas
-        $socialNews = count(News::whereHas('category', function ($query) {
+        $response['technologyNewsPercent'] = number_format((100 * $response['technologyNews'])/$response['qtdNews'],1);//porcentagem de notícias tecnológicas
+        $response['socialNews'] = count(News::whereHas('category', function ($query) {
             $query->where('name', 'Sociedade');
         })->get());
 
-        $socialNewsPercent = number_format((100 * $socialNews)/$qtdNews,1);//porcentagem de notícias sociais
+        $response['socialNewsPercent'] = number_format((100 * $response['socialNews'])/$response['qtdNews'],1);//porcentagem de notícias sociais
         //fim número de notícias por categoria
 
         /* Alerts */
-        $admin = Auth::user();
-       $notifications = auth()->user()->notifications()->latest()->get();
+        $response['admin'] = Auth::user();
+        $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
         // Adiciona o usuário autor de cada notificação
-        $notifications->each(function ($notif) {
+        $response['notifications']->each(function ($notif) {
             if (isset($notif->data['user_id'])) {
                 $notif->user = User::find($notif->data['user_id']);
             } else {
-             $notif->user = null;
+                $notif->user = null;
             }
         });          // todas
-        $unreadNotifications = $admin->unreadNotifications; // não lidas
-        $unreadCount = auth()->user()->unreadNotifications->count();
+        $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
+        $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
 
-        return view('_admin.dashboard.crm.index',compact(
-            'qtdNews',
-            'publicNews',
-            'publicNewsPrecent',
-            'filedNews',
-            'filedNewsPrecent',
-            'draftNews',
-            'premiumNews',
-            'draftNewsPrecent',
-            'premiumNewsPrecent',
-            'economicNews',
-            'economicNewsPercent',
-            'politicsNews',
-            'politicsNewsPercent',
-            'cultureNews',
-            'cultureNewsPercent',
-            'technologyNews',
-            'technologyNewsPercent',
-            'socialNews',
-            'socialNewsPercent',
-            'users',
-            'notifications',
-            'unreadNotifications',
-            'unreadCount'
-        ));
+        return view('_admin.dashboard.crm.index', $response);
     }
+
+
 }
