@@ -74,4 +74,10 @@
         </div>
         <!-- [ Main Content ] end -->
     </div>
-@endsection
+    <!-- estilo css do editor de texto -->
+    <script>
+        window.newsId = {{ $news->id }};
+    </script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/46.1.1/ckeditor5.umd.js" crossorigin></script>
+    <script src="{{ url('ckeditor5/main.js') }}"></script>
+@endsection 

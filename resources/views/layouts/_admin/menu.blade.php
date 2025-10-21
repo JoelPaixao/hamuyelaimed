@@ -71,8 +71,8 @@
                                     class="feather-chevron-right"></i></span>
                         </a>
                         <ul class="nxl-submenu">
-                            <li class="nxl-item"><a class="nxl-link"
-                                    href="{{ route('admin.categories.index') }}">Lista de Categoria</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.categories.index') }}">Lista de
+                                    Categoria</a></li>
                             <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.category.create') }}">Criar
                                     Categoria</a>
                             </li>
@@ -87,7 +87,8 @@
                                     class="feather-chevron-right"></i></span>
                         </a>
                         <ul class="nxl-submenu">
-                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.tags.index') }}">Lista de Tags</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.tags.index') }}">Lista de
+                                    Tags</a></li>
                             <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.tag.create') }}">Nova Tag</a>
                             </li>
                         </ul>
@@ -116,10 +117,26 @@
                         </li>
                     </ul>
                 </li>
+                {{-- Noticias sobre desportos --}}
+                <li class="nxl-item nxl-hasmenu">
+                    <a href="javascript:void(0);" class="nxl-link">
+                        <span class="nxl-mtext">Desportos</span><span class="nxl-arrow"><i
+                                class="feather-chevron-right"></i></span>
+                    </a>
+                    <ul class="nxl-submenu">
+                        <li class="nxl-item"><a class="nxl-link" href="#">Lista de Notícias</a>
+                        </li>
+
+                        <li class="nxl-item"><a class="nxl-link" href="#">Criar Notícias</a>
+                        </li>
+                    </ul>
+                </li>
+
                 @can('is-editor')
+                    {{-- Noticias Arquivadas --}}
                     <li class="nxl-item nxl-hasmenu">
                         <a href="javascript:void(0);" class="nxl-link">
-                            <span class="nxl-mtext">Notícias Arquivadas</span><span class="nxl-arrow"><i
+                            <span class="nxl-mtext">Arquivadas</span><span class="nxl-arrow"><i
                                     class="feather-chevron-right"></i></span>
                         </a>
                         <ul class="nxl-submenu">
@@ -128,13 +145,15 @@
                             </li>
                         </ul>
                     </li>
+                    {{-- Noticias em Rascunho --}}
                     <li class="nxl-item nxl-hasmenu">
                         <a href="javascript:void(0);" class="nxl-link">
-                            <span class="nxl-mtext">Notícias em Rascunho</span><span class="nxl-arrow"><i
+                            <span class="nxl-mtext">Rascunho</span><span class="nxl-arrow"><i
                                     class="feather-chevron-right"></i></span>
                         </a>
                         <ul class="nxl-submenu">
-                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.newsDraft.index') }}">Lista de Notícias</a>
+                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.newsDraft.index') }}">Lista
+                                    de Notícias</a>
                             </li>
                         </ul>
                     </li>

@@ -13,10 +13,10 @@ class ActivityLogController extends Controller
 {
     //
     public function index()
-{
-    $response['logs'] = ActivityLog::with('user')->latest()->paginate(20);
+    {
+        $response['logs'] = ActivityLog::with('user')->latest()->paginate(20);
 
-    /* Alerts */
+        /* Alerts */
         $response['admin'] = Auth::user();
         $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
@@ -31,6 +31,6 @@ class ActivityLogController extends Controller
         $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
         $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
-    return view('_admin.logging.index', $response);
-}
+        return view('_admin.logging.index', $response);
+    }
 }

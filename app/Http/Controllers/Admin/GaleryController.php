@@ -99,7 +99,7 @@ class GaleryController extends Controller
         $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.galeries.details.index', ['galery' => $galery] $response);
+        return view('_admin.galeries.details.index', ['galery' => $galery], $response);
     }
 
     public function edit(Galery $galery)

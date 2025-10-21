@@ -1,5 +1,19 @@
 <div class="row">
 
+    {{-- Titlo --}}
+    <div class="col-lg-4 mb-4">
+        <label class="form-label">Titlo da Notícia</label>
+        <input type="text" name="title" class="form-control" value="{{ old('title', $news->title ?? '') }}"
+            placeholder="Ex: INFOSI recebe novos estagiarios">
+    </div>
+
+    {{-- Subtitlo --}}
+    <div class="col-lg-4 mb-4">
+        <label class="form-label">Subtitlo da Notícia</label>
+        <input type="text" name="subtitle" class="form-control" value="{{ old('subtitle', $news->subtitle ?? '') }}"
+            placeholder="Ex: Estão a desenvolver um projeto">
+    </div>
+
     {{-- Name of Tag --}}
     <div class="col-lg-4 mb-4">
         <label class="form-label">Tags</label>
@@ -27,19 +41,7 @@
             @endforeach
         </select>
     </div>
-    {{-- Titlo --}}
-    <div class="col-lg-4 mb-4">
-        <label class="form-label">Titlo da Notícia</label>
-        <input type="text" name="title" class="form-control" value="{{ old('title', $news->title ?? '') }}"
-            placeholder="Ex: INFOSI recebe novos estagiarios">
-    </div>
 
-    {{-- Subtitlo --}}
-    <div class="col-lg-4 mb-4">
-        <label class="form-label">Subtitlo da Notícia</label>
-        <input type="text" name="subtitle" class="form-control" value="{{ old('subtitle', $news->subtitle ?? '') }}"
-            placeholder="Ex: Estão a desenvolver um projeto">
-    </div>
     {{-- Autor --}}
     @can('is-editor')
         {{-- Destaque --}}
@@ -69,19 +71,18 @@
         </div>
     @endcan
 
-    {{-- Fonte --}}
-    {{-- Image --}}
-    <div class="col-lg-4 mb-4">
-        <label class="form-label">Imagem da Notícia</label>
-        <input type="file" name="image" class="form-control" accept="image/*">
-        <small class="text-muted">Formatos suportados: jpg, jpeg, png, gif</small>
-    </div>
-
     {{-- Date --}}
     <div class="col-lg-4 mb-4">
         <label class="form-label">Data de Publicação</label>
         <input type="date" name="date" class="form-control"
             value="{{ old('date', $news->date ?? date('Y-m-d')) }}">
+    </div>
+
+    {{-- Image --}}
+    <div class="col-lg-4 mb-4">
+        <label class="form-label">Imagem da Notícia</label>
+        <input type="file" name="image" class="form-control" accept="image/*">
+        <small class="text-muted">Formatos suportados: jpg, jpeg, png, gif</small>
     </div>
 
     {{-- @if ($news->image)
@@ -102,7 +103,7 @@
     {{-- Descrição --}}
     <div class="col-12 mb-4">
         <label class="form-label">Texto</label>
-        <textarea name="description" class="form-control" rows="4" placeholder="Escreve o corpo da notícia...">{{ old('description', $news->description ?? '') }}</textarea>
+        <textarea name="description" id="editor" rows="4">{{ old('description', $news->description ?? '') }}</textarea>
     </div>
 
     {{-- Botão de Enviar --}}
