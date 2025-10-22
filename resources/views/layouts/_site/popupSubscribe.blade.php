@@ -16,6 +16,10 @@
                 <div class="box-img img-sub">
                     <img src="{{ asset('img/news/' . $subscription->image) }}" alt="Image">
                 </div>
+            @else
+                <div class="box-img img-sub">
+                    <img src="{{ url('site/assets/img/fixo.jpg') }}" alt="Image">
+                </div>
             @endif
             <div class="box-content">
                 <button class="simple-icon popupClose">

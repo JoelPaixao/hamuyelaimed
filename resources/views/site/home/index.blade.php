@@ -6,7 +6,7 @@
     <div class="th-hero-wrapper hero-1" id="hero">
         <div class="hero-slider-1 th-carousel" data-fade="true" data-slide-show="1" data-md-slide-show="1"
             data-adaptive-height="true">
-            @foreach ($newsDetach as $detach)
+            @forelse ($newsDetach as $detach)
                 <div class="th-hero-slide">
                     <div class="th-hero-bg" data-overlay="black" data-opacity="6"
                         data-bg-src="{{ url('img/news/' . $detach->image) }}">
@@ -22,7 +22,7 @@
                             <br>
                             <h3 data-ani="slideinup" data-ani-delay="0.3s" class="box-title-50">
                                 <a class="hover-line"
-                                    href="{{ route('site.newsView', ['news' => $detach->id]) }}">{{ $detach->title }}</a>
+                                    href="{{ route('site.newsView', ['news' => $detach->slug]) }}">{{ $detach->title }}</a>
                             </h3>
                             <div class="blog-meta" data-ani="slideinup" data-ani-delay="0.5s">
                                 <a href="author.html">
@@ -36,24 +36,32 @@
                         </div>
                     </div>
                 </div>
-            @endforeach
+            @empty
+                <div class="th-hero-bg" data-overlay="black" data-opacity="6">
+                    <img src="{{ url('site/assets/img/fixo.jpg') }}" alt="Image" style="width: 100%; height: 30rem;">
+                </div>
+            @endforelse
         </div>
         {{-- Carrossel de Imagens --}}
         <div class="hero-tab-area">
             <div class="container">
                 <div class="hero-tab" data-asnavfor=".hero-slider-1">
-                    @foreach ($newsDetach as $detach)
+                    @forelse ($newsDetach as $detach)
                         <div class="tab-btn active img-detach">
                             <img src="{{ asset('img/news/' . $detach->image) }}" alt="Image">
                         </div>
-                    @endforeach
+                    @empty
+                        <div class="tab-btn active img-detach">
+                            <img src="{{ url('site/assets/img/fixo.jpg') }}" alt="Image">
+                        </div>
+                    @endforelse
                 </div>
             </div>
         </div>
         {{-- Fim de Carrossel de Imagem --}}
     </div>
     {{-- Fim de Sessão dos noticias da categoria Politica com mais destaque e as mais recentes --}}
-    
+
     <!-- ==================== noticias por categoria  ==================== -->
     <div class="space-top">
         <div class="container">
@@ -77,7 +85,8 @@
             {{-- Carrossel da Sessão Noticia por categoria --}}
             <div class="row th-carousel" id="blog-slide7" data-slide-show="4" data-lg-slide-show="3" data-md-slide-show="2"
                 data-sm-slide-show="2">
-                @foreach ($news as $key => $news)
+
+                @forelse ($news as $key => $news )
                     <div class="col-sm-6 col-lg-4 col-xl-3 dark-theme {{ $key == 0 ? 'active' : '' }}">
                         <div class="blog-style3">
                             <div class="blog-img img-card">
@@ -92,7 +101,7 @@
                                 @endforeach
                                 <h3 class="box-title-20">
                                     <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $news]) }}">{{ Str::limit($news->title, 45) }}</a>
+                                        href="{{ route('site.newsView', ['news' => $news->slug]) }}">{{ Str::limit($news->title, 45) }}</a>
                                 </h3>
                                 <div class="blog-meta">
                                     <a href="author.html">
@@ -105,12 +114,20 @@
                             </div>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    <div class="col-12 text-center my-5">
+                        <p class="alert alert-warning fs-6 py-3 px-0">
+                            Nenhuma noticia recente por categoria.
+                        </p>
+                    </div>
+                @endforelse
+
             </div>
 
         </div>
     </div>
     {{-- Fim de noticias por categoria --}}
+
     <!-- ==================== Publicidade ==================== -->
     @foreach ($ads as $ad)
         <div class="container space-top img-ads">
@@ -129,7 +146,8 @@
             <div class="row">
                 <div class="col-xl-3">
                     <div class="row gy-4">
-                        @foreach ($today as $key => $today)
+                        {{-- Noticia de hoje as mais recentes --}}
+                        @forelse ($today as $key => $today)
                             <div class="col-xl-12 col-sm-6" {{ $key == 0 ? 'active' : '' }}>
                                 <div class="blog-style1">
                                     <div class="blog-img img-today">
@@ -143,7 +161,7 @@
                                     </div>
                                     <h3 class="box-title-22">
                                         <a class="hover-line"
-                                            href="{{ route('site.newsView', ['news' => $today]) }}">{{ Str::limit($today->title, 45) }}</a>
+                                            href="{{ route('site.newsView', ['news' => $today->slug]) }}">{{ Str::limit($today->title, 45) }}</a>
                                     </h3>
                                     <div class="blog-meta">
                                         <a href="author.html">
@@ -155,11 +173,18 @@
                                     </div>
                                 </div>
                             </div>
-                        @endforeach
+                        @empty
+                            <div class="col-12 text-center my-5">
+                                <p class="alert alert-warning fs-6 py-3 px-0">
+                                    Nenhuma noticia recente.
+                                </p>
+                            </div>
+                        @endforelse
                     </div>
                 </div>
                 <div class="col-xl-9 mt-4 mt-xl-0">
                     <div class="dark-theme space-40">
+                        {{-- noticia de hoje em destaque --}}
                         @if ($today1)
                             <div class="blog-style3">
                                 <div class="blog-img img-big1">
@@ -174,7 +199,7 @@
                                     @endforeach
                                     <h3 class="box-title-40">
                                         <a class="hover-line"
-                                            href="{{ route('site.newsView', ['news' => $today1]) }}">{{ Str::limit($today1->title, 45) }}</a>
+                                            href="{{ route('site.newsView', ['news' => $today1->slug]) }}">{{ Str::limit($today1->title, 45) }}</a>
                                     </h3>
                                     <div class="blog-meta">
                                         <a href="author.html">
@@ -187,7 +212,14 @@
                                     </div>
                                 </div>
                             </div>
+                        @else
+                            <div class="col-12 text-center my-5">
+                                <p class="alert alert-warning fs-6 py-3 px-0">
+                                    Nenhuma noticia em destaque.
+                                </p>
+                            </div>
                         @endif
+
                     </div>
                 </div>
             </div>
@@ -212,7 +244,6 @@
             </div>
         </div>
     </section>
-
     {{-- ================= Fim de Video de exposição =============== --}}
 
     <!-- ==================== Algumas Categorias ==================== -->
@@ -251,7 +282,7 @@
                                 @endforeach
                                 <h3 class="box-title-24">
                                     <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $today1]) }}">{{ Str::limit($today1->title, 45) }}</a>
+                                        href="{{ route('site.newsView', ['news' => $today1->slug]) }}">{{ Str::limit($today1->title, 45) }}</a>
                                 </h3>
                                 <div class="blog-meta">
                                     <a href="author.html">
@@ -282,7 +313,7 @@
                                     @endif
                                 @endforeach
                                 <h3 class="box-title-20">
-                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $newspolicy]) }}">
+                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $newspolicy->slug]) }}">
                                         {{ Str::limit($newspolicy->title, 45) }}
                                     </a>
                                 </h3>
@@ -313,7 +344,7 @@
                                     @endif
                                 @endforeach
                                 <h3 class="box-title-20">
-                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $newsculture]) }}">
+                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $newsculture->slug]) }}">
                                         {{ Str::limit($newsculture->title, 45) }}
                                     </a>
                                 </h3>
@@ -345,7 +376,7 @@
                                 @endforeach
                                 <h3 class="box-title-20">
                                     <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $newssport->id]) }}">
+                                        href="{{ route('site.newsView', ['news' => $newssport->slug]) }}">
                                         {{ Str::limit($newssport->title, 45) }}
                                     </a>
                                 </h3>
@@ -403,12 +434,18 @@
                                 </div>
                             </div>
                         </div>
+                    @else
+                        <div class="col-12 text-center my-5">
+                            <p class="alert alert-warning fs-6 py-3 px-0">
+                                Nenhuma noticia em destaque.
+                            </p>
+                        </div>
                     @endif
                     {{-- Fim de Noticia de Ciências e Tecnologia com destaque --}}
 
                     {{-- Noticia de Ciências e Tecnologia exibindo as 4 mais recentes --}}
                     <div class="row gy-4">
-                        @foreach ($newsTech as $newstech)
+                        @forelse ($newsTech as $newstech)
                             <div class="col-md-6">
                                 <div class="blog-style2">
                                     <div class="blog-img img-tech">
@@ -423,7 +460,7 @@
                                         @endforeach
                                         <h3 class="box-title-20">
                                             <a class="hover-line"
-                                                href="{{ route('site.newsView', ['news' => $newstech->id]) }}">{{ Str::limit($newstech->title, 50) }}</a>
+                                                href="{{ route('site.newsView', ['news' => $newstech->slug]) }}">{{ Str::limit($newstech->title, 50) }}</a>
                                         </h3>
                                         <div class="blog-meta">
                                             <a href="blog.html">
@@ -434,7 +471,13 @@
                                     </div>
                                 </div>
                             </div>
-                        @endforeach
+                        @empty
+                            <div class="col-12 text-center my-5">
+                                <p class="alert alert-warning fs-6 py-3 px-0">
+                                    Nenhuma noticia recente.
+                                </p>
+                            </div>
+                        @endforelse
                     </div>
                     {{-- Fim de Noticias de Ciencias e Tecnologia exibindo as 4 mais recentes --}}
 
@@ -452,7 +495,7 @@
                     {{-- Sessão de Economia e Negócio --}}
                     <h2 class="sec-title has-line">Economia & Negócio</h2>
                     <div class="mbn-24">
-                        @foreach ($Economic as $economic)
+                        @forelse ($Economic as $economic)
                             <div class="mb-4">
                                 <div class="blog-style4">
                                     <div class="blog-img w-270">
@@ -467,7 +510,7 @@
                                         @endforeach
                                         <h3 class="box-title-22">
                                             <a class="hover-line"
-                                                href="{{ route('site.newsView', ['news' => $economic->id]) }}">{{ $economic->title }}</a>
+                                                href="{{ route('site.newsView', ['news' => $economic->slug]) }}">{{ $economic->title }}</a>
                                         </h3>
                                         <div class="blog-meta">
                                             <a href="author.html">
@@ -483,7 +526,13 @@
                                     </div>
                                 </div>
                             </div>
-                        @endforeach
+                        @empty
+                            <div class="col-12 text-center my-5">
+                                <p class="alert alert-warning fs-6 py-3 px-0">
+                                    Nenhuma noticia recente.
+                                </p>
+                            </div>
+                        @endforelse
                     </div>
                     {{-- Fim da sessão de Economia e Negocio --}}
                 </div>
@@ -508,7 +557,7 @@
                         <div class="widget">
                             <h2 class="sec-title fs-20 has-line">Sociedade</h2>
                             <div class="row gy-4">
-                                @foreach ($Society as $society)
+                                @forelse ($Society as $society)
                                     <div class="col-xl-12 col-md-6">
                                         <div class="blog-style2">
                                             <div class="blog-img img-society">
@@ -523,7 +572,7 @@
                                                 @endforeach
                                                 <h3 class="box-title-20">
                                                     <a class="hover-line"
-                                                        href="{{ route('site.newsView', ['news' => $society->id]) }}">{{ Str::limit($society->title, 50) }}</a>
+                                                        href="{{ route('site.newsView', ['news' => $society->slug]) }}">{{ Str::limit($society->title, 50) }}</a>
                                                 </h3>
                                                 <div class="blog-meta">
                                                     <a href="blog.html">
@@ -534,7 +583,13 @@
                                             </div>
                                         </div>
                                     </div>
-                                @endforeach
+                                @empty
+                                    <div class="col-12 text-center my-5">
+                                        <p class="alert alert-warning fs-6 py-3 px-0">
+                                            Nenhuma noticia recente.
+                                        </p>
+                                    </div>
+                                @endforelse
                             </div>
                         </div>
                         {{-- Fim da sessão de Sociedade --}}

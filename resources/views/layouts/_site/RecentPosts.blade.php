@@ -4,13 +4,13 @@
         <div class="recent-post-wrap">
             <div class="recent-post">
                 <div class="media-img img-footer">
-                    <a href="{{ route('site.newsView', ['news' => $recents->id]) }}"><img
+                    <a href="{{ route('site.newsView', ['news' => $recents->slug]) }}"><img
                             src="{{ asset('img/news/' . $recents->image) }}" alt="Blog Image" /></a>
                 </div>
                 <div class="media-body">
                     <h4 class="post-title">
                         <a class="hover-line"
-                            href="{{ route('site.newsView', ['news' => $recents->id]) }}">{{ Str::limit($recents->title, 50) }}</a>
+                            href="{{ route('site.newsView', ['news' => $recents->slug]) }}">{{ Str::limit($recents->title, 50) }}</a>
                     </h4>
                     <div class="recent-post-meta">
                         <a href="#"><i

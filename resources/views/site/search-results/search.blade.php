@@ -41,7 +41,7 @@
                                                 @endforeach
                                                 <h3 class="box-title-20">
                                                     <a class="hover-line"
-                                                        href="{{ route('site.newsView', ['news' => $item]) }}">{{ Str::limit($item->title, 50) }}</a>
+                                                        href="{{ route('site.newsView', ['news' => $item->slug]) }}">{{ Str::limit($item->title, 50) }}</a>
                                                 </h3>
                                                 <div class="blog-meta">
                                                     <a href="blog.html">

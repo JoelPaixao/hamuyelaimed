@@ -22,34 +22,34 @@ use App\Http\Controllers\Site\CommentController;
                     Site Routes
 -------------------------------------------------------*/
 
-Route::redirect('/', 'site/home');
+Route::redirect('/', 'portal/home');
 /* Route::get('admin/', function () {
     return view('admin.index');
 }); */
 
-Route::get('site/home', [HomeController::class, 'home'])->name('site.home');
+Route::get('portal/home', [HomeController::class, 'home'])->name('site.home');
 /* Route::get('site/contact', [SiteController::class, 'contact'])->name('site.contact');
 Route::get('site/about', [SiteController::class, 'about'])->name('site.about'); */
 /* Routas de Categorias */
 /* Route::get('site/category', [SiteController::class, 'category'])->name('site.category'); */
 
 /* Routas de Categoria - listagem */
-Route::get('site/policy', [PolicyController::class, 'policy'])->name('site.policy');
-Route::get('site/society', [SocietyController::class, 'society'])->name('site.society');
-Route::get('site/economic', [EconomicController::class, 'economic'])->name('site.economic');
-Route::get('site/culture', [CultureController::class, 'culture'])->name('site.culture');
-Route::get('site/tech', [TechnologyController::class, 'tech'])->name('site.tech');
-Route::get('site/newsCategory', [SiteController::class, 'newsCategory'])->name('site.newsCategory');
-Route::get('site/eventCategory', [SiteController::class, 'eventCategory'])->name('site.eventCategory');
-Route::get('site/allNews', [SiteController::class, 'allNews'])->name('site.allNews');
+Route::get('portal/polica', [PolicyController::class, 'policy'])->name('site.policy');
+Route::get('portal/economia', [EconomicController::class, 'economic'])->name('site.economic');
+Route::get('portal/cultura', [CultureController::class, 'culture'])->name('site.culture');
+Route::get('portal/sociedade', [SocietyController::class, 'society'])->name('site.society');
+Route::get('portal/tecnologia', [TechnologyController::class, 'tech'])->name('site.tech');
+Route::get('portal/newsCategory', [SiteController::class, 'newsCategory'])->name('site.newsCategory');
+/* Route::get('portal/eventCategory', [SiteController::class, 'eventCategory'])->name('site.eventCategory');
+Route::get('portal/allNews', [SiteController::class, 'allNews'])->name('site.allNews'); */
 
 /* Routas de Visualizações */
-Route::get('site/eventView/{event}', [SiteController::class, 'eventView'])->name('site.eventView');
-Route::get('site/newsView/{news}', [NewsController::class, 'newsView'])->name('site.newsView');
+/* Route::get('portal/eventView/{event}', [SiteController::class, 'eventView'])->name('site.eventView'); */
+Route::get('portal/visualização/{news:slug}', [NewsController::class, 'newsView'])->name('site.newsView');
 
-Route::get('site/publication', [PublicationController::class, 'publication'])->name('site.publication');
-Route::get('site/videos', [VideoController::class, 'videos'])->name('site.videos');
-Route::get('site/galery', [GaleryController::class, 'galery'])->name('site.galery');
+Route::get('portal/publication', [PublicationController::class, 'publication'])->name('site.publication');
+Route::get('portal/videos', [VideoController::class, 'videos'])->name('site.videos');
+Route::get('portal/galery', [GaleryController::class, 'galery'])->name('site.galery');
 
 /* search routes */
 Route::get('/pesquisa', [NewsController::class, 'search'])->name('news.search');

@@ -11,7 +11,7 @@
     <p>{{ Str::limit(strip_tags($news->description), 150) }}</p>
 
     <p>
-        <a href="{{ route('site.newsView', ['news' => $news->id]) }}"
+        <a href="{{ route('site.newsView', ['news' => $news->slug]) }}"
            style="display:inline-block;padding:10px 20px;background:#019D9E;color:#fff;text-decoration:none;border-radius:5px;">
             Ler notícia completa
         </a>
