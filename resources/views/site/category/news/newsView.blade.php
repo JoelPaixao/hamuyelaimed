@@ -321,12 +321,12 @@
                                         <div class="blog-img">
                                             <img src="{{ url('img/news/' . $related->image) }}" alt="blog image">
                                             <a data-theme-color="#00D084"
-                                                href="{{ route('site.newsView', $related->id) }}" class="category">
+                                                href="{{ route('site.newsView', $related->slug) }}" class="category">
                                                 {{ $related->category->name }}
                                             </a>
                                         </div>
                                         <h3 class="box-title-22">
-                                            <a class="hover-line" href="{{ route('site.newsView', $related->id) }}">
+                                            <a class="hover-line" href="{{ route('site.newsView', $related->slug) }}">
                                                 {{ Str::limit($related->title, 30, '...') }}
                                             </a>
                                         </h3>

@@ -62,7 +62,7 @@
                             </div>
                         @empty
                             <div class="col-12 text-center my-5">
-                                <p class="alert alert-info fs-5 py-4 px-5">
+                                <p class="alert alert-warning fs-5 py-4 px-5">
                                     Nenhum vídeo disponível no momento.
                                 </p>
                             </div>

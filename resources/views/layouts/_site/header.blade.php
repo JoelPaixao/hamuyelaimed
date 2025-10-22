@@ -19,7 +19,7 @@
                                         <div class="row slick-marquee">
                                             @foreach ($breaknews as $topic)
                                                 <div class="col-auto">
-                                                    <a href="{{ route('site.newsView', ['news' => $topic->id]) }}"
+                                                    <a href="{{ route('site.newsView', ['news' => $topic->slug]) }}"
                                                         class="breaking-news">{{ $topic->title }}</a>
                                                 </div>
                                             @endforeach
@@ -84,20 +84,21 @@
                                         <li class="menu-item-has-children">
                                             <a href="#">Desportos</a>
                                             <ul class="sub-menu">
-                                                <li><a href="https://www.abola.pt/internacional" target="_blank"
-                                                        rel="noopener noreferrer">Desporto
-                                                        Internacional</a></li>
                                                 <li><a href="https://www.jornaldeangola.ao/noticias/6/desporto"
                                                         target="_blank" rel="noopener noreferrer">Desporto Nacional</a>
                                                 </li>
+
+                                                <li><a href="https://www.abola.pt/internacional" target="_blank"
+                                                        rel="noopener noreferrer">Desporto
+                                                        Internacional</a></li>
                                             </ul>
                                         </li>
                                         <li class="menu-item-has-children">
                                             <a href="#">Multimídia</a>
                                             <ul class="sub-menu">
-                                                <li><a href="/site/publication">Biblioteca Digital</a></li>
-                                                <li><a href="/site/videos">Vídeos</a></li>
-                                                <li><a href="/site/galery">Imagens</a></li>
+                                                <li><a href="{{ route('site.publication') }}">Biblioteca Digital</a></li>
+                                                <li><a href="{{ route('site.videos') }}">Vídeos</a></li>
+                                                <li><a href="{{ route('site.galery') }}">Imagens</a></li>
                                             </ul>
                                         </li>
                                         {{-- <li><a href="#">Entrar</a></li> --}}

@@ -18,7 +18,7 @@
                 <div class="col-xxl-9 col-lg-8">
                     <div class="row gy-30 filter-active">
                         @if ($publications)
-                            @foreach ($publications as $publication)
+                            @forelse ($publications as $publication)
                                 <div class="filter-item col-xl-4 col-sm-6">
                                     <div class="blog-style1">
                                         <div class="blog-img img-size">
@@ -42,13 +42,13 @@
                                         </a>
                                     </div>
                                 </div>
-                            @endforeach
-                        @else
-                            <div class="col-12 text-center my-5">
-                                <p class="alert alert-warning fs-5 py-4 px-5">
-                                    Nenhuma publicação encontrada no momento.
-                                </p>
-                            </div>
+                            @empty
+                                <div class="col-12 text-center my-5">
+                                    <p class="alert alert-warning fs-5 py-4 px-5">
+                                        Nenhum pdf encontrado no momento.
+                                    </p>
+                                </div>
+                            @endforelse
                         @endif
 
                         <!-- Modal -->

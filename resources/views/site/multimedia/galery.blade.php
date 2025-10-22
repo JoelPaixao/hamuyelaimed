@@ -24,10 +24,10 @@
                                         <a class="hover-line" data-bs-toggle="modal"
                                             data-bs-target="#modalGalery{{ $galery->id }}" id="img">
                                             <img class="rounded"
-                                            @if ($galery->image) src="{{ asset('img/galeries/' . $galery->image) }}"
+                                                @if ($galery->image) src="{{ asset('img/galeries/' . $galery->image) }}"
                                             @else
                                                 src="{{ asset('img/galeries/pdfimg.png') }}" @endif
-                                            alt="{{ $galery->title }}">
+                                                alt="{{ $galery->title }}">
                                         </a>
                                     </div>
 
@@ -69,7 +69,8 @@
                                                     </li>
                                                     <li class="list-group-item">Data:
                                                         {{ $galery->updated_at->format('d M, Y') }}</li>
-                                                    <li class="list-group-item">Descrição: {{ $galery->description ?? 'N/A' }}
+                                                    <li class="list-group-item">Descrição:
+                                                        {{ $galery->description ?? 'N/A' }}
                                                     </li>
                                                 </ul>
                                             </div>
