@@ -75,6 +75,7 @@ class NewsController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'font' => 'required|string',
             'title' => 'required|string|max:255',
             'subtitle' => 'required|string|max:10000',
             'status' => 'nullable|in:rascunho,publicado,arquivado',
@@ -191,6 +192,7 @@ class NewsController extends Controller
     public function update(Request $request, News $news)
     {
         $request->validate([
+            'font' => 'required|string',
             'title' => 'required|string|max:255',
             'subtitle' => 'required|string|max:10000',
             'status' => 'nullable|in:rascunho,publicado,arquivado',
@@ -202,6 +204,7 @@ class NewsController extends Controller
             'tags' => 'array',
             'tags.*' => 'exists:tags,id'
         ], [
+            'font.required' => 'A fonte da Notícia é obrigatório',
             'title.required' => 'O título é obrigatório.',
             'subtitle.required' => 'O subtítulo é obrigatório.',
             'status.required' => 'Obrigatório selecionar um status.',

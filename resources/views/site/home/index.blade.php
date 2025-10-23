@@ -1,11 +1,13 @@
 @extends('layouts._site.popupSubscribe')
 @extends('layouts._site.main')
-@section('title', 'Assessorarte- Home')
+@section('title', 'Home | Assessorarte')
 @section('content')
     {{-- Sessão dos noticias da categoria Politica com mais destaque e as mais recentes --}}
+
     <div class="th-hero-wrapper hero-1" id="hero">
         <div class="hero-slider-1 th-carousel" data-fade="true" data-slide-show="1" data-md-slide-show="1"
             data-adaptive-height="true">
+
             @forelse ($newsDetach as $detach)
                 <div class="th-hero-slide">
                     <div class="th-hero-bg" data-overlay="black" data-opacity="6"
@@ -15,7 +17,7 @@
                         <div class="blog-bg-style1">
                             @foreach ($categories as $category)
                                 @if ($category->id == $detach->category_id)
-                                    <a data-theme-color="#6234AC" data-ani="slideinup" data-ani-delay="0.1s" href="#">
+                                    <a data-theme-color="#6234AC" href="#" class="category">
                                         {{ $category->name }}</a>
                                 @endif
                             @endforeach
@@ -25,10 +27,10 @@
                                     href="{{ route('site.newsView', ['news' => $detach->slug]) }}">{{ $detach->title }}</a>
                             </h3>
                             <div class="blog-meta" data-ani="slideinup" data-ani-delay="0.5s">
-                                <a href="author.html">
-                                    <i class="far fa-user"></i>By - Tnews
+                                <a href="#">
+                                    <i class="far fa-user"></i>{{ $detach->font ?? 'Fonte desconhecida' }}
                                 </a>
-                                <a href="blog.html">
+                                <a href="#">
                                     <i class="fal fa-calendar-days"></i>{{ $detach->updated_at->format('d M, Y') }}
                                 </a>
                             </div>
@@ -42,6 +44,7 @@
                 </div>
             @endforelse
         </div>
+
         {{-- Carrossel de Imagens --}}
         <div class="hero-tab-area">
             <div class="container">
@@ -95,7 +98,7 @@
                             <div class="blog-content">
                                 @foreach ($categories as $category)
                                     @if ($category->id == $news->category_id)
-                                        <a data-theme-color="#6234AC" href="blog.html" class="category">
+                                        <a data-theme-color="#6234AC" href="#" class="category">
                                             {{ $category->name }}</a>
                                     @endif
                                 @endforeach
@@ -104,10 +107,10 @@
                                         href="{{ route('site.newsView', ['news' => $news->slug]) }}">{{ Str::limit($news->title, 45) }}</a>
                                 </h3>
                                 <div class="blog-meta">
-                                    <a href="author.html">
-                                        <i class="far fa-user"></i>By - Tnews
+                                    <a href="#">
+                                        <i class="far fa-user"></i>{{ $news->font ?? 'Fonte desconhecida' }}
                                     </a>
-                                    <a href="blog.html">
+                                    <a href="#">
                                         <i class="fal fa-calendar-days"></i>{{ $news->updated_at->format('d M, Y') }}
                                     </a>
                                 </div>
@@ -164,10 +167,10 @@
                                             href="{{ route('site.newsView', ['news' => $today->slug]) }}">{{ Str::limit($today->title, 45) }}</a>
                                     </h3>
                                     <div class="blog-meta">
-                                        <a href="author.html">
-                                            <i class="far fa-user"></i>By - Tnews
+                                        <a href="#">
+                                            <i class="far fa-user"></i>{{ $today->font ?? 'Fonte desconhecida' }}
                                         </a>
-                                        <a href="blog.html">
+                                        <a href="#">
                                             <i class="fal fa-calendar-days"></i>{{ $today->updated_at->format('d M, Y') }}
                                         </a>
                                     </div>
@@ -202,10 +205,10 @@
                                             href="{{ route('site.newsView', ['news' => $today1->slug]) }}">{{ Str::limit($today1->title, 45) }}</a>
                                     </h3>
                                     <div class="blog-meta">
-                                        <a href="author.html">
-                                            <i class="far fa-user"></i>By - Tnews
+                                        <a href="#">
+                                            <i class="far fa-user"></i>{{ $today1->font ?? 'Fonte desconhecida' }}
                                         </a>
-                                        <a href="blog.html">
+                                        <a href="#">
                                             <i
                                                 class="fal fa-calendar-days"></i>{{ $today1->updated_at->format('d M, Y') }}
                                         </a>
@@ -285,10 +288,10 @@
                                         href="{{ route('site.newsView', ['news' => $today1->slug]) }}">{{ Str::limit($today1->title, 45) }}</a>
                                 </h3>
                                 <div class="blog-meta">
-                                    <a href="author.html">
-                                        <i class="far fa-user"></i>By - Tnews
+                                    <a href="#">
+                                        <i class="far fa-user"></i>{{ $today1->font ?? 'Fonte desconhecida' }}
                                     </a>
-                                    <a href="blog.html">
+                                    <a href="#">
                                         <i class="fal fa-calendar-days"></i>{{ $today1->updated_at->format('d M, Y') }}
                                     </a>
                                 </div>
@@ -308,17 +311,18 @@
                             <div class="blog-content">
                                 @foreach ($categories as $category)
                                     @if ($category->id == $newspolicy->category_id)
-                                        <a data-theme-color="#6234AC" href="blog.html" class="category">
+                                        <a data-theme-color="#6234AC" href="#" class="category">
                                             {{ $category->name }}</a>
                                     @endif
                                 @endforeach
                                 <h3 class="box-title-20">
-                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $newspolicy->slug]) }}">
+                                    <a class="hover-line"
+                                        href="{{ route('site.newsView', ['news' => $newspolicy->slug]) }}">
                                         {{ Str::limit($newspolicy->title, 45) }}
                                     </a>
                                 </h3>
                                 <div class="blog-meta">
-                                    <a href="blog.html">
+                                    <a href="#">
                                         <i
                                             class="fal fa-calendar-days"></i>{{ $newspolicy->updated_at->format('d M, Y') }}
                                     </a>
@@ -339,17 +343,18 @@
                             <div class="blog-content">
                                 @foreach ($categories as $category)
                                     @if ($category->id == $newsculture->category_id)
-                                        <a data-theme-color="#6234AC" href="blog.html" class="category">
+                                        <a data-theme-color="#6234AC" href="#" class="category">
                                             {{ $category->name }}</a>
                                     @endif
                                 @endforeach
                                 <h3 class="box-title-20">
-                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $newsculture->slug]) }}">
+                                    <a class="hover-line"
+                                        href="{{ route('site.newsView', ['news' => $newsculture->slug]) }}">
                                         {{ Str::limit($newsculture->title, 45) }}
                                     </a>
                                 </h3>
                                 <div class="blog-meta">
-                                    <a href="blog.html">
+                                    <a href="#">
                                         <i
                                             class="fal fa-calendar-days"></i>{{ $newsculture->updated_at->format('d M, Y') }}
                                     </a>
@@ -370,7 +375,7 @@
                             <div class="blog-content">
                                 @foreach ($categories as $category)
                                     @if ($category->id == $newssport->category_id)
-                                        <a data-theme-color="#6234AC" href="blog.html" class="category">
+                                        <a data-theme-color="#6234AC" href="#" class="category">
                                             {{ $category->name }}</a>
                                     @endif
                                 @endforeach
@@ -381,7 +386,7 @@
                                     </a>
                                 </h3>
                                 <div class="blog-meta">
-                                    <a href="blog.html">
+                                    <a href="#">
                                         <i class="fal fa-calendar-days"></i>{{ $newssport->updated_at->format('d M, Y') }}
                                     </a>
                                 </div>
@@ -423,7 +428,7 @@
                                         </h3>
                                         <div class="blog-meta">
                                             <a href="#">
-                                                <i class="far fa-user"></i> By - Tnews
+                                                <i class="far fa-user"></i> {{ $newsTech1->font ?? 'Fonte desconhecida' }}
                                             </a>
                                             <a href="#">
                                                 <i class="fal fa-calendar-days"></i>
@@ -454,7 +459,7 @@
                                     <div class="blog-content">
                                         @foreach ($categories as $category)
                                             @if ($category->id == $newstech->category_id)
-                                                <a data-theme-color="#6234AC" href="blog.html" class="category">
+                                                <a data-theme-color="#6234AC" href="#" class="category">
                                                     {{ $category->name }}</a>
                                             @endif
                                         @endforeach
@@ -463,7 +468,7 @@
                                                 href="{{ route('site.newsView', ['news' => $newstech->slug]) }}">{{ Str::limit($newstech->title, 50) }}</a>
                                         </h3>
                                         <div class="blog-meta">
-                                            <a href="blog.html">
+                                            <a href="#">
                                                 <i
                                                     class="fal fa-calendar-days"></i>{{ $newstech->updated_at->format('d M, Y') }}
                                             </a>
@@ -504,7 +509,7 @@
                                     <div class="blog-content">
                                         @foreach ($categories as $category)
                                             @if ($category->id == $economic->category_id)
-                                                <a data-theme-color="#6234AC" href="blog.html" class="category">
+                                                <a data-theme-color="#6234AC" href="#" class="category">
                                                     {{ $category->name }}</a>
                                             @endif
                                         @endforeach
@@ -513,16 +518,16 @@
                                                 href="{{ route('site.newsView', ['news' => $economic->slug]) }}">{{ $economic->title }}</a>
                                         </h3>
                                         <div class="blog-meta">
-                                            <a href="author.html">
-                                                <i class="far fa-user"></i>By - Tnews
+                                            <a href="#">
+                                                <i class="far fa-user"></i>{{ $economic->font ?? 'Fonte desconhecida' }}
                                             </a>
                                             <a href="#">
                                                 <i
                                                     class="fal fa-calendar-days"></i>{{ $economic->updated_at->format('d M, Y') }}
                                             </a>
                                         </div>
-                                        <a href="blog-details.html" class="th-btn style2">Ler mais<i
-                                                class="fas fa-arrow-up-right ms-2"></i></a>
+                                        <a href="{{ route('site.newsView', ['news' => $economic->slug]) }}"
+                                            class="th-btn style2">Ler mais<i class="fas fa-arrow-up-right ms-2"></i></a>
                                     </div>
                                 </div>
                             </div>
@@ -566,7 +571,7 @@
                                             <div class="blog-content">
                                                 @foreach ($categories as $category)
                                                     @if ($category->id == $society->category_id)
-                                                        <a data-theme-color="#6234AC" href="blog.html" class="category">
+                                                        <a data-theme-color="#6234AC" href="#" class="category">
                                                             {{ $category->name }}</a>
                                                     @endif
                                                 @endforeach
@@ -575,7 +580,7 @@
                                                         href="{{ route('site.newsView', ['news' => $society->slug]) }}">{{ Str::limit($society->title, 50) }}</a>
                                                 </h3>
                                                 <div class="blog-meta">
-                                                    <a href="blog.html">
+                                                    <a href="#">
                                                         <i
                                                             class="fal fa-calendar-days"></i>{{ $society->updated_at->format('d M, Y') }}
                                                     </a>

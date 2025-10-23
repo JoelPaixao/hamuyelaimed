@@ -14,7 +14,7 @@
         <li><a href="{{ route('site.tech') }}">Ciências
                 Tecnologia</a>
         </li>
-        {{-- <li><a data-bg-src="assets/img/bg/category_bg_1_6.jpg" href="blog.html">Entretenimento</a>
+        {{-- <li><a data-bg-src="assets/img/bg/category_bg_1_6.jpg" href="#">Entretenimento</a>
                                 </li> --}}
     </ul>
 </div>

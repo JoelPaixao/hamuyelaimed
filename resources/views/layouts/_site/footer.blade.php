@@ -8,7 +8,7 @@
                         <div class="th-widget-about">
                             <div class="about-logo">
                                 <a href="/">
-                                    <img src="assets/img/1-Photoroom.png" alt="Tnews">
+                                    <img src="{{ url('site/assets/img/1-Photoroom.png') }}" alt="Tnews">
                                 </a>
                             </div>
                             <p class="about-text">
@@ -50,15 +50,14 @@
                 {{-- Links mais usados - Menu --}}
                 <div class="col-md-6 col-xl-auto">
                     <div class="widget widget_nav_menu footer-widget">
-                        <h3 class="widget_title">links Usados</h3>
+                        <h3 class="widget_title">links Uteis</h3>
                         <div class="menu-all-pages-container">
                             <ul class="menu">
-                                <li><a href="/">Home</a></li>
-                                {{-- <li><a href="{{ 'site.' }}">About Us</a></li> --}}
-                                <li><a href="{{ route('site.policy') }}">Políticas</a></li>
-                                <li><a href="{{ route('site.society') }}">Sociedade</a></li>
-                                <li><a href="{{ route('site.economic') }}">Economia & Negócio</a></li>
-                                <li><a href="{{ route('site.culture') }}">Artes & Cultura</a></li>
+                                <li><a href="https://www.jornaldeangola.ao/" target="_blank">Jornal de Angola</a></li>
+                                <li><a href="https://platinaline.com/" target="_blank">PlatinaLine</a></li>
+                                <li><a href="https://mercado.co.ao/" target="_blank">Jornal Mercado</a></li>
+                                <li><a href="#">Radar Economico</a></li>
+                                <li><a href="#">Eco Feminino</a></li>
                             </ul>
                         </div>
                     </div>
@@ -82,7 +81,7 @@
                                                 href="{{ route('site.newsView', ['news' => $recent->slug]) }}">{{ Str::limit($recent->title, 45) }}</a>
                                         </h4>
                                         <div class="recent-post-meta">
-                                            <a href="blog.html">
+                                            <a href="#">
                                                 <i
                                                     class="fal fa-calendar-days"></i>{{ $recent->updated_at->format('d M, Y') }}
                                             </a>
