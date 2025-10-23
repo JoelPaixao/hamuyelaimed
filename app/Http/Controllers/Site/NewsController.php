@@ -15,72 +15,72 @@ use App\Models\Subscription;
 class NewsController extends Controller
 {
     public function newsView(News $news)
-{
-    // Carregar a notícia e suas relações (categoria, comentários e subscriptions)
-    $response['news'] = $news->load([
-        'category',
-        'comments.subscription',
-        'comments.replies.subscription'
-    ]);
+    {
+        // Carregar a notícia e suas relações (categoria, comentários e subscriptions)
+        $response['news'] = $news->load([
+            'category',
+            'comments.subscription',
+            'comments.replies.subscription'
+        ]);
 
-    $response['news'] = $news;
+        $response['news'] = $news;
 
-    //  Busca notícias relacionadas pela mesma categoria
-    $response['Related'] = News::where('status', 'publicado')
-        ->where('category_id', $news->category_id)
-        ->where('id', '!=', $news->id) // Exclui a própria notícia
-        ->latest()
-        ->take(6)
-        ->get();
+        //  Busca notícias relacionadas pela mesma categoria
+        $response['Related'] = News::where('status', 'publicado')
+            ->where('category_id', $news->category_id)
+            ->where('id', '!=', $news->id) // Exclui a própria notícia
+            ->latest()
+            ->take(6)
+            ->get();
 
-    $response['users'] = User::all();
-    $response['comments'] = Comment::all();
+        $response['users'] = User::all();
+        $response['comments'] = Comment::all();
 
-    /*  Últimas notícias (3 últimas em destaque) */
-    $response['breaknews'] = News::where('status', 'publicado')
-        ->where('detach', 'destaque')
-        ->orderByDesc('id')
-        ->take(3)
-        ->get();
+        /*  Últimas notícias (3 últimas em destaque) */
+        $response['breaknews'] = News::where('status', 'publicado')
+            ->where('detach', 'destaque')
+            ->orderByDesc('id')
+            ->take(3)
+            ->get();
 
-    /*  Subscrição - notícia mais recente em destaque */
-    $response['subscription'] = News::where('status', 'publicado')
-        ->where('detach', 'destaque')
-        ->orderByDesc('id')
-        ->first();
+        /*  Subscrição - notícia mais recente em destaque */
+        $response['subscription'] = News::where('status', 'publicado')
+            ->where('detach', 'destaque')
+            ->orderByDesc('id')
+            ->first();
 
-    /*  Tags (etiquetas) mais recentes */
-    $response['tags'] = Tag::select('name')
-        ->distinct()
-        ->take(6)
-        ->get();
+        /*  Tags (etiquetas) mais recentes */
+        $response['tags'] = Tag::select('name')
+            ->distinct()
+            ->take(6)
+            ->get();
 
-    $response['tags1'] = Tag::select('name')
-        ->distinct()
-        ->take(3)
-        ->get();
+        $response['tags1'] = Tag::select('name')
+            ->distinct()
+            ->take(3)
+            ->get();
 
-    /*  Footer - primeiras 5 categorias e últimas 2 notícias */
-    $response['footerCategory'] = Category::select('name')
-        ->distinct()
-        ->take(5)
-        ->get();
+        /*  Footer - primeiras 5 categorias e últimas 2 notícias */
+        $response['footerCategory'] = Category::select('name')
+            ->distinct()
+            ->take(5)
+            ->get();
 
-    $response['Recent'] = News::where('status', 'publicado')
-        ->orderBy('updated_at', 'desc')
-        ->take(2)
-        ->get();
+        $response['Recent'] = News::where('status', 'publicado')
+            ->orderBy('updated_at', 'desc')
+            ->take(2)
+            ->get();
 
-    $response['RecentPost'] = News::where('status', 'publicado')
-        ->orderBy('updated_at', 'desc')
-        ->take(4)
-        ->get();
+        $response['RecentPost'] = News::where('status', 'publicado')
+            ->orderBy('updated_at', 'desc')
+            ->take(4)
+            ->get();
 
-    $response['categories'] = Category::all();
-    $response['ads'] = Advertisement::orderByDesc('id')->take(1)->get();
+        $response['categories'] = Category::all();
+        $response['ads'] = Advertisement::orderByDesc('id')->take(1)->get();
 
-    return view('site.category.news.newsView', $response);
-}
+        return view('site.category.news.newsView', $response);
+    }
 
 
      // Função de busca
@@ -88,38 +88,55 @@ class NewsController extends Controller
     {
         $query = $request->input('q');
 
-        $response['news'] = News::where('status', 'publicado')->with(['category.typeCategory', 'tags'])
-            ->where('title', 'like', "%{$query}%")
-            ->orWhereHas('category', function ($q1) use ($query) {
-                $q1->where('status', 'publicado')->where('name', 'like', "%{$query}%");
+        $response['news'] = News::with(['category.typeCategory', 'tags'])
+            ->where('status', 'publicado')
+            ->where(function ($q1) use ($query) {
+                $q1->where('title', 'like', "%{$query}%")
+                    ->orWhereHas('category', function ($q2) use ($query) {
+                        $q2->where('name', 'like', "%{$query}%");
+                    })
+                    ->orWhereHas('category.typeCategory', function ($q3) use ($query) {
+                        $q3->where('name', 'like', "%{$query}%");
+                    })
+                    ->orWhereHas('tags', function ($q4) use ($query) {
+                        $q4->where('name', 'like', "%{$query}%");
+                    });
             })
-            ->orWhereHas('category.typeCategory', function ($q2) use ($query) {
-                $q2->where('status', 'publicado')->where('name', 'like', "%{$query}%");
-            })
-            ->orWhereHas('tags', function ($q3) use ($query) {
-                $q3->where('status', 'publicado')->where('name', 'like', "%{$query}%");
-            })
+            ->orderByDesc('id')
+            ->paginate(5);
+
+        $response['categories'] = Category::select('id', 'name')->get();
+
+        $response['breaknews'] = News::where('status', 'publicado')
+            ->where('detach', 'destaque')
+            ->orderByDesc('id')
+            ->take(3)
             ->get();
 
-        $response['categories'] = Category::where('name')->get();
-
-        $response['breaknews'] = News::where('status', 'publicado')->where('detach', 'destaque')->orderByDesc('id')->get()->take(3);
-
-        $response['subscription'] = News::where('status', 'publicado')->where('detach', 'destaque')->orderByDesc('id')->first();
+        $response['subscription'] = News::where('status', 'publicado')
+            ->where('detach', 'destaque')
+            ->orderByDesc('id')
+            ->first();
 
         $response['footerCategory'] = Category::select('name')
             ->distinct()
-            ->get()
-            ->take(5);
+            ->take(5)
+            ->get();
 
-        $response['Recent'] = News::where('status', 'publicado')->orderBy('updated_at', 'desc')->get()->take(2);
+        $response['Recent'] = News::where('status', 'publicado')
+            ->orderBy('updated_at', 'desc')
+            ->take(2)
+            ->get();
 
-        $response['RecentPost'] = News::where('status', 'publicado')->orderBy('updated_at', 'desc')->get()->take(4);
+        $response['RecentPost'] = News::where('status', 'publicado')
+            ->orderBy('updated_at', 'desc')
+            ->take(4)
+            ->get();
 
         $response['ads'] = Advertisement::orderByDesc('id')->take(1)->get();
 
-        return view('site.search-results.search', $response);
-
+        return view('site.search-results.search', $response, compact('query'));
     }
+
 
 }

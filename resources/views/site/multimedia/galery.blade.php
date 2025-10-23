@@ -1,5 +1,5 @@
 @extends('layouts._site.main')
-@section('title', 'Galeria de Fotos')
+@section('title', 'Galeria de Fotos | Assessorarte')
 @section('content')
     <link rel="stylesheet" href="{{ url('flipbook/assets/style.css') }}">
 

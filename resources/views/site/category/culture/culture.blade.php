@@ -1,5 +1,5 @@
 @extends('layouts._site.main')
-@section('title', 'Assessorarte- Cultura')
+@section('title', 'Cultura | Assessorarte')
 @section('content')
 
     <div class="breadcumb-wrapper">

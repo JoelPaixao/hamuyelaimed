@@ -18,6 +18,7 @@ class News extends Model
 
     protected $fillable = [
         'image',
+        'font',
         'title',
         'slug',
         'subtitle',

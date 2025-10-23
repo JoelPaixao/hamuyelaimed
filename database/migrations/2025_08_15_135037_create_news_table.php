@@ -16,6 +16,7 @@ class CreateNewsTable extends Migration
         Schema::create('news', function (Blueprint $table) {
             $table->id();
             $table->string('image');
+            $table->string('font')->nullable();
             $table->string('title', 255);
             $table->string('slug');
             $table->string('subtitle', 10000);

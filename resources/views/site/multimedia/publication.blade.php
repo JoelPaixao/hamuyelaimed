@@ -1,5 +1,5 @@
 @extends('layouts._site.main')
-@section('title', 'Publicação')
+@section('title', 'Biblioteca Digital | Assessorarte')
 @section('content')
 
     <link rel="stylesheet" href="{{ url('flipbook/assets/style.css') }}">

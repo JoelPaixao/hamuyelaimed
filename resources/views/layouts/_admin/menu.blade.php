@@ -118,7 +118,7 @@
                     </ul>
                 </li>
                 {{-- Noticias sobre desportos --}}
-                <li class="nxl-item nxl-hasmenu">
+                {{-- <li class="nxl-item nxl-hasmenu">
                     <a href="javascript:void(0);" class="nxl-link">
                         <span class="nxl-mtext">Desportos</span><span class="nxl-arrow"><i
                                 class="feather-chevron-right"></i></span>
@@ -130,7 +130,7 @@
                         <li class="nxl-item"><a class="nxl-link" href="#">Criar Notícias</a>
                         </li>
                     </ul>
-                </li>
+                </li> --}}
 
                 @can('is-editor')
                     {{-- Noticias Arquivadas --}}

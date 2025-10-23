@@ -23,6 +23,7 @@ class NewsTableSeeder extends Seeder
             array(
                 'id' => 1,
                 'image' => '902aa384fac8b53519862ea5887465b9.jpg',
+                'font'=> null,
                 'title' => 'Afrobasket e 50 anos da Independência impulsionam turismo em Angola',
                 'slug' => 'afrobasket-e-50-anos-da-independencia-impulsionam-turismo-em-angola',
                 'subtitle' => 'Angola recebeu 26.414 turistas, no período entre 15 e 17 de Agosto de 2025, resultado directo do impacto do Campeonato Africano de Basquetebol (AfroBasket 2025) e das comemorações dos 50 anos da Independência.',
@@ -41,6 +42,7 @@ sector do turismo arrecadou cerca de 210 milhões de kwanzas no período, impuls
             array(
                 'id' => 2,
                 'image' => 'a1a1cbffabb864d0c0c675381463b010.jpg',
+                'font'=> null,
                 'title' => '“Vocês são o modelo a seguir. Os nossos jovens e as crianças inspiram-se nos vossos feitos”',
                 'slug' => 'voces-sao-o-modelo-a-seguir-os-nossos-jovens-e-as-criancas-inspiram-se-nos-vossos-feitos',
                 'subtitle' => 'O Presidente da República considerou, terça-feira, os campeões africanos em basquetebol o orgulho do país neste ano de celebração dos 50 anos da Independência Nacional.',
@@ -62,6 +64,7 @@ Chefe de Estado destacou o facto de existirem outras modalidades no país que ta
             array(
                 'id' => 3,
                 'image' => '63089f535b3f10ca72af3fd40ca737c3.jpg',
+                'font'=> null,
                 'title' => 'Monumento da Renascença Africana do Senegal acolhe eventos culturais de Angola',
                 'slug' => 'monumento-da-renascenca-africana-do-senegal-acolhe-eventos-culturais-de-angola',
                 'subtitle' => 'O Monumento da Renascença Africana, em Dakar, no Senegal, vai acolher, a partir de agora, eventos culturais
@@ -80,6 +83,7 @@ diplomacia cultural, o monumento passa a acolher exposições de arte de artista
             array(
                 'id' => 4,
                 'image' => '1b6fe48924a3be76d020228b77fa8a9c.jpg',
+                'font'=> null,
                 'title' => 'Pep Clarós deixa Selecção de Basquetebol após conquista do 12.° título',
                 'slug' => 'pep-claros-deixa-seleccao-de-basquetebol-apos-conquista-do-12-titulo',
                 'subtitle' => 'O técnico Pep Clarós terminou o vínculo contratual com a Federação Angolana (FAB) de Basquetebol e deixa de comandar os dodeca campeões africanos, dois dias após o fim do Afrobasket 2025.',
@@ -97,6 +101,7 @@ técnico da Selecção, noticiou a Rádio Nacional de Angola.</p><p>O técnico e
             array(
                 'id' => 5,
                 'image' => '940f60efe69276b9d46aa0184a5f7c54.jpg',
+                'font'=> null,
                 'title' => 'Angola aposta em tecnologia de ponta para reforçar segurança aérea',
                 'slug' => 'angola-aposta-em-tecnologia-de-ponta-para-reforcar-seguranca-aerea',
                 'subtitle' => 'Com a instalação de um sistema de radar de superfície de última geração, o novo Aeroporto Internacional Dr.
@@ -115,6 +120,7 @@ nota.</p><p style="margin-left:0px;">Ainda assim, a empresa sublinha que apenas 
             array(
                 'id' => 6,
                 'image' => '07315330f1d0fc789987af606f9b1280.jpg',
+                'font'=> null,
                 'title' => 'Vietnamita detida no Aeroporto 4 de Fevereiro com mais de 27 mil dólares',
                 'slug' => 'vietnamita-detida-no-aeroporto-4-de-fevereiro-com-mais-de-27-mil-dolares',
                 'subtitle' => 'Uma cidadã vietnamita foi detida, na segunda-feira, no Aeroporto Internacional 4 de Fevereiro, em Luanda, por tentar transportar ilegalmente para o exterior mais de 27 mil dólares, cujo valor não é permitido por lei.',
@@ -131,6 +137,7 @@ nota.</p><p style="margin-left:0px;">Ainda assim, a empresa sublinha que apenas 
             array(
                 'id' => 7,
                 'image' => '5f50cf807e0b170b17de91c1e7c40a18.jpg',
+                'font'=> null,
                 'title' => 'Mobilização de mais membros satisfaz OMA',
                 'slug' => 'mobilizacao-de-mais-membros-satisfaz-oma',
                 'subtitle' => 'O recrutamento de novos membros para integrarem a OMA, na província do Cuando, satisfaz a organização política feminina do MPLA, revelou, terça-feira, no município de Mavinga, a secretária-geral adjunta, Maria Esperança dos Santos.',
@@ -150,6 +157,7 @@ Santos, dar-se-á início às assembleias constitutivas ao nível comunal, munic
             array(
                 'id' => 8,
                 'image' => '309e8d78b1a878942b08784a3ce563cb.jpg',
+                'font'=> null,
                 'title' => 'Delegação angolana participa na 75.ª Sessão do Comité Regional da OMS para África',
                 'slug' => 'delegacao-angolana-participa-na-75a-sessao-do-comite-regional-da-oms-para-africa',
                 'subtitle' => 'A ministra da Saúde, Sílvia Lutucuta, chefia uma delegação angolana que participa na 75.ª Sessão do Comité Regional da Organização Mundial da Saúde (OMS) para África, que decorre de 25 a 27 de Agosto, em Lusaka, capital da República da Zâmbia',
@@ -167,6 +175,7 @@ e da União Africana, João Lourenço, actual líder da União Africana, tem ref
             array(
                 'id' => 9,
                 'image' => '69bf2cb804f036e09a0aace779a2d4d8.jpg',
+                'font'=> null,
                 'title' => 'Moda angolana inspirada na Palanca Negra ganha destaque na Alemanha',
                 'slug' => 'moda-angolana-inspirada-na-palanca-negra-ganha-destaque-na-alemanha',
                 'subtitle' => 'A moda angolana esteve em alta esta semana, na cidade de Berlim, Alemanha, pelas mãos da Kabuiza Couture, que realizou um desfile naquele que é um cenário internacional.',
@@ -183,6 +192,7 @@ e da União Africana, João Lourenço, actual líder da União Africana, tem ref
             array(
                 'id' => 10,
                 'image' => 'cd0440eae18d4ca252021f4c02653926.jpg',
+                'font'=> null,
                 'title' => 'Primeiro-ministro guineense levado para hospital de Dakar',
                 'slug' => 'primeiro-ministro-guineense-levado-para-hospital-de-dakar',
                 'subtitle' => 'O Primeiro-Ministro da Guiné-Bissau, Braima Camará, foi transportado ontem de urgência para um hospital em Dakar, no Senegal, após desmaiar numa cerimónia no palácio presidencial de Bissau, avançou a agência de notícias France-Presse (AFP).',
@@ -200,6 +210,7 @@ ser internado num hospital, acrescentou a mesma fonte.</p><p>Não foi feita qual
             array(
                 'id' => 16,
                 'image' => '82ad18bc36ed174af020c796bf74e11a.jpg',
+                'font'=> null,
                 'title' => 'Ministro Mário Oliveira destaca importância da Feira de Inovação Tecnológica do ITEL na promoção de soluções inovadoras',
                 'slug' => 'ministro-mario-oliveira-destaca-importancia-da-feira-de-inovacao-tecnologica-do-itel-na-promocao-de-solucoes-inovadoras',
                 'subtitle' => 'ITEL realiza a 16ª edição da FITITEL - Feira de Inovação Tecnologica do ITEL',
@@ -216,6 +227,7 @@ ser internado num hospital, acrescentou a mesma fonte.</p><p>Não foi feita qual
             array(
                 'id' => 17,
                 'image' => '69926262745876b10fb9a24ad5587211.jpg',
+                'font'=> null,
                 'title' => 'Presidente da República a caminho de Cabinda',
                 'slug' => 'presidente-da-republica-a-caminho-de-cabinda',
                 'subtitle' => 'O Presidente da República, João Lourenço, desloca-se hoje, à Província de Cabinda, para uma visita
@@ -233,6 +245,7 @@ de trabalho de dois dias.',
             array(
                 'id' => 18,
                 'image' => 'e44eeae80391f0d3b4b042d084292a2e.jpg',
+                'font'=> null,
                 'title' => 'Governo investe 500 milhões de dólares para construção de mais escolas nos próximos dois anos',
                 'slug' => 'governo-investe-500-milhoes-de-dolares-para-construcao-de-mais-escolas-nos-proximos-dois-anos',
                 'subtitle' => 'O Executivo mobilizou mais 500 milhões de dólares para a construção, nos próximos dois anos, de escolas do ensino de base em todo o país, para inverter o quadro vigente de crianças fora do sistema de ensino.',
@@ -250,6 +263,7 @@ Euros, para atender só as províncias de Luanda e Icolo e Bengo.</p><p>"São in
             array(
                 'id' => 19,
                 'image' => '80fbd25c342242f37a3c7a465166b422.jpg',
+                'font'=> null,
                 'title' => '“Juntos podemos moldar um país onde o capital humano é valorizado”',
                 'slug' => 'juntos-podemos-moldar-um-pais-onde-o-capital-humano-e-valorizado',
                 'subtitle' => 'O Presidente da República defendeu, sexta-feira, em Luanda, a necessidade de se unir esforços para
@@ -272,6 +286,7 @@ o seu pleno potencial”, acentuou o Chefe de Estado, João Manuel Gonçalves Lo
             array(
                 'id' => 20,
                 'image' => '8b1eae014bd5491df55cca44af0c0b73.jpg',
+                'font'=> null,
                 'title' => 'Presidente da República inaugura Refinaria de Petróleo de Cabinda',
                 'slug' => 'presidente-da-republica-inaugura-refinaria-de-petroleo-de-cabinda',
                 'subtitle' => 'A primeira fase da Refinaria de Cabinda, a ser inaugurada hoje, pelo Presidente João Lourenço, assinala um marco histórico para a indústria petrolífera e a segurança energética do país.',
@@ -294,6 +309,7 @@ jovens locais, ao mesmo tempo que integra uma forte componente de formação e v
             array(
                 'id' => 21,
                 'image' => '467d72695c33ecd49501249736eb7cb6.jpg',
+                'font'=> null,
                 'title' => 'Agência japonesa atribui notação de risco de “A”',
                 'slug' => 'agencia-japonesa-atribui-notacao-de-risco-de-a',
                 'subtitle' => 'A Agência de Classificação de Crédito do Japão, Ltd. (JCR) reafirmou, recentemente, o rating “A” do African Export-Import Bank (Afreximbank) com uma perspectiva estável.',

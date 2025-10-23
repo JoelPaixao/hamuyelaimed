@@ -1,5 +1,12 @@
 <div class="row">
 
+    {{-- Font da notícia --}}
+    <div class="col-lg-4 mb-4">
+        <label class="form-label">Fonte da Notícia</label>
+        <input type="text" name="font" class="form-control" value="{{ old('font', $news->font ?? '') }}"
+            placeholder="Ex: Assessorarte">
+    </div>
+
     {{-- Titlo --}}
     <div class="col-lg-4 mb-4">
         <label class="form-label">Titlo da Notícia</label>

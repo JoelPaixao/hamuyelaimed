@@ -1,5 +1,5 @@
 @extends('layouts._site.main')
-@section('title', 'Assessorarte- Notícia Detalhada')
+@section('title', 'Notícia Detalhada | Assessorarte')
 @section('content')
 
 
@@ -21,8 +21,7 @@
                     @endif
                     <h2 class="blog-title">{{ $news->title }}.</h2>
                     <h6>{{ $news->subtitle }}</h6>
-                    <div class="blog-meta"><a class="author" href="#"><i class="far fa-user"></i>By -
-                            Tnews</a> <a href="#"><i
+                    <div class="blog-meta"><a class="author" href="#"><i class="far fa-user"></i>{{$news->font ?? 'Fonte desconhecida'}}</a> <a href="#"><i
                                 class="fal fa-calendar-days"></i>{{ $news->updated_at->format('d M, Y') }}</a> <a
                             href="#"><i class="far fa-comments"></i>Comments ({{ $news->comments->count() }})</a>
                         {{-- <span><i
@@ -331,7 +330,7 @@
                                             </a>
                                         </h3>
                                         <div class="blog-meta">
-                                            <a href="#"><i class="far fa-user"></i>By - Tnews</a>
+                                            <a href="#"><i class="far fa-user"></i>{{ $related->font  ?? 'Fonte desconhecida' }}</a>
                                             <a href="#"><i class="fal fa-calendar-days"></i>
                                                 {{ $related->updated_at->format('d M, Y') }}
                                             </a>
@@ -374,7 +373,7 @@
                             <h3 class="widget_title">Tags Populares</h3>
                             <div class="tagcloud">
                                 @foreach ($tags as $tag)
-                                    <a href="blog.html">{{ $tag->name }}</a>
+                                    <a href="#">{{ $tag->name }}</a>
                                 @endforeach
                             </div>
                         </div>

@@ -48,7 +48,7 @@
                                     href="blog-details.html">{{ Str::limit($dados->title, 45, '...') }}</a>
                             </h4>
                             <div class="recent-post-meta">
-                                <a href="blog.html">
+                                <a href="#">
                                     <i class="fal fa-calendar-days"></i>{{ $dados->created_at->format('d M, Y') }}
                                 </a>
                             </div>
@@ -66,7 +66,7 @@
                             <a class="hover-line" href="blog-details.html">Embrace the game Ignite your sporting</a>
                         </h4>
                         <div class="recent-post-meta">
-                            <a href="blog.html">
+                            <a href="#">
                                 <i class="fal fa-calendar-days"></i>22 June, 2025
                             </a>
                         </div>
@@ -83,7 +83,7 @@
                             <a class="hover-line" href="blog-details.html">Revolutionizing lives Through technology</a>
                         </h4>
                         <div class="recent-post-meta">
-                            <a href="blog.html">
+                            <a href="#">
                                 <i class="fal fa-calendar-days"></i>23 June, 2025
                             </a>
                         </div>
@@ -100,7 +100,7 @@
                             <a class="hover-line" href="blog-details.html">Enjoy the Virtual Reality embrace the</a>
                         </h4>
                         <div class="recent-post-meta">
-                            <a href="blog.html">
+                            <a href="#">
                                 <i class="fal fa-calendar-days"></i>25 June, 2025
                             </a>
                         </div>
