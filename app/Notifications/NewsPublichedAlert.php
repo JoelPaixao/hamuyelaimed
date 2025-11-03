@@ -5,32 +5,56 @@ namespace App\Notifications;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 use App\Models\News;
+use App\Models\FootballMatch;
 
 class NewsPublichedAlert extends Notification
 {
     use Queueable;
 
-    protected $news;
+    protected $item;   // Pode ser News ou FootballMatch
+    protected $type;   // Tipo do conteúdo (news ou match)
+    protected $author; // Usuário que realizou a ação
 
-    public function __construct(News $news)
+    public function __construct($item)
     {
-        $this->news = $news;
+        $this->author = auth()->user();
+        $this->item = $item;
+        $this->type = $item instanceof News ? 'news' : ($item instanceof FootballMatch ? 'match' : 'unknown');
     }
 
-    // Canal de entrega: Banco de dados
+    // Canal de entrega
     public function via($notifiable)
     {
         return ['database'];
     }
 
-    // Dados salvos no banco
+    // Dados que serão salvos no banco
     public function toDatabase($notifiable)
     {
+        if ($this->type === 'news') {
+            return [
+                'id' => $this->item->id,
+                'type' => 'news',
+                'title' => $this->item->title,
+                'user_id' => $this->item->user_id ?? 'Desconhecido',
+                'message' => "O '<b>{$this->author->name}</b>' publicou a notícia '<b>{$this->item->title}</b>'.",
+            ];
+        }
+
+        if ($this->type === 'match') {
+            return [
+                'id' => $this->item->id,
+                'type' => 'match',
+                'title' => $this->item->home_team . ' vs ' . $this->item->away_team,
+                'season' => $this->item->season ?? null,
+                'user_id' => $this->item->user_id ?? 'Desconhecido',
+                'message' => "O '<b>{$this->author->name}</b>' publicou o jogo do '<b>{$this->item->home_team}</b> vs <b>{$this->item->away_team}</b>.",
+            ];
+        }
+
         return [
-            'id' => $this->news->id,
-            'title' => $this->news->title,
-            'user_id' => $this->news->user_id ?? 'Desconhecido',
-            'message' => "A notícia '<b>{$this->news->title}</b>' foi aprovada e publicada.",
+            'type' => 'unknown',
+            'message' => 'Um item desconhecido foi Públicada.',
         ];
     }
 }

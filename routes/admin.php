@@ -17,6 +17,9 @@ use App\Http\Controllers\Admin\dashController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Admin\AlertsController;
 use App\Http\Controllers\Admin\ActivityLogController;
+use App\Http\Controllers\Admin\LeagueController;
+use App\Http\Controllers\Admin\FootballMatchController;
+
 /* end admin controllers */
 
 /* auth controllers */
@@ -69,6 +72,7 @@ Route::group([
     Route::prefix('admin.users')->name('admin.')->group(function () {
         Route::get('details/{user}', [UserController::class, 'show'])->name('user.show');
         Route::get('edit/{user}', [UserController::class, 'edit'])->name('user.edit');
+        Route::put('userUpdate/{user}', [UserController::class, 'update'])->name('user.update');
     });
     /* end users routes */
 
@@ -98,18 +102,7 @@ Route::group([
         Route::get('details/{news}', [NewsController::class, 'show'])->name('news.view');
         Route::get('newsDelete/{news}', [NewsController::class, 'destroy'])->name('news.delete');
         Route::resource('tags', TagController::class);
-    });
-
-    /* news routes */
-    Route::prefix('admin.news')->name('admin.')->group(function () {
-
-        /* Route::get('create', [NewsController::class, 'create'])->name('news.create');
-        Route::post('newsStore', [NewsController::class, 'store'])->name('news.store');
-        Route::get('edit/{news}', [NewsController::class, 'edit'])->name('news.edit');
-        Route::put('newsUpdate/{news}', [NewsController::class, 'update'])->name('news.update');
-        Route::get('details/{news}', [NewsController::class, 'show'])->name('news.view');
-        Route::get('newsDelete/{news}', [NewsController::class, 'destroy'])->name('news.delete'); */
-        /* Route::resource('tags', TagController::class); */
+        Route::post('news/upload-image', [NewsController::class, 'uploadImage'])->name('news.uploadImage');
     });
 
     /* comments routes */
@@ -184,6 +177,7 @@ Route::group([
     Route::prefix('admin.users')->name('admin.')->group(function () {
         Route::get('details/{user}', [UserController::class, 'show'])->name('user.show');
         Route::get('edit/{user}', [UserController::class, 'edit'])->name('user.edit');
+        Route::put('userUpdate/{user}', [UserController::class, 'update'])->name('user.update');
     });
     /* end users routes */
 
@@ -197,6 +191,7 @@ Route::group([
         Route::get('details/{news}', [NewsController::class, 'show'])->name('news.view');
         Route::get('newsDelete/{news}', [NewsController::class, 'destroy'])->name('news.delete');
         Route::resource('tags', TagController::class);
+        Route::post('news/upload-image', [NewsController::class, 'uploadImage'])->name('news.uploadImage');
     });
     /* comments routes */
     Route::prefix('admin/comments')->name('admin.')->group(function () {

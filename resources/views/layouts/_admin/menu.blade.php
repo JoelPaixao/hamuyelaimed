@@ -48,20 +48,6 @@
                     </li>
                 @endcan
                 @can('is-editor')
-                    {{-- Menu Types Categories --}}
-                    <li class="nxl-item nxl-hasmenu">
-                        <a href="javascript:void(0);" class="nxl-link">
-                            <span class="nxl-micon"><i class="feather-list"></i></span>
-                            <span class="nxl-mtext">Tipos de Categorias</span><span class="nxl-arrow"><i
-                                    class="feather-chevron-right"></i></span>
-                        </a>
-                        <ul class="nxl-submenu">
-                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.typeCategories.index') }}">Lista
-                                    de Tipos de Categorias</a></li>
-                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.typeCategory.create') }}">Novo
-                                    Tipo de Categoria</a></li>
-                        </ul>
-                    </li>
 
                     {{-- Menu Category --}}
                     <li class="nxl-item nxl-hasmenu">
@@ -76,6 +62,21 @@
                             <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.category.create') }}">Criar
                                     Categoria</a>
                             </li>
+                        </ul>
+                    </li>
+
+                    {{-- Menu Types Categories --}}
+                    <li class="nxl-item nxl-hasmenu">
+                        <a href="javascript:void(0);" class="nxl-link">
+                            <span class="nxl-micon"><i class="feather-list"></i></span>
+                            <span class="nxl-mtext">Tipos de Categorias</span><span class="nxl-arrow"><i
+                                    class="feather-chevron-right"></i></span>
+                        </a>
+                        <ul class="nxl-submenu">
+                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.typeCategories.index') }}">Lista
+                                    de Tipos de Categorias</a></li>
+                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.typeCategory.create') }}">Novo
+                                    Tipo de Categoria</a></li>
                         </ul>
                     </li>
 
@@ -117,20 +118,6 @@
                         </li>
                     </ul>
                 </li>
-                {{-- Noticias sobre desportos --}}
-                {{-- <li class="nxl-item nxl-hasmenu">
-                    <a href="javascript:void(0);" class="nxl-link">
-                        <span class="nxl-mtext">Desportos</span><span class="nxl-arrow"><i
-                                class="feather-chevron-right"></i></span>
-                    </a>
-                    <ul class="nxl-submenu">
-                        <li class="nxl-item"><a class="nxl-link" href="#">Lista de Notícias</a>
-                        </li>
-
-                        <li class="nxl-item"><a class="nxl-link" href="#">Criar Notícias</a>
-                        </li>
-                    </ul>
-                </li> --}}
 
                 @can('is-editor')
                     {{-- Noticias Arquivadas --}}

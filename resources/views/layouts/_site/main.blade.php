@@ -40,6 +40,8 @@
     <link rel="stylesheet" href="{{ url('site/assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ url('site/assets/css/newStyle.css') }}">
 
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B1XKM4ZK2W"></script>
     <script>

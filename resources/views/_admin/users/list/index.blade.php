@@ -244,7 +244,6 @@
                                             <th>Nome</th>
                                             <th>E-Mail</th>
                                             <th>Função</th>
-                                            <th>Biografia</th>
                                             <th class="text-end">Ações</th>
 
                                         </tr>
@@ -295,10 +294,6 @@
                                                     <div class="hstack gap-3">
                                                         <span class="text-truncate-1-line">{{ $user->role }}</span>
                                                     </div>
-                                                </td>
-                                                <td>
-                                                    <div href="apps-mail.html">
-                                                        {{ Str::limit($user->biography, 50, '...') }}</div>
                                                 </td>
                                                 <td>
                                                     <div class="hstack gap-2 justify-content-end">

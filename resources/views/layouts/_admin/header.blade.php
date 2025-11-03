@@ -2300,15 +2300,15 @@
                             @forelse($notifications->take(3) as $notif)
                                 <div class="notifications-item">
                                     {{-- Imagem do autor (usuário que arquivou/publicou) --}}
-                                    @if ($notif->user && $notif->user->image)
-                                        <img src="{{ url('img/users/' . $notif->user->image) }}" alt="Autor"
+                                    {{-- @if ($notif->image)
+                                        <img src="{{ url('img/users/' . $notif->author->image) }}" alt="Autor"
                                             class="rounded-circle me-3 border"
                                             style="width: 40px; height: 40px; object-fit: cover;">
                                     @else
                                         <img src="{{ url('assets/images/user.png') }}" alt="Sem foto"
                                             class="rounded-circle me-3 border"
                                             style="width: 40px; height: 40px; object-fit: cover;">
-                                    @endif
+                                    @endif --}}
                                     <div class="notifications-desc">
                                         <a href="{{ route('admin.news.view', $notif->data['id']) }}" class="font-body">
                                             {!! $notif->data['message'] !!}
@@ -2367,15 +2367,18 @@
                                         <div class="d-flex align-items-center">
                                             <h6 class="text-dark mb-0">
                                                 {{ Auth::user()->name }}
-                                                <span class="badge bg-soft-success text-success ms-1">{{Auth::user()->role}}</span>
+                                                <span
+                                                    class="badge bg-soft-success text-success ms-1">{{ Auth::user()->role }}</span>
                                             </h6>
                                         </div>
                                         <p class="fs-11 text-muted mb-0">{{ Auth::user()->email }}</p>
                                     </div>
-                                    <a class="dropdown-item" href="{{ route('admin.user.show', Auth::id()) }}"><i class="feather-user"></i>Meu
+                                    <a class="dropdown-item" href="{{ route('admin.user.show', Auth::id()) }}"><i
+                                            class="feather-user"></i>Meu
                                         Perfil</a>
                                     @can('is-admin')
-                                        <a class="dropdown-item" href="{{ route('activity.logs') }}"><i class="feather-activity"></i>Auditoria de
+                                        <a class="dropdown-item" href="{{ route('activity.logs') }}"><i
+                                                class="feather-activity"></i>Auditoria de
                                             Atividades</a>
                                     @endcan
                                     <div class="dropdown-divider"></div>
@@ -2383,7 +2386,8 @@
                                     <div class="dropdown-divider"></div>
                                     <a class="dropdown-item" href="/login"
                                         onclick="event.preventDefault();
-                                    document.getElementById('logout-form').submit();"><i class="feather-log-out"></i>
+                                    document.getElementById('logout-form').submit();"><i
+                                            class="feather-log-out"></i>
                                         {{ __('Termirar Sessão') }}
                                     </a>
                                 </div>

@@ -87,7 +87,7 @@
                                                 <img src="{{ url('img/users/' . Auth::user()->image) }}"
                                                     alt="foto de {{ $user->name }}" class="img-fluid">
                                             @else
-                                                <img src="{{ url('assets/images/user.png') }}"
+                                                <img src="{{ url('img/users/' . $user->image) }}"
                                                     alt="foto de {{ $user->name }}" class="img-fluid">
                                             @endif
                                         </div>

@@ -78,7 +78,7 @@
                                         <div class="premium-alert text-center mt-3 p-3">
                                             <h5 class="mb-2">Conteúdo Premium</h5>
                                             <p class="mb-2">
-                                                Para ler este artigo tem de ter uma <strong>subscrição</strong>.
+                                                Para ler esta notícia deves estar <strong>subscrito</strong>.
                                             </p>
                                             {{-- <div class="d-flex justify-content-center gap-2">
                                                 <a href="{{ route('subscribe') }}" class="btn btn-danger btn-sm">Assinar</a>

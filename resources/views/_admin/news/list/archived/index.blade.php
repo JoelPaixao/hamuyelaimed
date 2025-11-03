@@ -1,161 +1,158 @@
 @extends('layouts._admin.main')
 
-@section('title', 'Assessorarte - Notícias Arquivadas')
+@section('title', 'Assessorarte - Arquivados')
 
 @section('content')
     <div class="nxl-content">
-        <!-- [ page-header ] start -->
+        <!-- [ Page Header ] -->
         <div class="page-header">
             <div class="page-header-left d-flex align-items-center">
                 <div class="page-header-title">
-                    <h5 class="m-b-10">Notícias Arquivadas</h5>
+                    <h5 class="m-b-10">Conteúdos Arquivados</h5>
                 </div>
                 <ul class="breadcrumb">
                     <li class="breadcrumb-item"><a href="/admin">Home</a></li>
-                    <li class="breadcrumb-item">Arquivadas</li>
+                    <li class="breadcrumb-item">Arquivados</li>
                 </ul>
             </div>
-            <div class="page-header-right ms-auto">
-                <div class="page-header-right-items">
-                    <div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
-                        <a href="{{ route('admin.news.create') }}" class="btn btn-danger">
-                            <i class="feather-plus me-2"></i>
-                            <span>Nova Notícia</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
         </div>
-        <!-- [ page-header ] end -->
 
-        <!-- [ Main Content ] start -->
+        <!-- [ Main Content ] -->
         <div class="main-content">
             <div class="row">
                 <div class="col-lg-12">
                     <div class="card stretch stretch-full">
-                        <div class="card-body p-0">
-                            <div class="table-responsive">
-                                <table class="table table-hover" id="proposalList">
-                                    <thead>
-                                        <tr>
-                                            <th class="wd-30">
-                                                <div class="btn-group mb-1">
-                                                    <div class="custom-control custom-checkbox ms-1">
-                                                        <input type="checkbox" class="custom-control-input" id="checkAllProposal">
-                                                        <label class="custom-control-label" for="checkAllProposal"></label>
-                                                    </div>
-                                                </div>
-                                            </th>
-                                            <th>ID</th>
-                                            <th>Imagem</th>
-                                            <th>Título</th>
-                                            <th>Destaque</th>
-                                            <th>Status</th>
-                                            <th>Data de Publicação</th>
-                                            <th class="text-end">Ação</th>
-                                        </tr>
-                                    </thead>
+                        <div class="card-body">
 
-                                    <tbody>
-                                        @forelse ($newsList as $news)
-                                            <tr class="single-item">
-                                                <td>
-                                                    <div class="item-checkbox ms-1">
-                                                        <div class="custom-control custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input checkbox" id="checkBox_{{ $news->id }}">
-                                                            <label class="custom-control-label" for="checkBox_{{ $news->id }}"></label>
-                                                        </div>
-                                                    </div>
-                                                </td>
+                            <!-- Abas -->
+                            <ul class="nav nav-tabs" id="draftTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="news-tab" data-bs-toggle="tab"
+                                        data-bs-target="#news" type="button" role="tab" aria-controls="news"
+                                        aria-selected="true">
+                                        Notícias
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="matches-tab" data-bs-toggle="tab" data-bs-target="#matches"
+                                        type="button" role="tab" aria-controls="matches" aria-selected="false">
+                                        Jogos
+                                    </button>
+                                </li>
+                            </ul>
 
-                                                <td>{{ $news->id }}</td>
+                            <!-- [ Conteúdo das Abas ] -->
+                            <div class="tab-content" id="archivedTabsContent">
 
-                                                <td>
-                                                    <a href="{{ route('admin.news.view', ['news' => $news]) }}" class="hstack gap-3">
-                                                        <div class="avatar-image avatar-md">
+                                {{-- =================== ABA NOTÍCIAS =================== --}}
+                                <div class="tab-pane fade show active" id="news" role="tabpanel"
+                                    aria-labelledby="news-tab">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>Imagem</th>
+                                                    <th>Título</th>
+                                                    <th>Status</th>
+                                                    <th>Data</th>
+                                                    <th class="text-end">Ações</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @forelse ($archivedNews as $news)
+                                                    <tr>
+                                                        <td>{{ $news->id }}</td>
+                                                        <td>
                                                             @if ($news->image)
-                                                                <a href="{{ asset('img/news/' . $news->image) }}">
-                                                                    <img src="{{ asset('img/news/' . $news->image) }}" alt="News Image" class="img-thumbnail" style="max-width:50px; max-height:50px;">
-                                                                </a>
+                                                                <img src="{{ asset('img/news/' . $news->image) }}"
+                                                                    alt="Imagem" class="img-thumbnail"
+                                                                    style="max-width:50px; max-height:50px;">
                                                             @else
                                                                 <i class="feather-image"></i>
                                                             @endif
-                                                        </div>
-                                                    </a>
-                                                </td>
-
-                                                <td>{{ Str::limit($news->title, 40, '...') }}</td>
-
-                                                <td>{{ $news->detach }}</td>
-
-                                                <td>
-                                                    <span class="badge bg-secondary text-capitalize">{{ $news->status }}</span>
-                                                </td>
-
-                                                <td>
-                                                    {{-- Se a coluna for timestamp created_at use created_at, se for campo date use date --}}
-                                                    @if(isset($news->date))
-                                                        {{ \Carbon\Carbon::parse($news->date)->format('d/m/Y') }}
-                                                    @elseif(isset($news->created_at))
-                                                        {{ $news->created_at->format('d/m/Y') }}
-                                                    @else
-                                                        -
-                                                    @endif
-                                                </td>
-
-                                                <td>
-                                                    <div class="hstack gap-2 justify-content-end">
-                                                        <a class="avatar-text avatar-md" href="{{ route('admin.news.view', ['news' => $news]) }}">
-                                                            <i class="feather feather-eye"></i>
-                                                        </a>
-
-                                                        <div class="dropdown">
-                                                            <a href="javascript:void(0)" class="avatar-text avatar-md" data-bs-toggle="dropdown" data-bs-offset="0,21">
-                                                                <i class="feather feather-more-horizontal"></i>
+                                                        </td>
+                                                        <td>{{ Str::limit($news->title, 40, '...') }}</td>
+                                                        <td><span class="badge bg-secondary">{{ $news->status }}</span></td>
+                                                        <td>{{ $news->created_at->format('d/m/Y') }}</td>
+                                                        <td class="text-end">
+                                                            <a href="{{ route('admin.news.view', ['news' => $news]) }}"
+                                                                class="btn btn-light btn-sm">
+                                                                <i class="feather-eye"></i>
                                                             </a>
-                                                            <ul class="dropdown-menu">
-                                                                <li>
-                                                                    <a class="dropdown-item" href="{{ route('admin.news.edit', ['news' => $news]) }}">
-                                                                        <i class="feather feather-edit-3 me-3"></i>
-                                                                        <span>Edit</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="dropdown-divider"></li>
-                                                                @can('is-editor')
-                                                                    <li>
-                                                                        <a class="dropdown-item text-danger" href="{{ route('admin.news.delete', ['news' => $news]) }}">
-                                                                            <i class="feather feather-trash-2 me-3"></i>
-                                                                            <span>Delete</span>
-                                                                        </a>
-                                                                    </li>
-                                                                @endcan
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="8" class="text-center text-muted py-4">
-                                                    Não existem notícias arquivadas no momento.
-                                                </td>
-                                            </tr>
-                                        @endforelse
-                                    </tbody>
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="6" class="text-center text-muted py-4">
+                                                            Nenhuma notícia arquivada.
+                                                        </td>
+                                                    </tr>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="p-3">
+                                        {{ $archivedNews->links() }}
+                                    </div>
+                                </div>
 
-                                </table>
-                            </div>
+                                {{-- =================== ABA PARTIDAS =================== --}}
+                                <div class="tab-pane fade" id="matches" role="tabpanel" aria-labelledby="matches-tab">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>Competição</th>
+                                                    <th>Equipa A</th>
+                                                    <th>Equipa B</th>
+                                                    <th>Estado da Partidas</th>
+                                                    <th>Temporada</th>
+                                                    <th class="text-end">Ação</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @forelse ($archivedMatches as $match)
+                                                    <tr>
+                                                        <td>{{ $match->id }}</td>
+                                                        <td>{{ $match->competition_type ?? '-' }}</td>
+                                                        <td>{{ $match->home_team ?? '-' }}</td>
+                                                        <td>{{ $match->away_team ?? '-' }}</td>
+                                                        <td><span
+                                                                class="badge bg-secondary text-capitalize">{{ $match->match_status }}</span>
+                                                        </td>
+                                                        <td>
+                                                            {{ isset($match->match_date) ? \Carbon\Carbon::parse($match->match_date)->format('d/m/Y') : '-' }}
+                                                        </td>
+                                                        <td class="text-end">
+                                                            <a href="#"
+                                                                class="btn btn-light btn-sm">
+                                                                <i class="feather-eye"></i>
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="7" class="text-center text-muted py-4">
+                                                            Nenhuma partida arquivada.
+                                                        </td>
+                                                    </tr>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="p-3">
+                                        {{ $archivedMatches->links() }}
+                                    </div>
+                                </div>
 
-                            {{-- Paginação --}}
-                            <div class="p-3">
-                                {{ $newsList->links() }}
-                            </div>
+                            </div> <!-- tab-content -->
 
-                        </div>
-                    </div>
+                        </div> <!-- card-body -->
+                    </div> <!-- card -->
                 </div>
             </div>
         </div>
-        <!-- [ Main Content ] end -->
     </div>
 @endsection

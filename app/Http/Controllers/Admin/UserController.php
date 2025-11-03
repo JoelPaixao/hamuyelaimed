@@ -149,14 +149,14 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'password' => ['required', 'string', 'min:8'],
-            'role' => ['required', 'in:assinante,editor,jornalista,admin'],
+            'role' => ['nullable', 'in:assinante,editor,jornalista,admin'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png']
         ], [
             'name.required' => 'Nome obrigatório',
             'email.required' => 'E-mail obrigatório.',
             'email.unique:users' => 'E-mail já esxistente.',
             'password.required' => 'Password obrigatório.',
-            'role.required' => 'Nivel de acesso obrigatório.',
+            /* 'role.required' => 'Nivel de acesso obrigatório.', */
             'image.image' => 'Precisa ser uma imagem válida',
             'image.mimes' => 'Imagem válida é nos seguintes formatos: jpg, jpeg, png.'
         ]);
@@ -176,7 +176,7 @@ class UserController extends Controller
         }
         $user->update($dados);
         if($user){
-            return redirect()->route('admin.user.index')->with('Success', 'Utilizador editado com sucesso!');
+            return redirect()->route('admin.user.show', ['user' => $user])->with('Success', 'Utilizador editado com sucesso!');
         }else{
             return redirect()->back()->with('Error', 'Erro ao editar utilizador!');
         }
