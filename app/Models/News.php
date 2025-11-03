@@ -16,7 +16,11 @@ class News extends Model
 {
     use softDeletes;
 
-    protected $fillable = [
+    protected $table = 'news';
+
+    protected $guarded = ['id'];
+    
+    /* protected $fillable = [
         'image',
         'font',
         'title',
@@ -27,8 +31,8 @@ class News extends Model
         'date',
         'category_id',
         'description',
-        /* 'user_id' */
-    ];
+
+    ]; */
 
     /* protected static function booted()
     {

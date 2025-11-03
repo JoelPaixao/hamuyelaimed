@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use App\Models\News;
 use App\Models\Tag;
 use App\Models\Category;
+use App\Models\FootballMatch;
 use App\Models\User;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
@@ -19,6 +20,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
 use App\Notifications\NewsArchivedNotification;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Pagination\LengthAwarePaginator;
 use App\Models\ActivityLog;
 
 class NewsController extends Controller
@@ -75,7 +77,7 @@ class NewsController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'font' => 'required|string',
+            'font' => 'nullable|string',
             'title' => 'required|string|max:255',
             'subtitle' => 'required|string|max:10000',
             'status' => 'nullable|in:rascunho,publicado,arquivado',
@@ -192,7 +194,7 @@ class NewsController extends Controller
     public function update(Request $request, News $news)
     {
         $request->validate([
-            'font' => 'required|string',
+            'font' => 'nullable|string',
             'title' => 'required|string|max:255',
             'subtitle' => 'required|string|max:10000',
             'status' => 'nullable|in:rascunho,publicado,arquivado',
@@ -204,7 +206,6 @@ class NewsController extends Controller
             'tags' => 'array',
             'tags.*' => 'exists:tags,id'
         ], [
-            'font.required' => 'A fonte da Notícia é obrigatório',
             'title.required' => 'O título é obrigatório.',
             'subtitle.required' => 'O subtítulo é obrigatório.',
             'status.required' => 'Obrigatório selecionar um status.',
@@ -315,13 +316,13 @@ class NewsController extends Controller
     public function arquivadas(Request $request)
     {
         // Busca notícias com status 'arquivado' ordenadas por id desc e paginadas
-        $response['newsList'] = News::where('status', 'arquivado')
-                        ->orderByDesc('id')
-                        ->paginate(15); // ajusta o número por página se quiseres
+        $response['archivedNews'] = News::where('status', 'arquivado')->latest()->paginate(10, ['*'], 'news_page'); // ajusta o número por página se quiseres
+        /* $response['archivedMatches'] = new LengthAwarePaginator([], 0, 10); */ // placeholder vazio
+        $response['archivedMatches'] = FootballMatch::where('status', 'arquivado')->latest()->paginate(10, ['*'], 'match_page');
 
         // Mantém filtros/queries (opcional)
         if ($request->wantsJson()) {
-            return response()->json($response['newsList']);
+            return response()->json($response['archivedNews']);
         }
 
         /* Alerts */
@@ -345,14 +346,14 @@ class NewsController extends Controller
 
     public function rascunho(Request $request)
     {
-        // Busca notícias com status 'arquivado' ordenadas por id desc e paginadas
-        $response['newsList'] = News::where('status', 'rascunho')
-                        ->orderByDesc('id')
-                        ->paginate(15); // ajusta o número por página se quiseres
+        // Busca notícias com status 'rascunho' ordenadas por id desc e paginadas
+        $response['draftNews'] = News::where('status', 'rascunho')->latest()->paginate(10, ['*'], 'match_page'); // ajusta o número por página se quiseres
+         $response['draftMatches'] = FootballMatch::where('status', 'rascunho')->latest()->paginate(10, ['*'], 'match_page');
+        /* $response['draftMatches'] = new LengthAwarePaginator([], 0, 10); */ // placeholder vazio
 
         // Mantém filtros/queries (opcional)
         if ($request->wantsJson()) {
-            return response()->json($response['newsList']);
+            return response()->json($response['draftNews']);
         }
 
         /* Alerts */
@@ -373,4 +374,29 @@ class NewsController extends Controller
 
         return view('_admin.news.list.draft.index', $response);
     }
+
+    public function uploadImage(Request $request)
+{
+    if ($request->hasFile('upload')) {
+        $file = $request->file('upload');
+
+        // Nome único para o arquivo
+        $filename = time() . '_' . $file->getClientOriginalName();
+
+        // Diretório onde será salvo
+        $file->move(public_path('img/news/'), $filename);
+
+        // URL pública da imagem
+        $url = asset('img/news/' . $filename);
+
+        // Retorna a resposta no formato esperado pelo CKEditor
+        return response()->json([
+            'url' => $url
+        ]);
+    }
+
+    return response()->json(['error' => 'Nenhum arquivo enviado.'], 400);
+}
+
+
 }

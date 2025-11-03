@@ -16,6 +16,7 @@ use App\Http\Controllers\Site\TechnologyController;
 use App\Http\Controllers\Site\VideoController;
 use App\Http\Controllers\Site\SubscriptionController;
 use App\Http\Controllers\Site\CommentController;
+use App\Http\Controllers\Site\SportsController;
 
 /* end site controllers */
 /*-------------------------------------------------------
@@ -39,6 +40,7 @@ Route::get('portal/economia', [EconomicController::class, 'economic'])->name('si
 Route::get('portal/cultura', [CultureController::class, 'culture'])->name('site.culture');
 Route::get('portal/sociedade', [SocietyController::class, 'society'])->name('site.society');
 Route::get('portal/tecnologia', [TechnologyController::class, 'tech'])->name('site.tech');
+Route::get('portal/desporto', [SportsController::class, 'sport'])->name('site.sports');
 Route::get('portal/newsCategory', [SiteController::class, 'newsCategory'])->name('site.newsCategory');
 /* Route::get('portal/eventCategory', [SiteController::class, 'eventCategory'])->name('site.eventCategory');
 Route::get('portal/allNews', [SiteController::class, 'allNews'])->name('site.allNews'); */
@@ -59,6 +61,13 @@ Route::post('/subscribe', [SubscriptionController::class, 'store'])->name('subsc
 
 /* Rota de Comentarios */
 Route::post('/comment/store/{news}', [CommentController::class, 'store'])->name('site.comment.store');
+
+
+/* Route::prefix('sports')->group(function () {
+    Route::get('/leagues', [SportsController::class, 'leagues']);
+    Route::get('/standings', [SportsController::class, 'standings']);
+    Route::get('/matches', [SportsController::class, 'matches']);
+}); */
 
 
 

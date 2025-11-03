@@ -80,9 +80,9 @@
     <!-- [ Main Content ] end -->
     </div>
     <!-- estilo css do editor de texto -->
-    <script>
+    {{-- <script>
         window.newsId = {{ $news->id ?? 'null' }};
-    </script>
+    </script> --}}
     <script src="https://cdn.ckeditor.com/ckeditor5/46.1.1/ckeditor5.umd.js" crossorigin></script>
     <script src="{{ url('ckeditor5/main.js') }}"></script>
 @endsection

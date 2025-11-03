@@ -59,7 +59,7 @@ class PublicationController extends Controller
         // Validação básica
         $request->validate([
             'title' => 'required|string|max:1000',
-            'date' => 'required|date|after_or_equal:today',
+            'date' => 'required|date',
             'file' => 'required|file|mimes:pdf,doc,docx',
             'cover' => 'nullable|image|mimes:jpg,jpeg,png',
         ], [
@@ -151,7 +151,7 @@ class PublicationController extends Controller
         // Validação básica
         $request->validate([
             'title' => 'required|string|max:1000',
-            'date' => 'required|date|after_or_equal:today',
+            'date' => 'required|date',
             'file' => 'nullable|file|mimes:pdf,doc,docx',
             'cover' => 'nullable|image|mimes:jpg,jpeg,png',
         ], [

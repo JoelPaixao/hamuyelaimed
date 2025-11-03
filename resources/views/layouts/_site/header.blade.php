@@ -81,18 +81,19 @@
                                         <li><a href="{{ route('site.society') }}">Sociedade</a></li>
                                         <li><a href="{{ route('site.economic') }}">Economia</a></li>
                                         <li><a href="{{ route('site.culture') }}">Artes & Cultura</a></li>
-                                        <li class="menu-item-has-children">
+                                        <li><a href="{{ route('site.sports') }}">Desportos</a></li>
+                                        {{-- <li class="menu-item-has-children">
                                             <a href="#">Desportos</a>
                                             <ul class="sub-menu">
-                                                <li><a href="https://www.jornaldeangola.ao/noticias/6/desporto"
-                                                        target="_blank" rel="noopener noreferrer">Desporto Nacional</a>
+                                                <li><a href="{{ route('portal.sports.index') }}"
+                                                        rel="noopener noreferrer">Desporto Nacional</a>
                                                 </li>
 
                                                 <li><a href="https://www.abola.pt/internacional" target="_blank"
                                                         rel="noopener noreferrer">Desporto
                                                         Internacional</a></li>
                                             </ul>
-                                        </li>
+                                        </li> --}}
                                         <li class="menu-item-has-children">
                                             <a href="#">Multimídia</a>
                                             <ul class="sub-menu">
