@@ -17,60 +17,60 @@
                 <div class="col-xxl-9 col-lg-8">
                     <div class="row gy-30 filter-active">
                         {{-- Loop de galerias com fallback --}}
-                        @forelse ($galeries as $galery)
+                        @forelse ($galeries as $item)
                             <div class="filter-item col-xl-4 col-sm-6">
                                 <div class="blog-style1">
                                     <div class="blog-img img-size">
                                         <a class="hover-line" data-bs-toggle="modal"
-                                            data-bs-target="#modalGalery{{ $galery->id }}" id="img">
+                                            data-bs-target="#modalGalery{{ $item->id }}" id="img">
                                             <img class="rounded"
-                                                @if ($galery->image) src="{{ asset('img/galeries/' . $galery->image) }}"
+                                                @if ($item->image) src="{{ asset('img/galeries/' . $item->image) }}"
                                             @else
                                                 src="{{ asset('img/galeries/pdfimg.png') }}" @endif
-                                                alt="{{ $galery->title }}">
+                                                alt="{{ $item->title }}">
                                         </a>
                                     </div>
 
                                     <h3 class="box-title-20">
                                         <a class="hover-line" data-bs-toggle="modal"
-                                            data-bs-target="#modalGalery{{ $galery->id }}" id="img">
-                                            {{ Str::limit($galery->title, 20, '...') }}
+                                            data-bs-target="#modalGalery{{ $item->id }}" id="img">
+                                            {{ Str::limit($item->title, 20, '...') }}
                                         </a>
                                     </h3>
 
                                     <div class="blog-meta">
                                         <a href="#">
-                                            <i class="fal fa-calendar-days"></i>{{ $galery->updated_at->format('d M, Y') }}
+                                            <i class="fal fa-calendar-days"></i>{{ $item->updated_at->format('d M, Y') }}
                                         </a>
                                     </div>
                                 </div>
                             </div>
                             {{-- Inicio do modal --}}
-                            <div class="modal fade" id="modalGalery{{ $galery->id }}" tabindex="-1"
-                                aria-labelledby="exampleModalLabel{{ $galery->id }}" aria-hidden="true">
+                            <div class="modal fade" id="modalGalery{{ $item->id }}" tabindex="-1"
+                                aria-labelledby="exampleModalLabel{{ $item->id }}" aria-hidden="true">
                                 <div class="modal-dialog modal-xl">
                                     <div class="modal-content">
                                         <div class="modal-header">
-                                            <h1 class="modal-title fs-5" id="exampleModalLabel{{ $galery->id }}">
-                                                {{ $galery->title }}</h1>
+                                            <h1 class="modal-title fs-5" id="exampleModalLabel{{ $item->id }}">
+                                                {{ $item->title }}</h1>
                                             <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                 aria-label="Close"></button>
                                         </div>
                                         <div class="modal-body">
                                             <div class="row align-items-start">
                                                 <div class="col-md-4 ms-4 img-galery">
-                                                    <img src="{{ asset('img/galeries/' . $galery->image) }}"
+                                                    <img src="{{ asset('img/galeries/' . $item->image) }}"
                                                         alt="">
                                                 </div>
                                             </div>
                                             <div class="description-galery">
                                                 <ul class="list-group list-group-flush" style="background: ">
-                                                    <li class="list-group-item">Título: <b> {{ $galery->title }}</b>
+                                                    <li class="list-group-item">Título: <b> {{ $item->title }}</b>
                                                     </li>
                                                     <li class="list-group-item">Data:
-                                                        {{ $galery->updated_at->format('d M, Y') }}</li>
+                                                        {{ $item->updated_at->format('d M, Y') }}</li>
                                                     <li class="list-group-item">Descrição:
-                                                        {{ $galery->description ?? 'N/A' }}
+                                                        {{ $item->description ?? 'N/A' }}
                                                     </li>
                                                 </ul>
                                             </div>

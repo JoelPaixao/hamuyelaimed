@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateTypeCategoriesTable extends Migration
+class CreateCategoriesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateTypeCategoriesTable extends Migration
      */
     public function up()
     {
-        Schema::create('type_categories', function (Blueprint $table) {
+        Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->text('description')->nullable();
@@ -29,6 +29,6 @@ class CreateTypeCategoriesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('type_categories');
+        Schema::dropIfExists('categories');
     }
 }

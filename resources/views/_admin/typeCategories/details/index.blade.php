@@ -1426,10 +1426,19 @@
                         </div>
 
                         <div class="row mb-4">
-                            <div class="col-lg-2 fw-medium">Tipo de Categoria</div>
+                            <div class="col-lg-2 fw-medium">Categoria</div>
                             <div class="col-lg-10 hstack gap-1">
                                 <a href="javascript:void(0);" class="hstack gap-2">
-                                    <span>{{ $typeCategory->name }}</span>
+                                    <span>{{ $typeCategory->categories->name ?? 'Sem Subcategoria'}}</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-lg-2 fw-medium">Subcategoria</div>
+                            <div class="col-lg-10 hstack gap-1">
+                                <a href="javascript:void(0);" class="hstack gap-2">
+                                    <span>{{ $typeCategory->name ?? 'Sem descrição'}}</span>
                                 </a>
                             </div>
                         </div>

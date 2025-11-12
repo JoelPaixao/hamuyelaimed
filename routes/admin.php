@@ -17,8 +17,6 @@ use App\Http\Controllers\Admin\dashController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Admin\AlertsController;
 use App\Http\Controllers\Admin\ActivityLogController;
-use App\Http\Controllers\Admin\LeagueController;
-use App\Http\Controllers\Admin\FootballMatchController;
 
 /* end admin controllers */
 

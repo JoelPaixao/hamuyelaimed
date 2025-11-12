@@ -76,8 +76,8 @@
             </div>
 
             <div class="news-image-container">
-                <a href="{{ asset('img/news/' . $news->image) }}">
-                    <img src="{{ asset('img/news/' . $news->image) }}" alt="{{ $news->title }}"
+                <a href="{{ asset('storage/news/' . $news->image) }}">
+                    <img src="{{ asset('storage/news/' . $news->image) }}" alt="{{ $news->title }}"
                         class="news-image rounded shadow/">
                 </a>
 
@@ -183,7 +183,7 @@
             <div class="description-container">
                 <h5 class="mb-4"><i class="fas fa-align-left me-2"></i>Descrição da Notícia</h5>
                 <div class="event-description">
-                    {!! $news->description!!}
+                    {!! $news->description !!}
                 </div>
             </div>
         </div>

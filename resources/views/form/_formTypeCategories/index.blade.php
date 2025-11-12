@@ -1,7 +1,21 @@
 <div class="row">
-    {{-- Campo select para selecionar os Tipos de categoria --}}
+    {{-- Category --}}
     <div class="col-lg-4 mb-4">
-        <label class="form-label">Tipo de Categoria</label>
+        <label class="form-label">Categoria</label>
+        <select class="form-control" name="category_id" data-select2-selector="category">
+            <option value="">-- Selecione uma categoria --</option>
+            @foreach ($categories as $category)
+                <option value="{{ $category->id }}"
+                    {{ old('category_id', $category->category_id ?? '') == $category->id ? 'selected' : '' }}>
+                    {{ $category->name }}
+                </option>
+            @endforeach
+        </select>
+    </div>
+
+    {{-- Subcategoria --}}
+    <div class="col-lg-4 mb-4">
+        <label class="form-label">Subcategoria</label>
         <input type="text" name="name" class="form-control" value="{{ old('name', $typeCategory->name ?? '') }}"
             placeholder="Ex: Notícia, Eventos...">
     </div>

@@ -17,16 +17,16 @@
                 <div class="col-xxl-9 col-lg-8">
                     <div class="row gy-30 filter-active">
                         {{-- Loop de vídeos com fallback --}}
-                        @forelse ($videosExpo as $video)
+                        @forelse ($videosExpo as $item)
                             <div class="filter-item col-xl-4 col-sm-6">
                                 <div class="blog-style1">
                                     <div class="blog-img">
-                                        @if (strpos($video->url, 'youtube.com') !== false || strpos($video->url, 'youtu.be') !== false)
+                                        @if (strpos($item->url, 'youtube.com') !== false || strpos($item->url, 'youtu.be') !== false)
                                             @php
                                                 // Extrair o ID do vídeo da URL
                                                 preg_match(
                                                     '/(?:youtube\.com\/(?:[^\/]+\/[^\/]+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/',
-                                                    $video->url,
+                                                    $item->url,
                                                     $matches,
                                                 );
                                                 $video_id = $matches[1] ?? null;
@@ -42,7 +42,7 @@
                                             @endif
                                         @else
                                             <video width="100%" height="220" controls>
-                                                <source src="{{ $video->url }}" type="video/mp4">
+                                                <source src="{{ $item->url }}" type="video/mp4">
                                                 Seu navegador não suporta o elemento de vídeo.
                                             </video>
                                         @endif
@@ -50,13 +50,13 @@
 
                                     <h3 class="box-title-20">
                                         <a href="#" class="hover-line">
-                                            {{ Str::limit($video->title, 20, '...') }}
+                                            {{ Str::limit($item->title, 20, '...') }}
                                         </a>
                                     </h3>
                                     <div class="blog-meta">
                                         <a href="#"><i class="far fa-user"></i>By - Tnews</a>
                                         <a href="#"><i
-                                                class="fal fa-calendar-days"></i>{{ $video->created_at->format('d M, Y') }}</a>
+                                                class="fal fa-calendar-days"></i>{{ $item->created_at->format('d M, Y') }}</a>
                                     </div>
                                 </div>
                             </div>

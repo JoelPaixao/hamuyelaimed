@@ -1,6 +1,6 @@
 @extends('layouts._admin.main')
 
-@section('title', 'Assessorarte - Notícias e Jogos em Rascunho')
+@section('title', 'Assessorarte - Notícias em Rascunho')
 
 @section('content')
     <div class="nxl-content">
@@ -8,7 +8,7 @@
         <div class="page-header">
             <div class="page-header-left d-flex align-items-center">
                 <div class="page-header-title">
-                    <h5 class="m-b-10">Conteúdos em Rascunho</h5>
+                    <h5 class="m-b-10">Notícias em Rascunho</h5>
                 </div>
                 <ul class="breadcrumb">
                     <li class="breadcrumb-item"><a href="/admin">Home</a></li>
@@ -34,142 +34,133 @@
                 <div class="col-lg-12">
                     <div class="card stretch stretch-full">
                         <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover" id="proposalList">
+                                    <thead>
+                                        <tr>
+                                            <th class="wd-30">
+                                                <div class="btn-group mb-1">
+                                                    <div class="custom-control custom-checkbox ms-1">
+                                                        <input type="checkbox" class="custom-control-input"
+                                                            id="checkAllProposal">
+                                                        <label class="custom-control-label" for="checkAllProposal"></label>
+                                                    </div>
+                                                </div>
+                                            </th>
+                                            <th>ID</th>
+                                            <th>Imagem</th>
+                                            <th>Título</th>
+                                            <th>Destaque</th>
+                                            <th>Status</th>
+                                            <th>Data de Publicação</th>
+                                            <th class="text-end">Ação</th>
+                                        </tr>
+                                    </thead>
 
-                            <!-- Abas -->
-                            <ul class="nav nav-tabs" id="draftTabs" role="tablist">
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link active" id="news-tab" data-bs-toggle="tab"
-                                        data-bs-target="#news" type="button" role="tab" aria-controls="news"
-                                        aria-selected="true">
-                                        Notícias
-                                    </button>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link" id="matches-tab" data-bs-toggle="tab" data-bs-target="#matches"
-                                        type="button" role="tab" aria-controls="matches" aria-selected="false">
-                                        Jogos
-                                    </button>
-                                </li>
-                            </ul>
+                                    <tbody>
+                                        @forelse ($draftNews as $news)
+                                            <tr class="single-item">
+                                                <td>
+                                                    <div class="item-checkbox ms-1">
+                                                        <div class="custom-control custom-checkbox">
+                                                            <input type="checkbox" class="custom-control-input checkbox"
+                                                                id="checkBox_{{ $news->id }}">
+                                                            <label class="custom-control-label"
+                                                                for="checkBox_{{ $news->id }}"></label>
+                                                        </div>
+                                                    </div>
+                                                </td>
 
-                            <div class="tab-content" id="draftTabsContent">
-                                <!-- Aba de Notícias -->
-                                <div class="tab-pane fade show active" id="news" role="tabpanel"
-                                    aria-labelledby="news-tab">
-                                    <div class="table-responsive p-3">
-                                        <table class="table table-hover">
-                                            <thead>
-                                                <tr>
-                                                    <th>ID</th>
-                                                    <th>Imagem</th>
-                                                    <th>Título</th>
-                                                    <th>Destaque</th>
-                                                    <th>Status</th>
-                                                    <th>Data</th>
-                                                    <th class="text-end">Ação</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @forelse ($draftNews as $news)
-                                                    <tr>
-                                                        <td>{{ $news->id }}</td>
-                                                        <td>
+                                                <td>{{ $news->id }}</td>
+
+                                                <td>
+                                                    <a href="{{ route('admin.news.view', ['news' => $news]) }}"
+                                                        class="hstack gap-3">
+                                                        <div class="avatar-image avatar-md">
                                                             @if ($news->image)
-                                                                <img src="{{ asset('img/news/' . $news->image) }}"
-                                                                    class="img-thumbnail" style="max-width:50px;">
+                                                                <a href="{{ asset('storage/news/' . $news->image) }}">
+                                                                    <img src="{{ asset('storage/news/' . $news->image) }}"
+                                                                        alt="News Image" class="img-thumbnail"
+                                                                        style="max-width:50px; max-height:50px;">
+                                                                </a>
                                                             @else
-                                                                <i class="feather-image text-muted"></i>
+                                                                <i class="feather-image"></i>
                                                             @endif
-                                                        </td>
-                                                        <td>{{ Str::limit($news->title, 40, '...') }}</td>
-                                                        <td>{{ $news->detach }}</td>
-                                                        <td><span
-                                                                class="badge bg-secondary text-capitalize">{{ $news->status }}</span>
-                                                        </td>
-                                                        <td>
-                                                            {{ isset($news->date) ? \Carbon\Carbon::parse($news->date)->format('d/m/Y') : $news->created_at->format('d/m/Y') }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            <a href="{{ route('admin.news.view', ['news' => $news]) }}"
-                                                                class="btn btn-light btn-sm">
-                                                                <i class="feather-eye"></i>
+                                                        </div>
+                                                    </a>
+                                                </td>
+
+                                                <td>{{ Str::limit($news->title, 40, '...') }}</td>
+
+                                                <td>{{ $news->detach }}</td>
+
+                                                <td>
+                                                    <span
+                                                        class="badge bg-secondary text-capitalize">{{ $news->status }}</span>
+                                                </td>
+
+                                                <td>
+                                                    {{-- Se a coluna for timestamp created_at use created_at, se for campo date use date --}}
+                                                    @if (isset($news->date))
+                                                        {{ \Carbon\Carbon::parse($news->date)->format('d/m/Y') }}
+                                                    @elseif(isset($news->created_at))
+                                                        {{ $news->created_at->format('d/m/Y') }}
+                                                    @else
+                                                        -
+                                                    @endif
+                                                </td>
+
+                                                <td>
+                                                    <div class="hstack gap-2 justify-content-end">
+                                                        <a class="avatar-text avatar-md"
+                                                            href="{{ route('admin.news.view', ['news' => $news]) }}">
+                                                            <i class="feather feather-eye"></i>
+                                                        </a>
+
+                                                        <div class="dropdown">
+                                                            <a href="javascript:void(0)" class="avatar-text avatar-md"
+                                                                data-bs-toggle="dropdown" data-bs-offset="0,21">
+                                                                <i class="feather feather-more-horizontal"></i>
                                                             </a>
-                                                        </td>
-                                                    </tr>
-                                                @empty
-                                                    <tr>
-                                                        <td colspan="7" class="text-center text-muted py-4">
-                                                            Nenhuma notícia em rascunho.
-                                                        </td>
-                                                    </tr>
-                                                @endforelse
-                                            </tbody>
-                                        </table>
+                                                            <ul class="dropdown-menu">
+                                                                <li>
+                                                                    <a class="dropdown-item"
+                                                                        href="{{ route('admin.news.edit', ['news' => $news]) }}">
+                                                                        <i class="feather feather-edit-3 me-3"></i>
+                                                                        <span>Edit</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="dropdown-divider"></li>
+                                                                @can('is-editor')
+                                                                    <li>
+                                                                        <a class="dropdown-item text-danger"
+                                                                            href="{{ route('admin.news.delete', ['news' => $news]) }}">
+                                                                            <i class="feather feather-trash-2 me-3"></i>
+                                                                            <span>Delete</span>
+                                                                        </a>
+                                                                    </li>
+                                                                @endcan
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <td colspan="8" class="text-center text-muted py-4">
+                                                    Não existem notícias em Rascunho no momento.
+                                                </td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
 
-                                        {{-- Paginação --}}
-                                        @if ($draftNews instanceof \Illuminate\Pagination\LengthAwarePaginator)
-                                            <div class="p-3">
-                                                {{ $draftNews->links() }}
-                                            </div>
-                                        @endif
-                                    </div>
-                                </div>
-
-                                <!-- Aba de Jogos -->
-                                <div class="tab-pane fade" id="matches" role="tabpanel" aria-labelledby="matches-tab">
-                                    <div class="table-responsive p-3">
-                                        <table class="table table-hover">
-                                            <thead>
-                                                <tr>
-                                                    <th>ID</th>
-                                                    <th>Competição</th>
-                                                    <th>Equipa A</th>
-                                                    <th>Equipa B</th>
-                                                    <th>Estado da Partidas</th>
-                                                    <th>Temporada</th>
-                                                    <th class="text-end">Ação</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @forelse ($draftMatches as $match)
-                                                    <tr>
-                                                        <td>{{ $match->id }}</td>
-                                                        <td>{{ $match->competition_type ?? '-' }}</td>
-                                                        <td>{{ $match->home_team ?? '-' }}</td>
-                                                        <td>{{ $match->awya_team ?? '-' }}</td>
-                                                        <td><span
-                                                                class="badge bg-secondary text-capitalize">{{ $match->match_status }}</span>
-                                                        </td>
-                                                        <td>
-                                                            {{ isset($match->season) ? \Carbon\Carbon::parse($match->match_date)->format('d/m/Y') : '-' }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            <a href="{{ route('admin.matches.view', ['match' => $match]) }}"
-                                                                class="btn btn-light btn-sm">
-                                                                <i class="feather-eye"></i>
-                                                            </a>
-                                                        </td>
-                                                    </tr>
-                                                @empty
-                                                    <tr>
-                                                        <td colspan="7" class="text-center text-muted py-4">
-                                                            Nenhum jogo em rascunho.
-                                                        </td>
-                                                    </tr>
-                                                @endforelse
-                                            </tbody>
-                                        </table>
-
-                                        {{-- Paginação --}}
-                                        @if ($draftMatches instanceof \Illuminate\Pagination\LengthAwarePaginator)
-                                            <div class="p-3">
-                                                {{ $draftMatches->links() }}
-                                            </div>
-                                        @endif
-                                    </div>
-                                </div>
+                                </table>
                             </div>
-                            <!-- /tab-content -->
+
+                            {{-- Paginação --}}
+                            <div class="p-3">
+                                {{ $draftNews->links() }}
+                            </div>
 
                         </div>
                     </div>

@@ -8,10 +8,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Publication extends Model
 {
     use softDeletes;
-    protected $fillable = [
+
+    protected $table = 'publications';
+    protected $guarded = ['id'];
+
+    /* protected $fillable = [
         'title',
         'file',
         'cover',
         'date',
-    ];
+    ]; */
 }

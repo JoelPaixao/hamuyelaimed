@@ -13,46 +13,52 @@ class dashController extends Controller
     //
     public function management()
     {
-        $response['publicNews'] = count(News::where('status', 'publicado')->get());//número de noticias publicadas
-        $response['filedNews'] = count(News::where('status', 'arquivado')->get());//número de notícias arquivadas
-        $response['draftNews'] = count(News::where('status', 'rascunho')->get());//número de notícias em rascunho
-        $response['premiumNews'] = count(News::where('detach', 'premium')->get());//número de notícias premium
+        $response['publicNews'] = News::where('status', 'publicado')->count();//número de noticias publicadas
+        $response['filedNews'] = News::where('status', 'arquivado')->count();//número de notícias arquivadas
+        $response['draftNews'] = News::where('status', 'rascunho')->count();//número de notícias em rascunho
+        $response['premiumNews'] = News::where('detach', 'premium')->count();//número de notícias premium
 
-        $response['qtdNews'] = count(News::all());//número total de notícias
+        $response['qtdNews'] = News::count();//número total de notícias
 
-        $response['publicNewsPrecent'] = number_format((100 * $response['publicNews'])/$response['qtdNews'],1);//porcentagem de notícias publicadas
-        $response['filedNewsPrecent'] = number_format((100 * $response['filedNews'])/$response['qtdNews'],1);//porcentagem de notícias arquivadas
-        $response['draftNewsPrecent'] = number_format((100 * $response['draftNews'])/$response['qtdNews'],1);//porcentagem de notícias em rascunho
-        $response['premiumNewsPrecent'] = number_format((100 * $response['premiumNews'])/$response['qtdNews'],1);//porcentagem de notícias premium
+        /* Criação de uma função para o calculo de percentagem */
+        function percent($part, $total)
+        {
+            return $total > 0 ? number_format((100 * $part) / $total, 1) : 0;
+        }
+
+        $response['publicNewsPrecent'] = percent(($response['publicNews']),$response['qtdNews']);//porcentagem de notícias publicadas
+        $response['filedNewsPrecent'] = percent(($response['filedNews']),$response['qtdNews']);//porcentagem de notícias arquivadas
+        $response['draftNewsPrecent'] = percent(($response['draftNews']),$response['qtdNews']);//porcentagem de notícias em rascunho
+        $response['premiumNewsPrecent'] = percent(($response['premiumNews']),$response['qtdNews']);//porcentagem de notícias premium
 
         $response['users'] = User::paginate(5);//bucando ustilizadores
 
         //número de notícias por categoria
         $response['economicNews'] = count( News::whereHas('category', function ($query) {
-            $query->where('name', ['Política', 'Políticas']);
+            $query->whereIn('name', ['Política', 'Políticas']);
         })->orderByDesc('id')->get());
 
-        $response['economicNewsPercent'] = number_format((100 * $response['economicNews'])/$response['qtdNews'],1);//porcentagem de notícias econômicas
+        $response['economicNewsPercent'] = percent(($response['economicNews']),$response['qtdNews'],1);//porcentagem de notícias econômicas
         $response['politicsNews'] = count(News::whereHas('category', function ($query) {
             $query->where('name', 'Política');
         })->get());
 
-        $response['politicsNewsPercent'] = number_format((100 * $response['politicsNews'])/$response['qtdNews'],1);//porcentagem de notícias políticas
+        $response['politicsNewsPercent'] = percent(($response['politicsNews']),$response['qtdNews'],1);//porcentagem de notícias políticas
         $response['cultureNews'] = count(News::whereHas('category', function ($query) {
             $query->where('name', 'Cultura');
         })->get());
 
-        $response['cultureNewsPercent'] = number_format((100 * $response['cultureNews'])/$response['qtdNews'],1);//porcentagem de notícias culturais
+        $response['cultureNewsPercent'] = percent(($response['cultureNews']),$response['qtdNews'],1);//porcentagem de notícias culturais
         $response['technologyNews'] = count(News::whereHas('category', function ($query) {
             $query->where('name', 'Tecnologia');
         })->get());
 
-        $response['technologyNewsPercent'] = number_format((100 * $response['technologyNews'])/$response['qtdNews'],1);//porcentagem de notícias tecnológicas
+        $response['technologyNewsPercent'] = percent(($response['technologyNews']),$response['qtdNews'],1);//porcentagem de notícias tecnológicas
         $response['socialNews'] = count(News::whereHas('category', function ($query) {
             $query->where('name', 'Sociedade');
         })->get());
 
-        $response['socialNewsPercent'] = number_format((100 * $response['socialNews'])/$response['qtdNews'],1);//porcentagem de notícias sociais
+        $response['socialNewsPercent'] = percent(($response['socialNews']),$response['qtdNews'],1);//porcentagem de notícias sociais
         //fim número de notícias por categoria
 
         /* Alerts */

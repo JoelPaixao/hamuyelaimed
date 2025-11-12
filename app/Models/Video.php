@@ -8,7 +8,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Video extends Model
 {
     use SoftDeletes;
-    protected $fillable = ['title', 'detach', 'description', 'url'];
+
+    protected $table = 'videos';
+    protected $guarded = ['id'];
+    
+    /* protected $fillable = ['title', 'detach', 'description', 'url']; */
 
     public function getEmbedUrlAttribute()
     {

@@ -10,13 +10,17 @@ class Author extends Model
     //
     use SoftDeletes;
 
+    protected $table = 'authors';
+    protected $guarded = ['id'];
+
     public function events()
     {
         return $this->hasMany(Event::class);
     }
-    protected $fillable = [
+    
+    /* protected $fillable = [
         'name',
         'biography',
         'foto'
-    ];
+    ]; */
 }

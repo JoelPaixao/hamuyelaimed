@@ -75,7 +75,7 @@ codigo que preciso guardar
                                     <div class="recent-post">
                                         <div class="media-img img-footer">
                                             <a href="{{ route('site.newsView', ['news' => $recents->id]) }}"><img
-                                                    src="{{ asset('img/news/' . $recents->image) }}"
+                                                    src="{{ asset('storage/news/' . $recents->image) }}"
                                                     alt="Blog Image" /></a>
                                         </div>
                                         <div class="media-body">
@@ -143,7 +143,7 @@ codigo que preciso guardar
                                     <div class="recent-post">
                                         <div class="media-img img-footer">
                                             <a href="{{ route('site.newsView', ['news' => $recents->id]) }}"><img
-                                                    src="{{ asset('img/news/' . $recents->image) }}"
+                                                    src="{{ asset('storage/news/' . $recents->image) }}"
                                                     alt="Blog Image" /></a>
                                         </div>
                                         <div class="media-body">

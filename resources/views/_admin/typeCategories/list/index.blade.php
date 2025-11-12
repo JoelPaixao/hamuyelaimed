@@ -202,7 +202,8 @@
                                                 </div>
                                             </th>
                                             <th>ID</th>
-                                            <th>Tipo de Categória</th>
+                                            <th>Categória</th>
+                                            <th>Subcategória</th>
                                             <th>Descrição</th>
                                             <th class="text-end">Ações</th>
                                         </tr>
@@ -222,8 +223,9 @@
                                                     </div>
                                                 </td>
                                                 <td>{{ $typeCategory->id }}</td>
-                                                <td>{{ $typeCategory->name }}</td>
-                                                <td>{{ $typeCategory->description }}</td>
+                                                <td>{{ $typeCategory->categories->name ?? 'Sem Categoria' }}</td>
+                                                <td>{{ $typeCategory->name ?? 'Sem Subcategoria' }}</td>
+                                                <td>{{ $typeCategory->description ?? 'Sem descrição' }}</td>
                                                 <td>
                                                     <div class="hstack gap-2 justify-content-end">
                                                         <a class="avatar-text avatar-md"

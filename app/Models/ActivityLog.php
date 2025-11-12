@@ -7,9 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 class ActivityLog extends Model
 {
     //
-    protected $fillable = [
+    protected $table = 'activity_logs';
+    protected $guarded = ['id'];
+    
+    /* protected $fillable = [
         'user_id', 'route', 'action', 'description', 'ip_address'
-    ];
+    ]; */
 
     public function user()
     {

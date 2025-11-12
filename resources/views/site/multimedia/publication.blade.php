@@ -18,25 +18,25 @@
                 <div class="col-xxl-9 col-lg-8">
                     <div class="row gy-30 filter-active">
                         @if ($publications)
-                            @forelse ($publications as $publication)
+                            @forelse ($publications as $item)
                                 <div class="filter-item col-xl-4 col-sm-6">
                                     <div class="blog-style1">
                                         <div class="blog-img img-size">
                                             <a class="hover-line openModalBtn" data-bs-toggle="modal"
-                                                data-bs-target="#exampleModal" data-title="{{ $publication->title }}"
-                                                data-file="{{ asset('files/publication/' . $publication->file) }}">
-                                                <img src="{{ $publication->cover ? asset('img/publication/' . $publication->cover) : asset('img/publication/pdfimg.png') }}"
+                                                data-bs-target="#exampleModal" data-title="{{ $item->title }}"
+                                                data-file="{{ asset('files/publication/' . $item->file) }}">
+                                                <img src="{{ $item->cover ? asset('img/publication/' . $item->cover) : asset('img/publication/pdfimg.png') }}"
                                                     alt="blog image">
                                             </a>
                                         </div>
                                         <h3 class="box-title-20">
                                             <a class="hover-line openModalBtn" data-bs-toggle="modal"
-                                                data-bs-target="#exampleModal" data-title="{{ $publication->title }}"
-                                                data-file="{{ asset('files/publication/' . $publication->file) }}">
-                                                {{ $publication->title }}
+                                                data-bs-target="#exampleModal" data-title="{{ $item->title }}"
+                                                data-file="{{ asset('files/publication/' . $item->file) }}">
+                                                {{ $item->title }}
                                             </a>
                                         </h3>
-                                        <a href="{{ asset('files/publication/' . $publication->file) }}"
+                                        <a href="{{ asset('files/publication/' . $item->file) }}"
                                             class="btn btn-sm btn-light" download>
                                             <i class="fas fa-file-pdf me-1"></i> Baixar PDF
                                         </a>

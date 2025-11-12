@@ -19,7 +19,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $response['categories'] = Category::with('typeCategory')->orderByDesc('id')->get();
+        $response['categories'] = Category::orderByDesc('id')->get();
         //$categories = Category::all();
 
         /* Alerts */
@@ -49,7 +49,7 @@ class CategoryController extends Controller
     public function create()
     {
         /*  $typeCategories = typeCategory::where('name->name')->get(); */
-        $response['typeCategories'] = TypeCategory::all();
+        /* $response['typeCategories'] = TypeCategory::all(); */
 
         /* Alerts */
         $response['admin'] = Auth::user();
@@ -82,31 +82,26 @@ class CategoryController extends Controller
 
         $request->validate([
             'name' => 'required|string|max:255',
-            /* 'type' => 'required|string|max:50', */
             'description' => 'nullable|string|max:1000',
-            'typecategory_id' => 'required|exists:type_categories,id',
+            /* 'typecategory_id' => 'required|exists:type_categories,id', */
         ], [
             'name.required' => 'O nome é obrigátorio.',
-            /* 'type.required' => 'O tipo é obrigátorio.', */
             'description.max' => 'O campo descrição não pode ter mais de 1000 caracteres.',
-            'typecategory_id.required' => 'O tipo de categoria é obrigatória.',
-            'typecategory_id.exists' => 'O tipo de categoria selecionada é inválida.',
+            /* 'typecategory_id.required' => 'O tipo de categoria é obrigatória.',
+            'typecategory_id.exists' => 'O tipo de categoria selecionada é inválida.', */
         ]);
         Category::create([
             'name' => $request->name,
-            /* 'type' => $request->type, */
             'description' => $request->description,
-            'typecategory_id' => $request->typecategory_id,
+            /* 'typecategory_id' => $request->typecategory_id, */
         ], [
             'name' => $request->name,
-            /* 'type' => $request->type, */
             'description' => $request->description,
-            'typecategory_id.required' => 'O tipo de categoria é obrigatória.',
-            'typecategory_id.exists' => 'O tipo de categoria selecionada é inválida.',
+            /* 'typecategory_id.required' => 'O tipo de categoria é obrigatória.',
+            'typecategory_id.exists' => 'O tipo de categoria selecionada é inválida.', */
         ]);
 
         return redirect()->route('admin.categories.index')->with('success', 'Categória criada com sucesso!');
-        return redirect()->back()->with('error', 'Ocorreu um erro ao salvar Categória!');
     }
 
     /**
@@ -145,7 +140,7 @@ class CategoryController extends Controller
     public function edit(Category $category)
     {
         //
-        $response['typeCategories'] = TypeCategory::all();
+        /* $response['typeCategories'] = TypeCategory::all(); */
         $response['category'] = Category::all();
 
         /* Alerts */
@@ -179,29 +174,19 @@ class CategoryController extends Controller
         //
         $request->validate([
             'name' => 'required|string|max:255',
-            /* 'slug' => 'required|string|max:255|unique:categories,slug,' . $category->id, */
-            'type' => 'required|string|max:50',
-            /* 'status' => 'required|in:active,inactive', */
             'description' => 'nullable|string|max:1000',
-            'typecategory_id' => 'required|exists:type_categories,id',
+            /* 'typecategory_id' => 'required|exists:type_categories,id', */
         ], [
             'name.required' => 'O nome é obrigátorio.',
-            /* 'slug.required' => 'O Slug é obrigátorio.', */
-            /* 'slug.unique' => 'O Slug deve ser unico.', */
-            'type.required' => 'O tipo é obrigátorio.',
-            /* 'status.required' => 'Obrigátorio seleciona um status.', */
             'description.max' => 'O campo descrição não pode ter mais de 1000 caracteres.',
-            'typecategory_id.required' => 'O tipo de categoria é obrigatória.',
-            'typecategory_id.exists' => 'O tipo de categoria selecionada é inválida.',
+            /* 'typecategory_id.required' => 'O tipo de categoria é obrigatória.',
+            'typecategory_id.exists' => 'O tipo de categoria selecionada é inválida.', */
         ]);
 
         $category->update([
             'name' => $request->name,
-            /* 'slug' => $request->slug, */
-            'type' => $request->type,
-            /* 'status' => $request->status === 'active' ? 'active' : 'inactive', */
             'description' => $request->description,
-            'typecategory_id' => $request->typecategory_id,
+            /* 'typecategory_id' => $request->typecategory_id, */
         ], [
             'name' => $request->name,
             /* 'slug' => $request->slug, */

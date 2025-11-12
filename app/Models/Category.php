@@ -16,12 +16,13 @@ class Category extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = [
+    protected $table = 'categories';
+    protected $guarded = ['id'];
+
+    /* protected $fillable = [
         'name',
         'description',
-        /* 'type', */
-        'typecategory_id',
-    ];
+    ]; */
 
     public function news()
     {
@@ -35,7 +36,7 @@ class Category extends Model
 
     public function typeCategory()
     {
-        return $this->belongsTo(TypeCategory::class, 'typecategory_id');
+        return $this->hasMany(TypeCategory::class, 'category_id');
     }
 
     public function latestNews()

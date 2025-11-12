@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use App\Models\News;
 use App\Models\Tag;
 use App\Models\Category;
-use App\Models\FootballMatch;
 use App\Models\User;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
@@ -97,7 +96,7 @@ class NewsController extends Controller
             $image = $request->file('image');
             $extension = $image->extension();
             $imageName = md5($image->getClientOriginalName() . strtotime('now')) . '.' . $extension;
-            $image->move(public_path('img/news'), $imageName);
+            $image->storeAs('public/news', $imageName);
             $data['image'] = $imageName;
         }
 
@@ -232,14 +231,14 @@ class NewsController extends Controller
         // Processar imagem se for enviada
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
             // Remover imagem antiga se existir
-            if ($news->image && file_exists(public_path('img/news/' . $news->image))) {
-                unlink(public_path('img/news/' . $news->image));
+            if ($news->image && file_exists(public_path('storage/news/' . $news->image))) {
+                unlink(public_path('storage/news/' . $news->image));
             }
 
             $image = $request->file('image');
             $extension = $image->extension();
             $imageName = md5($image->getClientOriginalName() . strtotime('now')) . '.' . $extension;
-            $image->move(public_path('img/news'), $imageName);
+            $image->storeAs('storage/news', $imageName);
             $data['image'] = $imageName;
         }
 
@@ -255,7 +254,7 @@ class NewsController extends Controller
             );
         } else if($news->status === 'rascunho') {
             /* Se estiver em rascunho envia alert o editor e o admin */
-            Notification::send(user::whereIn('role', ['admin', 'editor'])->get(),
+            Notification::send(User::whereIn('role', ['admin', 'editor'])->get(),
             new NewsDraftAlert($news)
             );
         }else if($news->status === 'publicado') {
@@ -316,9 +315,7 @@ class NewsController extends Controller
     public function arquivadas(Request $request)
     {
         // Busca notícias com status 'arquivado' ordenadas por id desc e paginadas
-        $response['archivedNews'] = News::where('status', 'arquivado')->latest()->paginate(10, ['*'], 'news_page'); // ajusta o número por página se quiseres
-        /* $response['archivedMatches'] = new LengthAwarePaginator([], 0, 10); */ // placeholder vazio
-        $response['archivedMatches'] = FootballMatch::where('status', 'arquivado')->latest()->paginate(10, ['*'], 'match_page');
+        $response['archivedNews'] = News::where('status', 'arquivado')->latest()->paginate(10); // ajusta o número por página se quiseres
 
         // Mantém filtros/queries (opcional)
         if ($request->wantsJson()) {
@@ -347,9 +344,7 @@ class NewsController extends Controller
     public function rascunho(Request $request)
     {
         // Busca notícias com status 'rascunho' ordenadas por id desc e paginadas
-        $response['draftNews'] = News::where('status', 'rascunho')->latest()->paginate(10, ['*'], 'match_page'); // ajusta o número por página se quiseres
-         $response['draftMatches'] = FootballMatch::where('status', 'rascunho')->latest()->paginate(10, ['*'], 'match_page');
-        /* $response['draftMatches'] = new LengthAwarePaginator([], 0, 10); */ // placeholder vazio
+        $response['draftNews'] = News::where('status', 'rascunho')->latest()->paginate(10,); // ajusta o número por página se quiseres
 
         // Mantém filtros/queries (opcional)
         if ($request->wantsJson()) {
@@ -384,10 +379,10 @@ class NewsController extends Controller
         $filename = time() . '_' . $file->getClientOriginalName();
 
         // Diretório onde será salvo
-        $file->move(public_path('img/news/'), $filename);
+        $file->move(public_path('storage/news/'), $filename);
 
         // URL pública da imagem
-        $url = asset('img/news/' . $filename);
+        $url = asset('storage/news/' . $filename);
 
         // Retorna a resposta no formato esperado pelo CKEditor
         return response()->json([

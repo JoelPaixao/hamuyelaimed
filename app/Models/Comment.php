@@ -14,13 +14,16 @@ class Comment extends Model
     //
     use SoftDeletes;
 
-    protected $fillable = [
+    protected $table = 'comments';
+    protected $guarded = ['id'];
+
+    /* protected $fillable = [
         'text_comment',
         'news_id',
         'user_id',
         'parent_id',
         'subscribed_id'
-    ];
+    ]; */
 
     public function news()
     {
