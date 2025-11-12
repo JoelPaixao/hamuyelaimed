@@ -10,10 +10,12 @@ class NewsPublichedAlert extends Notification
 {
     use Queueable;
 
+    protected $author;
     protected $news;
 
     public function __construct(News $news)
     {
+        $this->author = auth()->user()->name;
         $this->news = $news;
     }
 
@@ -30,7 +32,7 @@ class NewsPublichedAlert extends Notification
             'id' => $this->news->id,
             'title' => $this->news->title,
             'user_id' => $this->news->user_id ?? 'Desconhecido',
-            'message' => "A notícia '<b>{$this->news->title}</b>' foi aprovada e publicada.",
+            'message' => "O '<b>{$this->author}</b>' publicou a notícia '<b>{$this->news->title}</b>'.",
         ];
     }
 }

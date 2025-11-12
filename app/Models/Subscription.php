@@ -11,9 +11,13 @@ class Subscription extends Model
 {
     //
     use SoftDeletes;
-    protected $fillable = [
+
+    protected $table = 'subscriptions';
+    protected $guarded = ['id'];
+    
+    /* protected $fillable = [
         'email'
-    ];
+    ]; */
 
     /* função para criar o relacionamento 1:N entre notícias e comentários */
     public function comments()

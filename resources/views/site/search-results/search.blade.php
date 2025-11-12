@@ -30,7 +30,7 @@
                                     <div class="border-blog2">
                                         <div class="blog-style4">
                                             <div class="blog-img img-big img-allnews">
-                                                <img src="{{ asset('img/news/' . $item->image) }}" alt="blog image">
+                                                <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
                                             </div>
                                             <div class="blog-content">
                                                 @foreach ($categories as $category)

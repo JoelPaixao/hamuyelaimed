@@ -13,15 +13,17 @@ class TypeCategory extends Model
 {
     //
 
+    protected $table = 'type_categories';
+    protected $guarded = ['id'];
 
-    protected $fillable = [
+    /* protected $fillable = [
         'name',
-        /* 'type', */
         'description',
-    ];
+        'category_id',
+    ]; */
 
     public function categories()
     {
-    return $this->hasMany(Category::class, 'typecategory_id');
+        return $this->belongsTo(Category::class, 'category_id');
     }
 }

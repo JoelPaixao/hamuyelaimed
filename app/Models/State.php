@@ -9,6 +9,14 @@ use App\Models\Cities;
 
 class State extends Model
 {
+
+    use SoftDeletes;
+
+    protected $table = 'states';
+    protected $guarded = ['id'];
+
+    /* protected $fillable = ['name', 'country_id']; */
+
     public function country()
     {
         return $this->belongsTo(Country::class);
@@ -17,6 +25,4 @@ class State extends Model
     {
         return $this->hasMany(Cities::class);
     }
-    use SoftDeletes;
-    protected $fillable = ['name', 'country_id'];
 }

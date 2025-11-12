@@ -8,15 +8,15 @@
         <div class="hero-slider-1 th-carousel" data-fade="true" data-slide-show="1" data-md-slide-show="1"
             data-adaptive-height="true">
 
-            @forelse ($newsDetach as $detach)
+            @forelse ($newsDetach as $item)
                 <div class="th-hero-slide">
                     <div class="th-hero-bg" data-overlay="black" data-opacity="6"
-                        data-bg-src="{{ url('img/news/' . $detach->image) }}">
+                        data-bg-src="{{ url('storage/news/' . $item->image) }}">
                     </div>
                     <div class="container">
                         <div class="blog-bg-style1">
                             @foreach ($categories as $category)
-                                @if ($category->id == $detach->category_id)
+                                @if ($category->id == $item->category_id)
                                     <a data-theme-color="#6234AC" href="#" class="category">
                                         {{ $category->name }}</a>
                                 @endif
@@ -24,17 +24,17 @@
                             <br>
                             <h3 data-ani="slideinup" data-ani-delay="0.3s" class="box-title-50">
                                 <a class="hover-line"
-                                    href="{{ route('site.newsView', ['news' => $detach->slug]) }}">{{ $detach->title }}</a>
+                                    href="{{ route('site.newsView', ['news' => $item->slug]) }}">{{ $item->title }}</a>
                             </h3>
                             <div class="blog-meta" data-ani="slideinup" data-ani-delay="0.5s">
                                 <a href="#">
-                                    <i class="far fa-user"></i>{{ $detach->font ?? 'Fonte desconhecida' }}
+                                    <i class="far fa-user"></i>{{ $item->font ?? 'Fonte desconhecida' }}
                                 </a>
                                 <a href="#">
-                                    <i class="fal fa-calendar-days"></i>{{ $detach->updated_at->format('d M, Y') }}
+                                    <i class="fal fa-calendar-days"></i>{{ $item->updated_at->format('d M, Y') }}
                                 </a>
                             </div>
-                            <p class="blog-text" data-ani="slideinup" data-ani-delay="0.7s">{{ $detach->subtitle }}</p>
+                            <p class="blog-text" data-ani="slideinup" data-ani-delay="0.7s">{{ $item->subtitle }}</p>
                         </div>
                     </div>
                 </div>
@@ -49,9 +49,9 @@
         <div class="hero-tab-area">
             <div class="container">
                 <div class="hero-tab" data-asnavfor=".hero-slider-1">
-                    @forelse ($newsDetach as $detach)
+                    @forelse ($newsDetach as $item)
                         <div class="tab-btn active img-detach">
-                            <img src="{{ asset('img/news/' . $detach->image) }}" alt="Image">
+                            <img src="{{ asset('storage/news/' . $item->image) }}" alt="Image">
                         </div>
                     @empty
                         <div class="tab-btn active img-detach">
@@ -89,29 +89,29 @@
             <div class="row th-carousel" id="blog-slide7" data-slide-show="4" data-lg-slide-show="3" data-md-slide-show="2"
                 data-sm-slide-show="2">
 
-                @forelse ($news as $key => $news )
+                @forelse ($news as $key => $item )
                     <div class="col-sm-6 col-lg-4 col-xl-3 dark-theme {{ $key == 0 ? 'active' : '' }}">
                         <div class="blog-style3">
                             <div class="blog-img img-card">
-                                <img src="{{ asset('img/news/' . $news->image) }}" alt="blog image">
+                                <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
                             </div>
                             <div class="blog-content">
                                 @foreach ($categories as $category)
-                                    @if ($category->id == $news->category_id)
+                                    @if ($category->id == $item->category_id)
                                         <a data-theme-color="#6234AC" href="#" class="category">
                                             {{ $category->name }}</a>
                                     @endif
                                 @endforeach
                                 <h3 class="box-title-20">
                                     <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $news->slug]) }}">{{ Str::limit($news->title, 45) }}</a>
+                                        href="{{ route('site.newsView', ['news' => $item->slug]) }}">{{ Str::limit($item->title, 45) }}</a>
                                 </h3>
                                 <div class="blog-meta">
                                     <a href="#">
-                                        <i class="far fa-user"></i>{{ $news->font ?? 'Fonte desconhecida' }}
+                                        <i class="far fa-user"></i>{{ $item->font ?? 'Fonte desconhecida' }}
                                     </a>
                                     <a href="#">
-                                        <i class="fal fa-calendar-days"></i>{{ $news->updated_at->format('d M, Y') }}
+                                        <i class="fal fa-calendar-days"></i>{{ $item->updated_at->format('d M, Y') }}
                                     </a>
                                 </div>
                             </div>
@@ -150,13 +150,13 @@
                 <div class="col-xl-3">
                     <div class="row gy-4">
                         {{-- Noticia de hoje as mais recentes --}}
-                        @forelse ($today as $key => $today)
+                        @forelse ($today as $key => $item)
                             <div class="col-xl-12 col-sm-6" {{ $key == 0 ? 'active' : '' }}>
                                 <div class="blog-style1">
                                     <div class="blog-img img-today">
-                                        <img src="{{ asset('img/news/' . $today->image) }}" alt="blog image">
+                                        <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
                                         @foreach ($categories as $category)
-                                            @if ($category->id == $today->category_id)
+                                            @if ($category->id == $item->category_id)
                                                 <a data-theme-color="#6234AC" href="#" class="category">
                                                     {{ $category->name }}</a>
                                             @endif
@@ -164,14 +164,14 @@
                                     </div>
                                     <h3 class="box-title-22">
                                         <a class="hover-line"
-                                            href="{{ route('site.newsView', ['news' => $today->slug]) }}">{{ Str::limit($today->title, 45) }}</a>
+                                            href="{{ route('site.newsView', ['news' => $item->slug]) }}">{{ Str::limit($item->title, 45) }}</a>
                                     </h3>
                                     <div class="blog-meta">
                                         <a href="#">
-                                            <i class="far fa-user"></i>{{ $today->font ?? 'Fonte desconhecida' }}
+                                            <i class="far fa-user"></i>{{ $item->font ?? 'Fonte desconhecida' }}
                                         </a>
                                         <a href="#">
-                                            <i class="fal fa-calendar-days"></i>{{ $today->updated_at->format('d M, Y') }}
+                                            <i class="fal fa-calendar-days"></i>{{ $item->updated_at->format('d M, Y') }}
                                         </a>
                                     </div>
                                 </div>
@@ -191,7 +191,7 @@
                         @if ($today1)
                             <div class="blog-style3">
                                 <div class="blog-img img-big1">
-                                    <img src="{{ asset('img/news/' . $today1->image) }}" alt="blog image">
+                                    <img src="{{ asset('storage/news/' . $today1->image) }}" alt="blog image">
                                 </div>
                                 <div class="blog-content">
                                     @foreach ($categories as $category)
@@ -274,7 +274,7 @@
                     <div class="col-xl-4 col-md-6 filter-item cat1">
                         <div class="blog-style3 dark-theme">
                             <div class="blog-img img-general">
-                                <img src="{{ asset('img/news/' . $today1->image) }}" alt="blog image">
+                                <img src="{{ asset('storage/news/' . $today1->image) }}" alt="blog image">
                             </div>
                             <div class="blog-content">
                                 @foreach ($categories as $category)
@@ -302,29 +302,27 @@
                 {{-- Fim de Notia de Cateforia --}}
 
                 {{-- Categoria Politica --}}
-                @foreach ($newsPolicy as $newspolicy)
+                @foreach ($newsPolicy as $item)
                     <div class="col-xl-4 col-md-6 filter-item cat1">
                         <div class="blog-style2">
                             <div class="blog-img img-big img-allnews">
-                                <img src="{{ asset('img/news/' . $newspolicy->image) }}" alt="blog image">
+                                <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
                             </div>
                             <div class="blog-content">
                                 @foreach ($categories as $category)
-                                    @if ($category->id == $newspolicy->category_id)
+                                    @if ($category->id == $item->category_id)
                                         <a data-theme-color="#6234AC" href="#" class="category">
                                             {{ $category->name }}</a>
                                     @endif
                                 @endforeach
                                 <h3 class="box-title-20">
-                                    <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $newspolicy->slug]) }}">
-                                        {{ Str::limit($newspolicy->title, 45) }}
+                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $item->slug]) }}">
+                                        {{ Str::limit($item->title, 45) }}
                                     </a>
                                 </h3>
                                 <div class="blog-meta">
                                     <a href="#">
-                                        <i
-                                            class="fal fa-calendar-days"></i>{{ $newspolicy->updated_at->format('d M, Y') }}
+                                        <i class="fal fa-calendar-days"></i>{{ $item->updated_at->format('d M, Y') }}
                                     </a>
                                 </div>
                             </div>
@@ -334,29 +332,27 @@
                 {{-- Fim de Categoria Politica --}}
 
                 {{-- Categoria de Cultura - trás 6 categotias da cultura --}}
-                @foreach ($newsCulture as $newsculture)
+                @foreach ($newsCulture as $item)
                     <div class="col-xl-4 col-md-6 filter-item cat2">
                         <div class="blog-style2">
                             <div class="blog-img img-big img-allnews">
-                                <img src="{{ asset('img/news/' . $newsculture->image) }}" alt="blog image">
+                                <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
                             </div>
                             <div class="blog-content">
                                 @foreach ($categories as $category)
-                                    @if ($category->id == $newsculture->category_id)
+                                    @if ($category->id == $item->category_id)
                                         <a data-theme-color="#6234AC" href="#" class="category">
                                             {{ $category->name }}</a>
                                     @endif
                                 @endforeach
                                 <h3 class="box-title-20">
-                                    <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $newsculture->slug]) }}">
-                                        {{ Str::limit($newsculture->title, 45) }}
+                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $item->slug]) }}">
+                                        {{ Str::limit($item->title, 45) }}
                                     </a>
                                 </h3>
                                 <div class="blog-meta">
                                     <a href="#">
-                                        <i
-                                            class="fal fa-calendar-days"></i>{{ $newsculture->updated_at->format('d M, Y') }}
+                                        <i class="fal fa-calendar-days"></i>{{ $item->updated_at->format('d M, Y') }}
                                     </a>
                                 </div>
                             </div>
@@ -366,28 +362,27 @@
                 {{-- Fim de Categoria de Cultura --}}
 
                 {{-- News Sports --}}
-                @foreach ($newsSports as $newssport)
+                @foreach ($newsSports as $item)
                     <div class="col-xl-4 col-md-6 filter-item cat3">
                         <div class="blog-style2">
                             <div class="blog-img img-big img-allnews">
-                                <img src="{{ asset('img/news/' . $newssport->image) }}" alt="blog image">
+                                <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
                             </div>
                             <div class="blog-content">
                                 @foreach ($categories as $category)
-                                    @if ($category->id == $newssport->category_id)
+                                    @if ($category->id == $item->category_id)
                                         <a data-theme-color="#6234AC" href="#" class="category">
                                             {{ $category->name }}</a>
                                     @endif
                                 @endforeach
                                 <h3 class="box-title-20">
-                                    <a class="hover-line"
-                                        href="{{ route('site.newsView', ['news' => $newssport->slug]) }}">
-                                        {{ Str::limit($newssport->title, 45) }}
+                                    <a class="hover-line" href="{{ route('site.newsView', ['news' => $item->slug]) }}">
+                                        {{ Str::limit($item->title, 45) }}
                                     </a>
                                 </h3>
                                 <div class="blog-meta">
                                     <a href="#">
-                                        <i class="fal fa-calendar-days"></i>{{ $newssport->updated_at->format('d M, Y') }}
+                                        <i class="fal fa-calendar-days"></i>{{ $item->updated_at->format('d M, Y') }}
                                     </a>
                                 </div>
                             </div>
@@ -412,7 +407,7 @@
                             <div class="dark-theme img-overlay2 space-40">
                                 <div class="blog-style3">
                                     <div class="blog-img img-tech1">
-                                        <img src="{{ asset('img/news/' . $newsTech1->image) }}"
+                                        <img src="{{ asset('storage/news/' . $newsTech1->image) }}"
                                             alt="{{ $newsTech1->title }}">
                                     </div>
                                     <div class="blog-content">
@@ -450,27 +445,27 @@
 
                     {{-- Noticia de Ciências e Tecnologia exibindo as 4 mais recentes --}}
                     <div class="row gy-4">
-                        @forelse ($newsTech as $newstech)
+                        @forelse ($newsTech as $item)
                             <div class="col-md-6">
                                 <div class="blog-style2">
                                     <div class="blog-img img-tech">
-                                        <img src="{{ asset('img/news/' . $newstech->image) }}" alt="blog image">
+                                        <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
                                     </div>
                                     <div class="blog-content">
                                         @foreach ($categories as $category)
-                                            @if ($category->id == $newstech->category_id)
+                                            @if ($category->id == $item->category_id)
                                                 <a data-theme-color="#6234AC" href="#" class="category">
                                                     {{ $category->name }}</a>
                                             @endif
                                         @endforeach
                                         <h3 class="box-title-20">
                                             <a class="hover-line"
-                                                href="{{ route('site.newsView', ['news' => $newstech->slug]) }}">{{ Str::limit($newstech->title, 50) }}</a>
+                                                href="{{ route('site.newsView', ['news' => $item->slug]) }}">{{ Str::limit($item->title, 50) }}</a>
                                         </h3>
                                         <div class="blog-meta">
                                             <a href="#">
                                                 <i
-                                                    class="fal fa-calendar-days"></i>{{ $newstech->updated_at->format('d M, Y') }}
+                                                    class="fal fa-calendar-days"></i>{{ $item->updated_at->format('d M, Y') }}
                                             </a>
                                         </div>
                                     </div>
@@ -500,33 +495,33 @@
                     {{-- Sessão de Economia e Negócio --}}
                     <h2 class="sec-title has-line">Economia & Negócio</h2>
                     <div class="mbn-24">
-                        @forelse ($Economic as $economic)
+                        @forelse ($Economic as $item)
                             <div class="mb-4">
                                 <div class="blog-style4">
                                     <div class="blog-img w-270">
-                                        <img src="{{ url('img/news/' . $economic->image) }}" alt="blog image">
+                                        <img src="{{ url('storage/news/' . $item->image) }}" alt="blog image">
                                     </div>
                                     <div class="blog-content">
                                         @foreach ($categories as $category)
-                                            @if ($category->id == $economic->category_id)
+                                            @if ($category->id == $item->category_id)
                                                 <a data-theme-color="#6234AC" href="#" class="category">
                                                     {{ $category->name }}</a>
                                             @endif
                                         @endforeach
                                         <h3 class="box-title-22">
                                             <a class="hover-line"
-                                                href="{{ route('site.newsView', ['news' => $economic->slug]) }}">{{ $economic->title }}</a>
+                                                href="{{ route('site.newsView', ['news' => $item->slug]) }}">{{ $item->title }}</a>
                                         </h3>
                                         <div class="blog-meta">
                                             <a href="#">
-                                                <i class="far fa-user"></i>{{ $economic->font ?? 'Fonte desconhecida' }}
+                                                <i class="far fa-user"></i>{{ $item->font ?? 'Fonte desconhecida' }}
                                             </a>
                                             <a href="#">
                                                 <i
-                                                    class="fal fa-calendar-days"></i>{{ $economic->updated_at->format('d M, Y') }}
+                                                    class="fal fa-calendar-days"></i>{{ $item->updated_at->format('d M, Y') }}
                                             </a>
                                         </div>
-                                        <a href="{{ route('site.newsView', ['news' => $economic->slug]) }}"
+                                        <a href="{{ route('site.newsView', ['news' => $item->slug]) }}"
                                             class="th-btn style2">Ler mais<i class="fas fa-arrow-up-right ms-2"></i></a>
                                     </div>
                                 </div>
@@ -562,27 +557,27 @@
                         <div class="widget">
                             <h2 class="sec-title fs-20 has-line">Sociedade</h2>
                             <div class="row gy-4">
-                                @forelse ($Society as $society)
+                                @forelse ($Society as $item)
                                     <div class="col-xl-12 col-md-6">
                                         <div class="blog-style2">
                                             <div class="blog-img img-society">
-                                                <img src="{{ asset('img/news/' . $society->image) }}" alt="blog image">
+                                                <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
                                             </div>
                                             <div class="blog-content">
                                                 @foreach ($categories as $category)
-                                                    @if ($category->id == $society->category_id)
+                                                    @if ($category->id == $item->category_id)
                                                         <a data-theme-color="#6234AC" href="#" class="category">
                                                             {{ $category->name }}</a>
                                                     @endif
                                                 @endforeach
                                                 <h3 class="box-title-20">
                                                     <a class="hover-line"
-                                                        href="{{ route('site.newsView', ['news' => $society->slug]) }}">{{ Str::limit($society->title, 50) }}</a>
+                                                        href="{{ route('site.newsView', ['news' => $item->slug]) }}">{{ Str::limit($item->title, 50) }}</a>
                                                 </h3>
                                                 <div class="blog-meta">
                                                     <a href="#">
                                                         <i
-                                                            class="fal fa-calendar-days"></i>{{ $society->updated_at->format('d M, Y') }}
+                                                            class="fal fa-calendar-days"></i>{{ $item->updated_at->format('d M, Y') }}
                                                     </a>
                                                 </div>
                                             </div>

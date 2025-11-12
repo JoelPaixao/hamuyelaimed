@@ -203,7 +203,6 @@
                                             </th>
                                             <th>ID</th>
                                             <th>Nome da Categória</th>
-                                            <th>Tipo de Categória</th>
                                             <th>Descrição</th>
                                             <th class="text-end">Ações</th>
                                         </tr>
@@ -232,8 +231,7 @@
                                                     </div>
 
                                                 </td>
-                                                <td>{{ $category->typeCategory->name ?? 'Sem tipo' }}</td>
-                                                <td>{{ Str::limit($category->description, 20, '...') }}</td>
+                                                <td>{{ Str::limit($category->description ?? 'Sem descrição', 20, '...') }}</td>
                                                 <td>
                                                     <div class="hstack gap-2 justify-content-end">
                                                         <a class="avatar-text avatar-md"

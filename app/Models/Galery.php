@@ -8,5 +8,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Galery extends Model
 {
     use SoftDeletes;
-    protected $fillable = ['title', 'description', 'image'];
+
+    protected $table = 'galeries';
+    protected $guarded = ['id'];
+    
+    /* protected $fillable = ['title', 'description', 'image']; */
 }

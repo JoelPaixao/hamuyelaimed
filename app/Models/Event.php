@@ -12,6 +12,22 @@ class Event extends Model
 {
     use SoftDeletes;
 
+    protected $table = 'events';
+    protected $guarded = ['id'];
+
+    /* protected $fillable = [
+        'title',
+        'subtitle',
+        'author',
+        'image',
+        'description',
+        'location',
+        'event_date',
+        'status',
+        'category_id',
+        'author_id'
+    ]; */
+
     public function category()
     {
         return $this->belongsTo(Category::class);
@@ -25,17 +41,4 @@ class Event extends Model
         return $this->belongsTo(Cities::class);
     }
 
-    protected $guarded = [];
-    protected $fillable = [
-        'title',
-        'subtitle',
-        'author',
-        'image',
-        'description',
-        'location',
-        'event_date',
-        'status',
-        'category_id',
-        'author_id'
-    ];
 }

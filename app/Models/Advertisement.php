@@ -6,11 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Advertisement extends Model
 {
-    protected $fillable = [
+    protected $table = 'advertisements';
+    protected $guarded = ['id'];
+    
+    /* protected $fillable = [
         'title',
         'image',
         'link',
         'position',
         'active'
-    ];
+    ]; */
 }

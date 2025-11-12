@@ -21,13 +21,14 @@
                     @endif
                     <h2 class="blog-title">{{ $news->title }}.</h2>
                     <h6>{{ $news->subtitle }}</h6>
-                    <div class="blog-meta"><a class="author" href="#"><i class="far fa-user"></i>{{$news->font ?? 'Fonte desconhecida'}}</a> <a href="#"><i
+                    <div class="blog-meta"><a class="author" href="#"><i
+                                class="far fa-user"></i>{{ $news->font ?? 'Fonte desconhecida' }}</a> <a href="#"><i
                                 class="fal fa-calendar-days"></i>{{ $news->updated_at->format('d M, Y') }}</a> <a
                             href="#"><i class="far fa-comments"></i>Comments ({{ $news->comments->count() }})</a>
                         {{-- <span><i
                                 class="far fa-book-open"></i>5 Mins Read</span> --}}</div>
                     <div class="blog-img mb-40 img-view">
-                        <img src="{{ asset('/img/news/' . $news->image) }}" alt="Blog Image" class="fixed-img">
+                        <img src="{{ asset('/storage/news/' . $news->image) }}" alt="Blog Image" class="fixed-img">
                     </div>
                 </div>
                 <div class="col-xxl-9 col-lg-8">
@@ -318,7 +319,7 @@
                                 <div class="col-sm-6 col-xl-4">
                                     <div class="blog-style1">
                                         <div class="blog-img">
-                                            <img src="{{ url('img/news/' . $related->image) }}" alt="blog image">
+                                            <img src="{{ url('storage/news/' . $related->image) }}" alt="blog image">
                                             <a data-theme-color="#00D084"
                                                 href="{{ route('site.newsView', $related->slug) }}" class="category">
                                                 {{ $related->category->name }}
@@ -330,7 +331,8 @@
                                             </a>
                                         </h3>
                                         <div class="blog-meta">
-                                            <a href="#"><i class="far fa-user"></i>{{ $related->font  ?? 'Fonte desconhecida' }}</a>
+                                            <a href="#"><i
+                                                    class="far fa-user"></i>{{ $related->font ?? 'Fonte desconhecida' }}</a>
                                             <a href="#"><i class="fal fa-calendar-days"></i>
                                                 {{ $related->updated_at->format('d M, Y') }}
                                             </a>

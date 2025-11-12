@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\TypeCategory;
 use App\Models\User;
+use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
 
 class TypeCategoryController extends Controller
@@ -18,7 +19,7 @@ class TypeCategoryController extends Controller
     public function index()
     {
 
-        $response['typeCategories'] = TypeCategory::orderByDesc('id')->get();
+        $response['typeCategories'] = TypeCategory::with('categories')->orderByDesc('id')->get();
 
         /* Alerts */
         $response['admin'] = Auth::user();
@@ -46,6 +47,8 @@ class TypeCategoryController extends Controller
      */
     public function create()
     {
+        $response['categories'] = Category::all();
+
         /* Alerts */
         $response['admin'] = Auth::user();
         $response['notifications'] = auth()->user()->notifications()->latest()->get();
@@ -76,28 +79,22 @@ class TypeCategoryController extends Controller
         //
         $request->validate([
             'name' => 'required|string|max:255',
-            /* 'slug' => 'required|string|max:255|unique:type_categories,slug', */
-            /* 'type' => 'required|string|max:50', */
-            /* 'status' => 'required|in:active,inactive', */
             'description' => 'nullable|string|max:1000',
+            'category_id' => 'required|exists:categories,id',
         ], [
             'name.required' => 'O nome é obrigátorio.',
-            /* 'slug.required' => 'O Slug é obrigátorio.', */
-            /* 'slug.unique' => 'O Slug deve ser unico.', */
-            /* 'type.required' => 'O tipo é obrigátorio.', */
-            /* 'status.required' => 'Obrigátorio seleciona um status.', */
             'description.max' => 'O campo descrição não pode ter mais de 1000 caracteres.',
+            'category_id.required' => 'A categoria é obrigatória.',
+            'category_id.exists' => 'A categoria selecionada é inválida.',
         ]);
 
         TypeCategory::create([
             'name' => $request->name,
-            /* 'slug' => $request->slug, */
-            /* 'type' => $request->type, */
-            /* 'status' => $request->status === 'active' ? 'active' : 'inactive', */
             'description' => $request->description,
+            'category_id' => $request->category_id,
         ]);
 
-        return redirect()->route('admin.typeCategories.index')->with('success', 'Tipo de categoria criado com sucesso!');
+        return redirect()->route('admin.typeCategories.index')->with('success', 'Subcategoria criado com sucesso!');
     }
 
     /**
@@ -136,6 +133,8 @@ class TypeCategoryController extends Controller
      */
     public function edit(TypeCategory $typeCategory)
     {
+        $response['categories'] = Category::all();
+
         /* Alerts */
         $response['admin'] = Auth::user();
         $response['notifications'] = auth()->user()->notifications()->latest()->get();
@@ -167,28 +166,22 @@ class TypeCategoryController extends Controller
         //
         $request->validate([
             'name' => 'required|string|max:255',
-            /* 'slug' => 'required|string|max:255|unique:type_categories,slug,' . $typeCategory->id, */
-            /* 'type' => 'required|string|max:50', */
-            /* 'status' => 'required|in:active,inactive', */
             'description' => 'nullable|string|max:1000',
+            'category_id' => 'required|exists:categories,id',
         ], [
             'name.required' => 'O nome é obrigátorio.',
-            /* 'slug.required' => 'O Slug é obrigátorio.', */
-            /* 'slug.unique' => 'O Slug deve ser unico.', */
-            /* 'type.required' => 'O tipo é obrigátorio.', */
-            /* 'status.required' => 'Obrigátorio seleciona um status.', */
             'description.max' => 'O campo descrição não pode ter mais de 1000 caracteres.',
+            'category_id.required' => 'A categoria é obrigatória.',
+            'category_id.exists' => 'A categoria selecionada é inválida.',
         ]);
 
         $typeCategory->update([
             'name' => $request->name,
-            /* 'slug' => $request->slug, */
-            /* 'type' => $request->type, */
-            /* 'status' => $request->status === 'active' ? 'active' : 'inactive', */
             'description' => $request->description,
+            'category_id' => $request->category_id,
         ]);
 
-        return redirect()->route('admin.typeCategories.index')->with('success', 'Tipo de categoria atualizado com sucesso!');
+        return redirect()->route('admin.typeCategories.index')->with('success', 'Subcategoria atualizado com sucesso!');
     }
 
     /**
@@ -200,6 +193,13 @@ class TypeCategoryController extends Controller
     public function destroy(TypeCategory $typeCategory)
     {
         //
+        $typeCategory = TypeCategory::findOrFail($typeCategory->id);
+
+        // Verifica se a categoria está associada a algum artigo
+        if (!$typeCategory) {
+            return redirect()->back()->with('error', 'Subcategoria não encontrada!');
+        }
+
         $typeCategory->delete();
         return redirect()->route('admin.typeCategories.index')->with('success', 'Tipo de categoria excluído com sucesso!');
     }

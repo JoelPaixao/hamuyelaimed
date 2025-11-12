@@ -9,11 +9,12 @@ use App\Models\News;
 class NewsArchivedAlert extends Notification
 {
     use Queueable;
-
+    protected $author;
     protected $news;
 
     public function __construct(News $news)
     {
+        $this->author = auth()->user()->name;
         $this->news = $news;
     }
 
@@ -30,7 +31,7 @@ class NewsArchivedAlert extends Notification
             'id' => $this->news->id,
             'title' => $this->news->title,
             'user_id' => $this->news->user_id ?? 'Desconhecido',
-            'message' => "A notícia '<b>{$this->news->title}</b>' foi arquivada.",
+            'message' => "O '<b>{$this->author}</b>' arquivou a notícia '<b>{$this->news->title}</b>'.",
         ];
     }
 }

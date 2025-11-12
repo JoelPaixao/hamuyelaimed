@@ -7,10 +7,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Country extends Model
 {
+    use SoftDeletes;
+
+    protected $table = 'countries';
+    protected $guarded = ['id'];
+    
+    /* protected $fillable = ['name']; */
+
     public function states()
     {
         return $this->hasMany(State::class);
     }
-    use SoftDeletes;
-    protected $fillable = ['name'];
 }
