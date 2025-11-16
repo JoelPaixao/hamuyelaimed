@@ -72,17 +72,33 @@
                         <div class="card stretch stretch-full">
                             <div class="card-body">
                                 <div class="mb-4 text-center">
-                                    <div class="wd-150 ht-150 mx-auto mb-3 position-relative">
-                                        <div class="avatar-image wd-150 ht-150 border border-5 border-gray-3">
-                                            <a href="{{ asset('img/galeries/' . $galery->image) }}">
-                                                <img src="{{ asset('img/galeries/' . $galery->image) }}"
-                                                    alt="{{ $galery->image }}" class="img-fluid"></a>
-                                        </div>
-                                        <div class="wd-10 ht-10 text-success rounded-circle position-absolute translate-middle"
-                                            style="top: 76%; right: 10px">
-                                            <i class="bi bi-patch-check-fill"></i>
-                                        </div>
+                                    <div class="d-flex flex-wrap justify-content-center gap-3 mb-3">
+
+                                        @forelse ($galery->images as $img)
+                                            <div class="position-relative" style="width:150px; height:150px;">
+
+                                                <!-- Imagem -->
+                                                <a href="{{ asset('img/galeries/' . $img) }}" target="_blank">
+                                                    <img src="{{ asset('img/galeries/' . $img) }}"
+                                                        alt="{{ $galery->title }}" class="img-fluid rounded border border-3"
+                                                        style="width:150px; height:150px; object-fit: cover;">
+                                                </a>
+
+                                                <!-- Ícone de status (exemplo: check) -->
+                                                <div class="wd-10 ht-10 text-success rounded-circle position-absolute translate-middle"
+                                                    style="top: 76%; right: 10px;">
+                                                    <i class="bi bi-patch-check-fill"></i>
+                                                </div>
+
+                                            </div>
+                                        @empty
+                                            <div class="text-center w-100 py-4">
+                                                <p class="text-muted">Nenhuma imagem cadastrada</p>
+                                            </div>
+                                        @endforelse
+
                                     </div>
+
                                     <div class="mb-4">
                                         <a href="javascript:void(0);" class="fs-14 fw-bold d-block">
                                             {{ $galery->title }}</a>
@@ -91,7 +107,7 @@
                                         <div
                                             class="flex-fill py-3 px-4 rounded-1 d-none d-sm-block border border-dashed border-gray-5">
                                             <h6 class="fs-15 fw-bolder">Descrição</h6>
-                                            <p class="fs-12 text-muted mb-0">{{ $galery->description ?? 'N/A'}}</p>
+                                            <p class="fs-12 text-muted mb-0">{{ $galery->description ?? 'N/A' }}</p>
                                         </div>
                                     </div>
                                 </div>

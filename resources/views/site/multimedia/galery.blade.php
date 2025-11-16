@@ -24,11 +24,11 @@
                                         <a class="hover-line" data-bs-toggle="modal"
                                             data-bs-target="#modalGalery{{ $item->id }}" id="img">
                                             <img class="rounded"
-                                                @if ($item->image) src="{{ asset('img/galeries/' . $item->image) }}"
-                                            @else
-                                                src="{{ asset('img/galeries/pdfimg.png') }}" @endif
-                                                alt="{{ $item->title }}">
-                                        </a>
+                                                @if (!empty($item->images)) src="{{ asset('img/galeries/' . $item->images[0]) }}"
+                                                @else
+                                                    src="{{ asset('img/galeries/pdfimg.png') }}"
+                                                    alt="{{ $item->title }}"> @endif
+                                                </a>
                                     </div>
 
                                     <h3 class="box-title-20">
@@ -57,21 +57,24 @@
                                                 aria-label="Close"></button>
                                         </div>
                                         <div class="modal-body">
-                                            <div class="row align-items-start">
-                                                <div class="col-md-4 ms-4 img-galery">
-                                                    <img src="{{ asset('img/galeries/' . $item->image) }}"
-                                                        alt="">
+                                            <div class="row justify-content-center mb-4">
+                                                <div class="col-md-10">
+                                                    @if (!empty($item->images))
+                                                        @include('components.carrossel-galery', [
+                                                            'item' => $item,
+                                                        ])
+                                                    @endif
                                                 </div>
                                             </div>
-                                            <div class="description-galery">
-                                                <ul class="list-group list-group-flush" style="background: ">
-                                                    <li class="list-group-item">Título: <b> {{ $item->title }}</b>
-                                                    </li>
-                                                    <li class="list-group-item">Data:
+                                            <!-- Descrição -->
+                                            <div class="description-galery mt-3">
+                                                <ul class="list-group list-group-flush">
+                                                    <li class="list-group-item"><strong>Título:</strong>
+                                                        {{ $item->title }}</li>
+                                                    <li class="list-group-item"><strong>Data:</strong>
                                                         {{ $item->updated_at->format('d M, Y') }}</li>
-                                                    <li class="list-group-item">Descrição:
-                                                        {{ $item->description ?? 'N/A' }}
-                                                    </li>
+                                                    <li class="list-group-item"><strong>Descrição:</strong>
+                                                        {{ $item->description ?? 'N/A' }}</li>
                                                 </ul>
                                             </div>
                                         </div>

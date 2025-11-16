@@ -10,7 +10,10 @@
                     <h5 class="m-b-10">Category</h5>
                 </div>
                 <ul class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="/admin">Home</a></li>
+                    <li class="breadcrumb-item">
+                        @can('is-admin')
+                            <a href="/admin">Home</a>
+                        @endcan</li>
                     <li class="breadcrumb-item">View</li>
                 </ul>
             </div>
@@ -45,12 +48,11 @@
                     <div class="card card-body general-info">
                         <div class="mb-4 d-flex align-items-center justify-content-between">
                             <h5 class="fw-bold mb-0">
-                                <span class="d-block mb-2">General Information :</span>
-                                <span class="fs-12 fw-normal text-muted d-block">General information for your
-                                    Comment</span>
+                                <span class="d-block mb-2">Informação detalhada :</span>
+                                <span class="fs-12 fw-normal text-muted d-block">Informação detalhada do Comentário</span>
                             </h5>
-                            <a href="{{ route('admin.comments.index') }}" class="btn btn-sm btn-light-brand">List
-                                Comment</a>
+                            <a href="{{ route('admin.comments.index') }}" class="btn btn-sm btn-light-brand">Listar
+                                Comentário</a>
                         </div>
                         <div class="row mb-4">
                             <div class="col-lg-2 fw-medium">ID</div>
@@ -61,6 +63,15 @@
                             </div>
                         </div>
                         <div class="row mb-4">
+                            <div class="col-lg-2 fw-medium">Autor do Comentário</div>
+                            <div class="col-lg-10 hstack gap-1">
+                                <a href="javascript:void(0);" class="hstack gap-2">
+                                    <span>{{ $comment->subscription->email }}</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
                             <div class="col-lg-2 fw-medium">Texto do Comentário</div>
                             <div class="col-lg-10 hstack gap-1">
                                 <a href="javascript:void(0);" class="hstack gap-2">
@@ -68,42 +79,23 @@
                                 </a>
                             </div>
                         </div>
-                        {{-- <div class="row mb-4">
-                            <div class="col-lg-2 fw-medium">Slug</div>
-                            <div class="col-lg-10 hstack gap-1">
-                                <a href="javascript:void(0);" class="hstack gap-2">
-                                    <span>{{ $category->slug }}</span>
-                                </a>
-                            </div>
-                        </div> --}}
-                        <div class="row mb-4">
-                            <div class="col-lg-2 fw-medium">Autor do Comentário</div>
-                            <div class="col-lg-10 hstack gap-1">
-                                <a href="javascript:void(0);" class="hstack gap-2">
-                                    <span>{{ $comment->user->name }}</span>
-                                </a>
-                            </div>
-                        </div>
 
                         <div class="row mb-4">
-                            <div class="col-lg-2 fw-medium">Comentário Associado</div>
+                            <div class="col-lg-2 fw-medium">Notícia Relacionada</div>
                             <div class="col-lg-10 hstack gap-1">
                                 <a href="javascript:void(0);" class="hstack gap-2">
                                     <span>{{ $comment->news->title }}</span>
                                 </a>
                             </div>
                         </div>
-                        {{-- <div class="row mb-4">
-                            <div class="col-lg-2 fw-medium">Status</div>
-                            <div class="col-lg-10 hstack gap-1">
-                                <a href="javascript:void(0);" class="hstack gap-2">
-                                    <span>{{ $category->status }}</span>
-                                </a>
-                            </div>
-                        </div> --}}
+
                         <div class="row mb-4">
                             <div class="col-lg-2 fw-medium">Data do Comentário</div>
-                            <div class="col-lg-10 hstack gap-1">{{ $comment->date }}</div>
+                            <div class="col-lg-10 hstack gap-1">
+                                <a href="javascript:void(0);" class="hstack gap-2">
+                                    {{ $comment->created_at->format('d/m/Y') }}
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>

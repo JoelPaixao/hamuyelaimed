@@ -22,11 +22,11 @@
                         </a>
                     </div>
                     <div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
-                        <a href="javascript:void(0);" class="btn btn-icon btn-light-brand" data-bs-toggle="collapse"
+                        {{-- <a href="javascript:void(0);" class="btn btn-icon btn-light-brand" data-bs-toggle="collapse"
                             data-bs-target="#collapseOne">
                             <i class="feather-bar-chart"></i>
-                        </a>
-                        <div class="dropdown">
+                        </a> --}}
+                        {{-- <div class="dropdown">
                             <a class="btn btn-icon btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 12"
                                 data-bs-auto-close="outside">
                                 <i class="feather-filter"></i>
@@ -74,7 +74,7 @@
                                     <span>Customers</span>
                                 </a>
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="dropdown">
                             <a class="btn btn-icon btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 12"
                                 data-bs-auto-close="outside">
@@ -85,7 +85,7 @@
                                     <i class="bi bi-filetype-pdf me-3"></i>
                                     <span>PDF</span>
                                 </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
+                                {{-- <a href="javascript:void(0);" class="dropdown-item">
                                     <i class="bi bi-filetype-csv me-3"></i>
                                     <span>CSV</span>
                                 </a>
@@ -105,13 +105,13 @@
                                 <a href="javascript:void(0);" class="dropdown-item">
                                     <i class="bi bi-printer me-3"></i>
                                     <span>Print</span>
-                                </a>
+                                </a> --}}
                             </div>
                         </div>
-                        <a href="{{ route('admin.comment.create') }}" class="btn btn-danger">
+                        {{-- <a href="{{ route('admin.comment.create') }}" class="btn btn-danger">
                             <i class="feather-plus me-2"></i>
                             <span>Novo Comentário</span>
-                        </a>
+                        </a> --}}
                     </div>
                 </div>
                 <div class="d-md-none d-flex align-items-center">
@@ -196,14 +196,14 @@
                                                     <div class="custom-control custom-checkbox ms-1">
                                                         <input type="checkbox" class="custom-control-input"
                                                             id="checkAllProposal">
-                                                        <label class="custom-control-label"
-                                                            for="checkAllProposal"></label>
+                                                        <label class="custom-control-label" for="checkAllProposal"></label>
                                                     </div>
                                                 </div>
                                             </th>
                                             <th>ID</th>
-                                            <th>Texto do Comentário</th>
                                             <th>Autor do Comentário</th>
+                                            <th>Texto do Comentário</th>
+                                            <th>Notícia Relacionada</th>
                                             <th>Data do Comentário</th>
                                             <th class="text-end">Actions</th>
                                         </tr>
@@ -222,20 +222,35 @@
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td><a href="javascript:void(0);" class="fw-bold">{{ $comment->id }}</a>
+                                                <td>
+                                                    <a href="javascript:void(0);" class="fw-bold">{{ $comment->id }}</a>
+                                                </td>
+
+                                                <td>
+                                                    {{ $comment->subscription->email }}
                                                 </td>
                                                 <td>
-                                                    {{ $comment->text_comment }}
+                                                    {{ Str::limit($comment->text_comment, 30) }}
                                                 </td>
-                                                <td>{{ $comment->user->name }}</td>
-                                                <td>{{ $comment->date }}</td>
+                                                <td>
+                                                    {{ Str::limit($comment->news->title, 30) }}
+                                                </td>
+                                                <td>
+                                                    {{ $comment->created_at->format('d/m/Y') }}
+                                                </td>
                                                 <td>
                                                     <div class="hstack gap-2 justify-content-end">
                                                         <a class="avatar-text avatar-md"
                                                             href="{{ route('admin.comment.view', ['comment' => $comment]) }}">
                                                             <i class="feather feather-eye"></i>
                                                         </a>
-                                                        <div class="dropdown">
+
+                                                        <a class="avatar-text avatar-md"
+                                                            href="{{ route('admin.comment.view', ['comment' => $comment]) }}">
+                                                            <i class="feather feather-trash-2"></i>
+                                                        </a>
+
+                                                        {{-- <div class="dropdown">
                                                             <a href="javascript:void(0)" class="avatar-text avatar-md"
                                                                 data-bs-toggle="dropdown" data-bs-offset="0,21">
                                                                 <i class="feather feather-more-horizontal"></i>
@@ -256,7 +271,7 @@
                                                                     </a>
                                                                 </li>
                                                             </ul>
-                                                        </div>
+                                                        </div> --}}
                                                     </div>
                                                 </td>
                                             </tr>

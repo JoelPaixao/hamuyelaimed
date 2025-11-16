@@ -20,79 +20,46 @@ class PublicationTableSeeder extends Seeder
             0 =>
             array (
                 'id' => 1,
-                'title' => 'dndf',
-                'file' => 'f736cbaf7e4c98ab440c093c17d23fab.pdf',
-                'cover' => '2324002c13c9cc7b66686bf9d653a0c3.jpg',
-                'date' => '2025-09-01',
+                'title' => 'O impacto da Inteligência Artificial no mercado de trabalho africano',
+                'file' => '5011963e788b44498cb882bb8d21b40a.pdf',
+                'cover' => '615c0187151dad118a819816ecbfe517.jpg',
+                'date' => '2025-11-13',
                 'deleted_at' => NULL,
-                'created_at' => '2025-09-01 10:02:39',
-                'updated_at' => '2025-09-01 10:02:39',
+                'created_at' => '2025-11-13 14:36:37',
+                'updated_at' => '2025-11-13 14:36:37',
             ),
             1 =>
             array (
                 'id' => 2,
-                'title' => 'tttrhre',
-                'file' => 'cf4670fa397a48ef7d79abd234c13aba.pdf',
-                'cover' => '67d7bc8ce9d110ce1cb5d78eaa567c0c.jpg',
-                'date' => '2025-09-01',
+                'title' => 'A influência das redes sociais nas eleições e na opinião pública',
+                'file' => 'a69c90d20d287e30b8adc9b6c4919565.pdf',
+                'cover' => '655719d1ec8620310fdd7c06ae758319.jpg',
+                'date' => '2025-11-13',
                 'deleted_at' => NULL,
-                'created_at' => '2025-09-01 10:56:23',
-                'updated_at' => '2025-09-01 10:56:23',
+                'created_at' => '2025-11-13 14:43:32',
+                'updated_at' => '2025-11-13 14:47:06',
             ),
             2 =>
             array (
                 'id' => 3,
-                'title' => 'dfnb',
-                'file' => 'c7dac0164e7288371f0eeb932906544a.pdf',
-                'cover' => 'dee519b41fbf4431fa17f51c203e45c1.png',
-                'date' => '2025-09-01',
+                'title' => 'Economia criativa: como transformar talento em negócio digital',
+                'file' => '686831d3321de4e1d245695606aaf4f1.pdf',
+                'cover' => '44056b587ce7d6566b1c5d7344fe663b.png',
+                'date' => '2025-11-13',
                 'deleted_at' => NULL,
-                'created_at' => '2025-09-01 11:09:21',
-                'updated_at' => '2025-09-01 11:09:21',
+                'created_at' => '2025-11-13 14:50:51',
+                'updated_at' => '2025-11-13 14:50:51',
             ),
             3 =>
             array (
                 'id' => 4,
-                'title' => 'endf',
-                'file' => '4488c39a5b08ecbc8781d3f8bdb40995.pdf',
-                'cover' => 'e342a03aba9a2d1c83b9ae5dbd735750.jpg',
-                'date' => '2025-09-01',
+                'title' => 'Promovendo a transformação digital dos paises africanos',
+                'file' => '7169fcade0a3c94ac467298a6e4db72d.pdf',
+                'cover' => 'e82423cde08ce80ddf234a0f780b90b7.png',
+                'date' => '2025-11-13',
                 'deleted_at' => NULL,
-                'created_at' => '2025-09-01 11:09:37',
-                'updated_at' => '2025-09-01 11:09:37',
-            ),
-            4 =>
-            array (
-                'id' => 5,
-                'title' => 'mhgfmh',
-                'file' => 'acc9cffc9a4f1e1231d948912698a0ee.pdf',
-                'cover' => '8e8e0ee1ad6881a4bb8865e5c73b2adc.png',
-                'date' => '2025-09-01',
-                'deleted_at' => NULL,
-                'created_at' => '2025-09-01 11:09:54',
-                'updated_at' => '2025-09-01 11:09:54',
-            ),
-            5 =>
-            array (
-                'id' => 6,
-                'title' => 'diferente',
-                'file' => '6c29cebbf32ec3ead3d02a9ea6d1e5f6.pdf',
-                'cover' => '78238c6369917d19c246470686339cb8.jpg',
-                'date' => '2025-09-01',
-                'deleted_at' => NULL,
-                'created_at' => '2025-09-01 11:10:31',
-                'updated_at' => '2025-09-01 11:10:31',
-            ),
-            6 =>
-            array (
-                'id' => 7,
-                'title' => 'Estatuto do INFOSI',
-                'file' => '99fd89c09d5235d32ef743f25d811966.pdf',
-                'cover' => 'b7e1cb71f7942177367ba9dcdcc70639.jpg',
-                'date' => '2025-09-01',
-                'deleted_at' => NULL,
-                'created_at' => '2025-09-01 11:12:02',
-                'updated_at' => '2025-09-01 11:12:02',
+                'created_at' => '2025-11-13 15:09:49',
+                'updated_at' => '2025-11-13 15:09:49',
             ),
         ));
 
@@ -100,4 +67,3 @@ class PublicationTableSeeder extends Seeder
     }
 }
 
- 

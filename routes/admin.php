@@ -179,6 +179,39 @@ Route::group([
     });
     /* end users routes */
 
+    /*Category routes*/
+    Route::prefix('admin.categories')->name('admin.')->group(function () {
+        Route::get('list', [CategoryController::class, 'index'])->name('categories.index');
+        Route::get('create', [CategoryController::class, 'create'])->name('category.create');
+        Route::post('store', [CategoryController::class, 'store'])->name('categories.store');
+        Route::get('details/{category}', [CategoryController::class, 'show'])->name('category.show');
+        Route::get('edit/{category}', [CategoryController::class, 'edit'])->name('category.edit');
+        Route::put('update/{category}', [CategoryController::class, 'update'])->name('category.update');
+        Route::get('delete/{category}', [CategoryController::class, 'destroy'])->name('category.delete');
+    });
+
+    /* tags routes */
+    Route::prefix('admin.tags')->name('admin.')->group(function () {
+        Route::get('tags', [TagController::class, 'index'])->name('tags.index');
+        Route::get('create', [TagController::class, 'create'])->name('tag.create');
+        Route::post('tagStore', [TagController::class, 'store'])->name('tag.store');
+        Route::get('edit/{tag}', [TagController::class, 'edit'])->name('tag.edit');
+        Route::put('tagUpdate/{tag}', [TagController::class, 'update'])->name('tag.update');
+        Route::get('tagView/{tag}', [TagController::class, 'show'])->name('tag.view');
+        Route::get('tagDelete/{tag}', [TagController::class, 'destroy'])->name('tag.delete');
+    });
+
+    /* typeCategory routes */
+    Route::prefix('admin.typeCategories')->name('admin.')->group(function () {
+        Route::get('typeCategory', [TypeCategoryController::class, 'index'])->name('typeCategories.index');
+        Route::get('create', [TypeCategoryController::class, 'create'])->name('typeCategory.create');
+        Route::post('typeCategories', [TypeCategoryController::class, 'store'])->name('typeCategories.store');
+        Route::get('typeview/{typeCategory}', [TypeCategoryController::class, 'show'])->name('typeCategory.show');
+        Route::get('typeedit/{typeCategory}', [TypeCategoryController::class, 'edit'])->name('typeCategory.edit');
+        Route::put('typeCategoryUpdate/{typeCategory}', [TypeCategoryController::class, 'update'])->name('typeCategory.update');
+        Route::get('typeCategoryDelete/{typeCategory}', [TypeCategoryController::class, 'destroy'])->name('typeCategory.delete');
+    });
+
     /* news routes */
     Route::prefix('admin.news')->name('admin.')->group(function () {
         Route::get('news', [NewsController::class, 'index'])->name('news.index');

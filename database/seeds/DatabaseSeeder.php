@@ -15,13 +15,14 @@ class DatabaseSeeder extends Seeder
         // Chama o seeder que criaste
         $this->call([
             UserTableSeeder::class,
-            /* CategoriesTableSeeder::class,
+            CategoriesTableSeeder::class,
             TypeCategoriesTableSeeder::class,
             NewsTableSeeder::class,
             VideosTableSeeder::class,
             PublicationTableSeeder::class,
             AdvertisementsTableSeeder::class,
-            TagsTableSeeder::class, */
+            TagsTableSeeder::class,
+            GaleryTableSeeder::class,
         ]);
     }
 }

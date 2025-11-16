@@ -22,10 +22,10 @@
                         </a>
                     </div>
                     <div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
-                        <a href="javascript:void(0);" class="btn btn-icon btn-light-brand" data-bs-toggle="collapse"
+                        {{-- <a href="javascript:void(0);" class="btn btn-icon btn-light-brand" data-bs-toggle="collapse"
                             data-bs-target="#collapseOne">
                             <i class="feather-bar-chart"></i>
-                        </a>
+                        </a> --}}
                         <div class="dropdown">
                             <a class="btn btn-icon btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 10"
                                 data-bs-auto-close="outside">
@@ -81,7 +81,7 @@
                                     <i class="bi bi-filetype-pdf me-3"></i>
                                     <span>PDF</span>
                                 </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
+                                {{-- <a href="javascript:void(0);" class="dropdown-item">
                                     <i class="bi bi-filetype-csv me-3"></i>
                                     <span>CSV</span>
                                 </a>
@@ -101,7 +101,7 @@
                                 <a href="javascript:void(0);" class="dropdown-item">
                                     <i class="bi bi-printer me-3"></i>
                                     <span>Print</span>
-                                </a>
+                                </a> --}}
                             </div>
                         </div>
                         <a href="{{ route('admin.galery.create') }}" class="btn btn-danger">
@@ -256,10 +256,10 @@
                                                 <td>
                                                     <div class="hstack gap-3">
                                                         <div class="avatar-image ">
-                                                            @if ($galery->image)
+                                                            @if (!empty($galery->images))
                                                                 <a
                                                                     href="{{ route('admin.galery.view', ['galery' => $galery]) }}"><img
-                                                                        src="{{ asset('img/galeries/' . $galery->image) }}"
+                                                                        src="{{ asset('img/galeries/' . $galery->images[0]) }}"
                                                                         alt="galery Image" class="img-thumbnail"
                                                                         style="max-width: 50px; max-height: 50px;"></a>
                                                             @else

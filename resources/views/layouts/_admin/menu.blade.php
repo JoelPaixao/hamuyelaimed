@@ -47,53 +47,51 @@
                         </ul>
                     </li>
                 @endcan
-                @can('is-editor')
-                    {{-- Menu Category --}}
-                    <li class="nxl-item nxl-hasmenu">
-                        <a href="javascript:void(0);" class="nxl-link">
-                            <span class="nxl-micon"><i class="feather-at-sign"></i></span>
-                            <span class="nxl-mtext">Categorias</span><span class="nxl-arrow"><i
-                                    class="feather-chevron-right"></i></span>
-                        </a>
-                        <ul class="nxl-submenu">
-                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.categories.index') }}">Lista de
-                                    Categoria</a></li>
-                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.category.create') }}">Criar
-                                    Categoria</a>
-                            </li>
-                        </ul>
-                    </li>
+                {{-- Menu Category --}}
+                <li class="nxl-item nxl-hasmenu">
+                    <a href="javascript:void(0);" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-at-sign"></i></span>
+                        <span class="nxl-mtext">Categorias</span><span class="nxl-arrow"><i
+                                class="feather-chevron-right"></i></span>
+                    </a>
+                    <ul class="nxl-submenu">
+                        <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.categories.index') }}">Lista de
+                                Categoria</a></li>
+                        <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.category.create') }}">Criar
+                                Categoria</a>
+                        </li>
+                    </ul>
+                </li>
 
-                    {{-- Menu Types Categories --}}
-                    <li class="nxl-item nxl-hasmenu">
-                        <a href="javascript:void(0);" class="nxl-link">
-                            <span class="nxl-micon"><i class="feather-list"></i></span>
-                            <span class="nxl-mtext">Subcategorias</span><span class="nxl-arrow"><i
-                                    class="feather-chevron-right"></i></span>
-                        </a>
-                        <ul class="nxl-submenu">
-                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.typeCategories.index') }}">Lista
-                                    de Subcategorias</a></li>
-                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.typeCategory.create') }}">Nova
-                                    Subcategoria</a></li>
-                        </ul>
-                    </li>
+                {{-- Menu Types Categories --}}
+                <li class="nxl-item nxl-hasmenu">
+                    <a href="javascript:void(0);" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-list"></i></span>
+                        <span class="nxl-mtext">Subcategorias</span><span class="nxl-arrow"><i
+                                class="feather-chevron-right"></i></span>
+                    </a>
+                    <ul class="nxl-submenu">
+                        <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.typeCategories.index') }}">Lista
+                                de Subcategorias</a></li>
+                        <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.typeCategory.create') }}">Nova
+                                Subcategoria</a></li>
+                    </ul>
+                </li>
 
-                    {{-- Menu Tags --}}
-                    <li class="nxl-item nxl-hasmenu">
-                        <a href="javascript:void(0);" class="nxl-link">
-                            <span class="nxl-micon"><i class="feather-tag"></i></span>
-                            <span class="nxl-mtext">Tags</span><span class="nxl-arrow"><i
-                                    class="feather-chevron-right"></i></span>
-                        </a>
-                        <ul class="nxl-submenu">
-                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.tags.index') }}">Lista de
-                                    Tags</a></li>
-                            <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.tag.create') }}">Nova Tag</a>
-                            </li>
-                        </ul>
-                    </li>
-                @endcan
+                {{-- Menu Tags --}}
+                <li class="nxl-item nxl-hasmenu">
+                    <a href="javascript:void(0);" class="nxl-link">
+                        <span class="nxl-micon"><i class="feather-tag"></i></span>
+                        <span class="nxl-mtext">Tags</span><span class="nxl-arrow"><i
+                                class="feather-chevron-right"></i></span>
+                    </a>
+                    <ul class="nxl-submenu">
+                        <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.tags.index') }}">Lista de
+                                Tags</a></li>
+                        <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.tag.create') }}">Nova Tag</a>
+                        </li>
+                    </ul>
+                </li>
                 {{-- Menu News --}}
                 <li class="nxl-item nxl-hasmenu">
                     <a href="javascript:void(0);" class="nxl-link">
@@ -145,6 +143,23 @@
                     </li>
                 @endcan
             </ul>
+            </li>
+
+            {{-- Menu Comentários --}}
+            <li class="nxl-item nxl-hasmenu">
+                <a href="javascript:void(0);" class="nxl-link">
+                    <span class="nxl-micon"><i class="feather-message-square"></i></span>
+                    <span class="nxl-mtext">Comentários</span><span class="nxl-arrow"><i
+                            class="feather-chevron-right"></i></span>
+                </a>
+                <ul class="nxl-submenu">
+                    <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.comments.index') }}">Lista de
+                            Comentários</a>
+                    </li>
+                    {{-- <li class="nxl-item"><a class="nxl-link" href="{{ route('admin.video.create') }}">Criar
+                            Vídeo</a></li> --}}
+                    <!-- <li class="nxl-item"><a class="nxl-link" href="/events/eventsTimesheets">Timesheets Report</a></li> -->
+                </ul>
             </li>
 
             {{-- Menu publications --}}

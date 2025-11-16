@@ -8,7 +8,7 @@
                         <div class="th-widget-about">
                             <div class="about-logo">
                                 <a href="/">
-                                    <img src="{{ url('site/assets/img/1-Photoroom.png') }}" alt="Tnews">
+                                    <img src="{{ url('site/assets/img/logoNgolaLong1.png') }}" alt="Tnews">
                                 </a>
                             </div>
                             <p class="about-text">
