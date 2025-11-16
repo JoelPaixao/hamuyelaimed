@@ -22,11 +22,11 @@
                         </a>
                     </div>
                     <div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
-                        <a href="javascript:void(0);" class="btn btn-icon btn-light-brand" data-bs-toggle="collapse"
+                        {{-- <a href="javascript:void(0);" class="btn btn-icon btn-light-brand" data-bs-toggle="collapse"
                             data-bs-target="#collapseOne">
                             <i class="feather-bar-chart"></i>
-                        </a>
-                        <div class="dropdown">
+                        </a> --}}
+                        {{-- <div class="dropdown">
                             <a class="btn btn-icon btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 12"
                                 data-bs-auto-close="outside">
                                 <i class="feather-filter"></i>
@@ -74,7 +74,7 @@
                                     <span>Customers</span>
                                 </a>
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="dropdown">
                             <a class="btn btn-icon btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 12"
                                 data-bs-auto-close="outside">
@@ -85,7 +85,7 @@
                                     <i class="bi bi-filetype-pdf me-3"></i>
                                     <span>PDF</span>
                                 </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
+                                {{-- <a href="javascript:void(0);" class="dropdown-item">
                                     <i class="bi bi-filetype-csv me-3"></i>
                                     <span>CSV</span>
                                 </a>
@@ -105,7 +105,7 @@
                                 <a href="javascript:void(0);" class="dropdown-item">
                                     <i class="bi bi-printer me-3"></i>
                                     <span>Print</span>
-                                </a>
+                                </a> --}}
                             </div>
                         </div>
                         <a href="{{ route('admin.ads.create') }}" class="btn btn-danger">
@@ -196,8 +196,7 @@
                                                     <div class="custom-control custom-checkbox ms-1">
                                                         <input type="checkbox" class="custom-control-input"
                                                             id="checkAllProposal">
-                                                        <label class="custom-control-label"
-                                                            for="checkAllProposal"></label>
+                                                        <label class="custom-control-label" for="checkAllProposal"></label>
                                                     </div>
                                                 </div>
                                             </th>

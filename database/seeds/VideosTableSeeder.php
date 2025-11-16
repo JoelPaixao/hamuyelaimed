@@ -41,6 +41,17 @@ class VideosTableSeeder extends Seeder
                 'created_at' => '2025-08-28 10:43:07',
                 'updated_at' => '2025-08-28 10:43:07',
             ),
+            2 =>
+            array (
+                'id' => 3,
+                'title' => 'Discurso no Acto Central das Comemorações do 50º Aniversário da Independência Nacional | 11 Nov 2025',
+                'detach' => 'destaque',
+                'description' => NULL,
+                'url' => 'https://youtu.be/AGMcSQUEghw?si=e-Kwm2CgIWVQMmrQ',
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-16 16:48:38',
+                'updated_at' => '2025-11-16 16:48:38',
+            ),
         ));
 
 

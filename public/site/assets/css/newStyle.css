@@ -487,3 +487,32 @@
     margin-top: 20px;
     width: 80%;
 }
+
+/* setas */
+
+/* Ajuste das setas do carrossel */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 40px;               /* largura menor */
+    height: 40px;              /* altura menor */
+    top: 50%;                  /* centraliza verticalmente */
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.5); /* fundo semi-transparente */
+    border-radius: 50%;        /* deixa arredondado */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ícones das setas */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-size: 50%, 50%;   /* diminui o tamanho da seta */
+}
+
+/* Opcional: efeito hover */
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    background-color: rgba(0,0,0,0.8);
+}
+

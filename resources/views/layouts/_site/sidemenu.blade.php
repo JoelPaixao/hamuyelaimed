@@ -10,7 +10,7 @@
                         <img class="light-img" src="{{ url('site/assets/img/3-Photoroom.png') }}" alt="Tnews">
                     </a>
                     <a href="/">
-                        <img class="dark-img" src="{{ url('site/assets/img/1-Photoroom.png') }}" alt="Tnews">
+                        <img class="dark-img" src="{{ url('site/assets/img/logoNgolaLong1.png') }}" alt="Tnews">
                     </a>
                 </div>
                 <p class="about-text">As revistas abrangem uma ampla gama de assuntos, incluindo, entre

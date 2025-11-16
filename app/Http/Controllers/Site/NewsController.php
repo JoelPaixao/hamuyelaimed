@@ -60,6 +60,7 @@ class NewsController extends Controller
             ->take(3)
             ->get();
 
+
         /*  Footer - primeiras 5 categorias e últimas 2 notícias */
         $response['footerCategory'] = Category::select('name')
             ->distinct()

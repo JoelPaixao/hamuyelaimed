@@ -11,6 +11,10 @@ class Galery extends Model
 
     protected $table = 'galeries';
     protected $guarded = ['id'];
-    
+
+    protected $casts = [
+        'images' => 'array',
+    ];
+
     /* protected $fillable = ['title', 'description', 'image']; */
 }

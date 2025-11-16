@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Comment;
 use App\Models\News;
+use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -21,6 +22,8 @@ class CommentController extends Controller
     {
         //
         $response['comments'] = Comment::orderByDesc('id')->get();
+        $response['subscrible'] = Subscription::all();
+        $response['news'] = News::all();
 
         /* Alerts */
         $response['admin'] = Auth::user();
@@ -46,31 +49,30 @@ class CommentController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    /* public function create()
     {
         //
         $response['comment'] = new Comment();
         $response['news'] = News::all(); // Busca todas as notícias cadastradas
-        $response['users'] = User::all();
+        $response['subscrible'] = Subscription::all();
 
-        /* Alerts */
         $response['admin'] = Auth::user();
         $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-        // Adiciona o usuário autor de cada notificação
+
         $response['notifications']->each(function ($notif) {
             if (isset($notif->data['user_id'])) {
                 $notif->user = User::find($notif->data['user_id']);
             } else {
                 $notif->user = null;
             }
-        });          // todas
+        });
         $response['unreadNotifications'] = $response['admin']->unreadNotifications; // não lidas
         $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
         return view('_admin.comments.create.index', $response);
-    }
+    } */
 
     /**
      * Store a newly created resource in storage.
@@ -78,7 +80,7 @@ class CommentController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    /* public function store(Request $request)
     {
         //
         $request->validate([
@@ -106,8 +108,7 @@ class CommentController extends Controller
         ]);
 
         return redirect()->route('admin.comments.index')->with('success', 'Comentário criado com sucesso.');
-        return redirect()->back()->with('error', 'Ocorreu um erro ao salvar Comentário!');
-    }
+    } */
 
     /**
      * Display the specified resource.
@@ -118,6 +119,9 @@ class CommentController extends Controller
     public function show(Comment $comment)
     {
         //
+        /* $response['comments'] = Comment::all(); */
+        $response['subscrible'] = Subscription::all();
+        $response['news'] = News::all();
 
        /* Alerts */
         $response['admin'] = Auth::user();
@@ -135,7 +139,7 @@ class CommentController extends Controller
         $response['unreadCount'] = auth()->user()->unreadNotifications->count();
 
 
-        return view('_admin.comments.details.index', $response);
+        return view('_admin.comments.details.index', ['comment' => $comment], $response);
     }
 
     /**
@@ -144,17 +148,16 @@ class CommentController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit(Comment $comment)
+    /* public function edit(Comment $comment)
     {
         $response['comment'] = Comment::findOrFail($comment->id);
         $response['news'] = News::all();
         $response['users'] = User::all();
 
-        /* Alerts */
+
         $response['admin'] = Auth::user();
         $response['notifications'] = auth()->user()->notifications()->latest()->get();
 
-        // Adiciona o usuário autor de cada notificação
         $response['notifications']->each(function ($notif) {
             if (isset($notif->data['user_id'])) {
                 $notif->user = User::find($notif->data['user_id']);
@@ -167,7 +170,7 @@ class CommentController extends Controller
 
 
         return view('_admin.comments.edit.index', $response);
-    }
+    } */
 
     /**
      * Update the specified resource in storage.
@@ -176,7 +179,7 @@ class CommentController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Comment $comment)
+    /* public function update(Request $request, Comment $comment)
     {
         //
         $request->validate([
@@ -197,8 +200,7 @@ class CommentController extends Controller
         ]);
 
         return redirect()->route('admin.comments.index')->with('success', 'Comentário atualizado com sucesso.');
-        return redirect()->back()->with('error', 'Ocorreu um erro ao atualizar Comentário!');
-    }
+    } */
 
     /**
      * Remove the specified resource from storage.

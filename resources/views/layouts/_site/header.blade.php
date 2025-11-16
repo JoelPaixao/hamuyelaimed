@@ -5,7 +5,7 @@
                 <div class="col-lg-2 d-none d-lg-inline-block">
                     <div class="header-logo">
                         <a href="/">
-                            <img src="{{ url('site/assets/img/1-Photoroom.png') }}" alt="Assessorarte">
+                            <img src="{{ url('site/assets/img/logoNgolaLong1.png') }}" alt="Assessorarte">
                         </a>
                     </div>
                 </div>
@@ -61,12 +61,12 @@
                             </div>
                             <div class="col-auto d-lg-none d-block">
                                 <div class="header-logo">
-                                    <a href="/">
-                                        <img class="light-img" src="{{ url('assets/images/1-Photoroom.png') }}"
+                                    <a href="/" >
+                                        <img class="light-img" src="{{ url('site/assets/img/logoNgolaLong1.png') }}"
                                             alt="Assessorarte">
                                     </a>
-                                    <a href="/">
-                                        <img class="dark-img" src="{{ url('assets/images/1-Photoroom.png') }}"
+                                    <a href="/" style="width: 10rem">
+                                        <img class="dark-img" src="{{ url('site/assets/img/logoNgolaLong1.png') }}"
                                             alt="Assessorarte">
                                     </a>
                                 </div>
@@ -97,7 +97,8 @@
                                         <li class="menu-item-has-children">
                                             <a href="#">Multimídia</a>
                                             <ul class="sub-menu">
-                                                <li><a href="{{ route('site.publication') }}">Biblioteca Digital</a></li>
+                                                <li><a href="{{ route('site.publication') }}">Biblioteca Digital</a>
+                                                </li>
                                                 <li><a href="{{ route('site.videos') }}">Vídeos</a></li>
                                                 <li><a href="{{ route('site.galery') }}">Imagens</a></li>
                                             </ul>

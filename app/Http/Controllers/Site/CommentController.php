@@ -10,7 +10,13 @@ use App\Models\Subscription;
 class CommentController extends Controller
 {
     //
-    
+
+    /* public function index(){
+        $response['comment'] = Comment::orderByDesc('id');
+
+        return view($response);
+    } */
+
     public function store(Request $request, $newsId)
     {
 

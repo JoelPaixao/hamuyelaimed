@@ -17,159 +17,86 @@ class TypeCategoriesTableSeeder extends Seeder
 
         DB::table('type_categories')->delete();
 
-        DB::table('type_categories')->insert(array(
+        DB::table('type_categories')->insert(array (
             0 =>
-            array(
+            array (
                 'id' => 1,
-                'name' => 'Moda ou Estilo',
-                'description' => 'Tipo de categoria para Categoria Cultutra',
+                'name' => 'Nacional',
+                'description' => NULL,
+                'category_id' => 1,
                 'deleted_at' => NULL,
-                'created_at' => '2025-08-27 07:40:51',
-                'updated_at' => '2025-08-27 07:40:51',
+                'created_at' => '2025-11-04 11:19:42',
+                'updated_at' => '2025-11-04 11:19:42',
             ),
             1 =>
-            array(
-                'id' => 2,
+            array (
+                'id' => 3,
                 'name' => 'Futebol',
-                'description' => 'Tipo de Categoria para Categoria Desporto',
+                'description' => NULL,
+                'category_id' => 2,
                 'deleted_at' => NULL,
-                'created_at' => '2025-08-27 07:41:32',
-                'updated_at' => '2025-08-27 07:41:32',
+                'created_at' => '2025-11-04 12:42:45',
+                'updated_at' => '2025-11-04 12:42:45',
             ),
             2 =>
-            array(
-                'id' => 3,
+            array (
+                'id' => 4,
                 'name' => 'Basktebol',
-                'description' => 'Tipo de Categoria para Categoria Desporto',
+                'description' => NULL,
+                'category_id' => 2,
                 'deleted_at' => NULL,
-                'created_at' => '2025-08-27 07:44:13',
-                'updated_at' => '2025-08-27 07:44:13',
+                'created_at' => '2025-11-04 12:47:07',
+                'updated_at' => '2025-11-04 12:47:07',
             ),
             3 =>
-            array(
-                'id' => 4,
-                'name' => 'Startups',
-                'description' => 'Tipo de Categoria Startup para Categoria Tecnologia',
+            array (
+                'id' => 5,
+                'name' => 'Família e relacionamento',
+                'description' => NULL,
+                'category_id' => 5,
                 'deleted_at' => NULL,
-                'created_at' => '2025-08-27 07:47:25',
-                'updated_at' => '2025-08-27 07:47:25',
+                'created_at' => '2025-11-04 13:07:11',
+                'updated_at' => '2025-11-04 13:07:11',
             ),
             4 =>
-            array(
-                'id' => 5,
-                'name' => 'Eleições',
-                'description' => 'Tipo de Categoria Eleições para Categoria Politica',
+            array (
+                'id' => 6,
+                'name' => 'Finanças pessoais e gestão de dinheito',
+                'description' => NULL,
+                'category_id' => 4,
                 'deleted_at' => NULL,
-                'created_at' => '2025-08-27 07:50:29',
-                'updated_at' => '2025-08-27 07:50:29',
+                'created_at' => '2025-11-04 13:08:34',
+                'updated_at' => '2025-11-04 13:08:34',
             ),
             5 =>
-            array(
-                'id' => 6,
-                'name' => 'Partidos Políticos',
-                'description' => 'Tipo de Categoria Partidos Politicos para Categoria Política',
+            array (
+                'id' => 7,
+                'name' => 'Inteligência Artificial e Robótica',
+                'description' => NULL,
+                'category_id' => 3,
                 'deleted_at' => NULL,
-                'created_at' => '2025-08-27 07:51:30',
-                'updated_at' => '2025-08-27 07:51:30',
+                'created_at' => '2025-11-04 13:09:36',
+                'updated_at' => '2025-11-04 13:09:36',
             ),
             6 =>
-            array(
-                'id' => 7,
-                'name' => 'Negócios',
-                'description' => 'Tipo de Categoria Negócios para Categoria Economia',
+            array (
+                'id' => 8,
+                'name' => 'Artes e design',
+                'description' => NULL,
+                'category_id' => 6,
                 'deleted_at' => NULL,
-                'created_at' => '2025-08-27 07:54:21',
-                'updated_at' => '2025-08-27 07:54:21',
+                'created_at' => '2025-11-04 13:10:13',
+                'updated_at' => '2025-11-04 13:10:13',
             ),
             7 =>
-            array(
-                'id' => 8,
-                'name' => 'Finanças',
-                'description' => 'Tipo ed Categoria Finanças para Categoria Economia',
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 07:55:25',
-                'updated_at' => '2025-08-27 07:55:25',
-            ),
-            8 =>
-            array(
+            array (
                 'id' => 9,
-                'name' => 'Arte & Exposições',
-                'description' => 'Tipo de Categoria Arte & Exposição para Categoria Cultura',
+                'name' => 'Governança e administração pública',
+                'description' => NULL,
+                'category_id' => 1,
                 'deleted_at' => NULL,
-                'created_at' => '2025-08-27 07:56:46',
-                'updated_at' => '2025-08-27 07:56:46',
-            ),
-            9 =>
-            array(
-                'id' => 10,
-                'name' => 'Teatro',
-                'description' => 'Tipo de Categoria Teatro para Categoria Cultura',
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 07:58:23',
-                'updated_at' => '2025-08-27 07:58:23',
-            ),
-            10 =>
-            array(
-                'id' => 11,
-                'name' => 'Celebridades',
-                'description' => 'Tipo de Categoria Celebridades para Categoria Cultura',
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 07:59:30',
-                'updated_at' => '2025-08-27 07:59:30',
-            ),
-            11 =>
-            array(
-                'id' => 12,
-                'name' => 'Inovação',
-                'description' => 'Tipo de Categoria Inovação para Categoria Tecnologia',
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 08:01:11',
-                'updated_at' => '2025-08-27 08:01:11',
-            ),
-            12 =>
-            array(
-                'id' => 13,
-                'name' => 'Inteligência Artificial',
-                'description' => 'Tipo de Categoria Inteligência Artificial para Categoria Tecnologia',
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 08:02:11',
-                'updated_at' => '2025-08-27 08:02:11',
-            ),
-            13 =>
-            array(
-                'id' => 14,
-                'name' => 'Seleções Nacionais',
-                'description' => 'Tipo de Categoria Seleção Nacional para Categoria Desporto',
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 08:03:36',
-                'updated_at' => '2025-08-27 08:03:36',
-            ),
-            14 =>
-            array(
-                'id' => 15,
-                'name' => 'Agricultura',
-                'description' => 'Tipo de Categoria Agricultura para Categoria Economia',
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 08:04:57',
-                'updated_at' => '2025-08-27 08:04:57',
-            ),
-            15 =>
-            array(
-                'id' => 16,
-                'name' => 'Direitos Humanos',
-                'description' => 'Tipos de Categoria Direitos Humanos para Categoria Sociedades',
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 08:22:58',
-                'updated_at' => '2025-08-27 08:22:58',
-            ),
-            16 =>
-            array(
-                'id' => 17,
-                'name' => 'Comunidade',
-                'description' => 'Tipo ed Categoria Comunidade para Categoria Sociedade',
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 08:26:02',
-                'updated_at' => '2025-08-27 08:26:02',
+                'created_at' => '2025-11-04 13:11:20',
+                'updated_at' => '2025-11-04 13:11:20',
             ),
         ));
     }

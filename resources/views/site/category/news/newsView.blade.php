@@ -96,7 +96,7 @@
                                 {{-- Fim de corte de notícia --}}
 
                                 <div class="blog-tag">
-                                    <h6 class="title">Etiqueta relacionada :</h6>
+                                    <h6 class="title">Etiquetas Comuns :</h6>
                                     <div class="tagcloud">
                                         @foreach ($tags1 as $tag)
                                             <a href="#">{{ $tag->name }}</a>
@@ -199,7 +199,7 @@
                                         <div class="comment-content email-alinhado">
                                             <h3 class="name">
                                                 @if ($comment->subscription)
-                                                    {{ $comment->subscription->email }}
+                                                    {{ strstr($comment->subscription->email, '@', true) }}
                                                 @else
                                                     Email não disponível
                                                 @endif
@@ -372,7 +372,7 @@
                             </div>
                         @endforeach
                         <div class="widget widget_tag_cloud">
-                            <h3 class="widget_title">Tags Populares</h3>
+                            <h3 class="widget_title">Etiquetas</h3>
                             <div class="tagcloud">
                                 @foreach ($tags as $tag)
                                     <a href="#">{{ $tag->name }}</a>

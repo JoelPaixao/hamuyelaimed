@@ -58,6 +58,7 @@ class HomeController extends Controller
             ->whereHas('category', function ($query) {
                 $query->whereIn('name', ['Política', 'Politícas']);
             })
+            ->orderByDesc('id')
             ->take(6)
             ->get();
 
@@ -66,6 +67,7 @@ class HomeController extends Controller
             ->whereHas('category', function ($query) {
                 $query->whereIn('name', ['Cultura', 'Culturas']);
             })
+            ->orderByDesc('id')
             ->take(6)
             ->get();
 
@@ -74,6 +76,7 @@ class HomeController extends Controller
             ->whereHas('category', function ($query) {
                 $query->whereIn('name', ['Desporto', 'Desportos']);
             })
+            ->orderByDesc('id')
             ->take(6)
             ->get();
 
@@ -97,24 +100,27 @@ class HomeController extends Controller
         /* exibindo as 4 primeiras mais recentas */
         $response['newsTech'] = News::where('status', 'publicado')
             ->whereHas('category', function ($query) {
-            $query->whereIn('name', ['Tecnologia', 'Tecnologia'])->orderByDesc('id');
+            $query->whereIn('name', ['Tecnologia', 'Tecnologia']);
         })
+        ->orderByDesc('id')
         ->take(4)
         ->get();
 
         /* Sessão de Economia e Negocio */
         $response['Economic'] = News::where('status', 'publicado')
             ->whereHas('category', function ($query) {
-            $query->whereIn('name', ['Economia', 'Economias'])->orderByDesc('id');
+            $query->whereIn('name', ['Economia', 'Economias']);
         })
+        ->orderByDesc('id')
         ->take(5)
         ->get();
 
         /* Sessão de Sociedade */
         $response['Society'] = News::where('status', 'publicado')
         ->whereHas('category', function ($query) {
-            $query->whereIn('name', ['Sociedade', 'Sociedades'])->orderByDesc('id');
+            $query->whereIn('name', ['Sociedade', 'Sociedades']);
         })
+        ->orderByDesc('id')
         ->take(5)
         ->get();
 

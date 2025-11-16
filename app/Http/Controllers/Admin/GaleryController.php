@@ -59,26 +59,35 @@ class GaleryController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'image' => 'required|image',
+            'image.*' => 'required|image|mimes:jpg,jpeg,png,gif|max:2048',
         ], [
             'title.required' => 'O título é obrigatório.',
-            'image.required' => 'A imagem é obrigatória.',
-            'image.image' => 'O arquivo deve ser uma imagem válida.',
-            'image.max' => 'A imagem não pode ser maior que 2MB.',
+            'image.*.required' => 'A imagem é obrigatória.',
+            'image.*.image' => 'O arquivo deve ser uma imagem válida.',
+            'image.*.max' => 'Cada imagem não pode ser maior que 2MB.',
         ]);
-        $imageName = null;
+
+        $imageNames = [];
+
         if ($request->hasFile('image')) {
-            $image = $request->file('image');
-            $imageName = time() . '_' . $image->getClientOriginalName();
-            $image->move(public_path('img/galeries'), $imageName);
+            foreach ($request->file('image') as $image) {
+                $fileName = time() . '_' . uniqid() . '_' . $image->getClientOriginalName();
+                $image->move(public_path('img/galeries'), $fileName);
+
+                $imageNames[] = $fileName;
+            }
         }
+
         Galery::create([
             'title' => $request->input('title'),
             'description' => $request->input('description'),
-            'image' => $imageName,
+            'images' => $imageNames, // agora é array
         ]);
-        return redirect()->route('admin.galery.index')->with('success', 'Galeria criada com sucesso.');
+
+        return redirect()->route('admin.galery.index')
+            ->with('success', 'Galeria criada com sucesso.');
     }
+
 
     public function show(Galery $galery)
     {
@@ -125,41 +134,46 @@ class GaleryController extends Controller
 
     public function update(Request $request, Galery $galery)
     {
-       // Validação
-        $validated = $request->validate([
-            'title'      => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'image' => 'sometimes|image|mimes:jpg,jpeg,png', // Alterado para 'sometimes'
+        $request->validate([
+            'title'        => 'required|string|max:255',
+            'description'  => 'nullable|string',
+            'image.*'      => 'sometimes|image|mimes:jpg,jpeg,png,gif|max:2048',
         ], [
             'title.required' => 'O título é obrigatório.',
-            'image.image' => 'A image deve ser uma imagem válida.',
-            'image.mimes' => 'A image deve ser nos formatos: jpg, jpeg, png.',
+            'image.*.image'  => 'Cada arquivo deve ser uma imagem válida.',
+            'image.*.mimes'  => 'As imagens devem ser nos formatos: jpg, jpeg, png, gif.',
+            'image.*.max'    => 'Cada imagem não pode ser maior que 2MB.',
         ]);
 
+    // Começa com as imagens já existentes
+        $currentImages = $galery->images ?? [];
 
-        // Processar imagem se for enviada
-        if ($request->hasFile('image') && $request->file('image')->isValid()) {
-            // Remover imagem antiga se existir
-            if ($galery->image && file_exists(public_path('img/galerys/' . $galery->image))) {
-                unlink(public_path('img/galerys/' . $galery->image));
+    // Verifica se novas imagens foram enviadas
+        if ($request->hasFile('image')) {
+
+            foreach ($request->file('image') as $img) {
+
+                $fileName = time() . '_' . uniqid() . '_' . $img->getClientOriginalName();
+                $img->move(public_path('img/galeries'), $fileName);
+
+                $currentImages[] = $fileName; // adiciona ao array existente
             }
-
-            $image = $request->file('image');
-            $extension = $image->extension();
-            $imageName = md5($image->getClientOriginalName() . strtotime('now')) . '.' . $extension;
-            $image->move(public_path('img/galerys'), $imageName);
-            $validated['image'] = $imageName;
         }
 
-        // Atualizar data de modificação
-        $validated['lastModifyedDate'] = now()->format('Y-m-d');
+    // Atualiza os dados
+        $galery->update([
+            'title'            => $request->title,
+            'description'      => $request->description,
+            'images'           => $currentImages,  // recebe todas imagens (antigas + novas)
+            'lastModifyedDate' => now()->format('Y-m-d'),
+        ]);
 
-        // Atualizar o galery
-        $galery->update($validated);
-
-        return redirect()->route('admin.galery.index')->with('success', 'Autor atualizado com sucesso!');
-        return redirect()->back()->with('error', 'Ocorreu um erro ao atualizar Autor!');
+        return redirect()
+            ->route('admin.galery.index')
+            ->with('success', 'Galeria atualizada com sucesso!');
     }
+
+
     public function destroy(Galery $galery)
     {
         $galery->delete();

@@ -18,314 +18,412 @@ class NewsTableSeeder extends Seeder
 
         DB::table('news')->delete();
 
-        DB::table('news')->insert(array(
+        DB::table('news')->insert(array (
             0 =>
-            array(
+            array (
                 'id' => 1,
-                'image' => '902aa384fac8b53519862ea5887465b9.jpg',
-                'font'=> null,
-                'title' => 'Afrobasket e 50 anos da Independência impulsionam turismo em Angola',
-                'slug' => 'afrobasket-e-50-anos-da-independencia-impulsionam-turismo-em-angola',
-                'subtitle' => 'Angola recebeu 26.414 turistas, no período entre 15 e 17 de Agosto de 2025, resultado directo do impacto do Campeonato Africano de Basquetebol (AfroBasket 2025) e das comemorações dos 50 anos da Independência.',
-                'detach' => 'normal',
+                'image' => '58f8c22cd8efcdf83cdfa19ffdb4af3b.jpg',
+                'font' => 'Assessorarte',
+                'title' => 'Presidente confere posse a novos vice-governadores',
+                'slug' => 'presidente-confere-posse-a-novos-vice-governadores',
+                'subtitle' => 'O Presidente da República, João Lourenço, empossou, segunda-feira, em Luanda, o novo secretário de Estado e vice-governadores provinciais, nomeados recentemente.',
+                'detach' => 'destaque',
                 'status' => 'publicado',
-                'description' => '<p>De acordo com uma nota do Ministério do Turismo consultada pelo JA Online, as províncias do Namibe e do Cuanza-Sul registaram 100% de ocupação hoteleira, seguidas por Moxico e Huíla, com taxas acima de 90%. No total, a taxa média de ocupação foi de 69,3% nos hotéis e 68,8% noutros tipos de alojamento.&nbsp;&nbsp;</p><p>Por exemplo, a província do Namibe, que acolheu os jogos da fase de grupos do Afrobasket entre 13 e 17 de Agosto, passaram 7.670 turistas, dos quais 2.970 estrangeiros oriundos da África do Sul, Namíbia, Reino Unido e países participantes do torneio, como Sudão do Sul, Líbia, Cabo Verde, Congo, Rwanda, Mali, Senegal e Eritreia.</p><p>&nbsp;&nbsp;</p><p>Cerca de 4.700 visitantes nacionais viajaram de províncias como Huíla, Cunene, Benguela, Luanda e Huambo para apoiar a Selecção nacional e conhecer os pontos turísticos locais.</p><p>&nbsp;</p><p style="margin-left:auto;"><strong>Locais mais visitados</strong></p><p style="margin-left:auto;">Entre os locais mais procurados estiveram as Colinas do Curoca, Lagoa do Arco, Dunas do Deserto, Praia do
-Soba, Piscinas Naturais do Piambo, a Welwitschia Mirabilis e a Foz do Rio Cunene.</p><p style="margin-left:auto;">O documento refere que o
-sector do turismo arrecadou cerca de 210 milhões de kwanzas no período, impulsionado pela procura em hotelaria, restauração, agências de viagens, serviços de guias, transportes e rent-a-car.</p><p style="margin-left:auto;">Além do impacto económico, o Afrobasket proporcionou ao Namibe ampla exposição mediática e fomentou a criação de novos postos de trabalho, sobretudo para jovens, reforçando a imagem da província como um destino turístico de excelência no sul de Angola.</p><figure class="image" style="height:auto;"><img src="https://www.jornaldeangola.ao/" alt=""></figure>',
-                'date' => '2025-08-27',
+                'description' => '<p>Na cerimónia, que decorreu no Palácio Presidencial da Cidada Alta, o Titular do Poder Executivo desejou
+êxitos aos novos responsáveis, destacando a importância do compromisso e dedicação no exercício das novas funções.&nbsp;</p><p>“Desejo muitos sucessos no desempenho das funções que passam a assumir a partir de agora”, exprimiu o Chefe de Estado.</p><p>Foram empossados Conceição Luís Cristovão, para o cargo de secretário de Estado das Obras Públicas, Urbanismo e Habitação, José Cumbo e Francisco Tchimbavo, para os cargos de vice-governadores de Cabinda para os sectores Político e Social e Económico, respectivamente.</p><p>Foi igualmente empossado Américo Tchissassa para o cargo de vice-governador de Benguela, para os Serviços Técnicos e Infra-estruturas.</p><p>A cerimónia contou com a presença da
+Vice-Presidente da República, Esperança da Costa, ministros e secretários do Presidente da República.</p>',
+                'date' => '2025-11-04',
                 'category_id' => 1,
                 'deleted_at' => NULL,
-                'created_at' => '2025-08-27 08:35:46',
-                'updated_at' => '2025-08-27 08:35:46',
+                'created_at' => '2025-11-04 13:27:53',
+                'updated_at' => '2025-11-04 13:27:53',
             ),
             1 =>
-            array(
+            array (
                 'id' => 2,
-                'image' => 'a1a1cbffabb864d0c0c675381463b010.jpg',
-                'font'=> null,
-                'title' => '“Vocês são o modelo a seguir. Os nossos jovens e as crianças inspiram-se nos vossos feitos”',
-                'slug' => 'voces-sao-o-modelo-a-seguir-os-nossos-jovens-e-as-criancas-inspiram-se-nos-vossos-feitos',
-                'subtitle' => 'O Presidente da República considerou, terça-feira, os campeões africanos em basquetebol o orgulho do país neste ano de celebração dos 50 anos da Independência Nacional.',
-                'detach' => 'normal',
-                'status' => 'publicado',
-                'description' => '<p>João Lourenço teceu o elogio durante a cerimónia de recepção dos campeões africanos no Palácio Presidencial, em Luanda, ocasião durante a qual os atletas ofereceram ao casal presidencial duas camisolas e uma bola com as suas assinaturas.</p><p>“O povo angolano estava a precisar desta vitória, deste título, que não é mais um título. É aquele título que vem quebrar o jejum de mais de 10 anos, em que Angola, não obstante ter no seu palmarés 11 vitórias, ficamos este interregno sem conquistar o Campeonato Africano de
-Basquetebol”, destacou o Chefe de Estado.</p><p>Para o Presidente da República, com este feito, os atletas participantes nesta épica conquista passam a ser modelo de inspiração para os jovens angolanos. “Vocês são o modelo a seguir. Os nossos jovens e as crianças inspiram-se nos vossos feitos e todos querem ser campeões”, ressaltou.</p><p>Com vista a manter a hegemonia do país no basquetebol e em outras modalidades, em África, João Lourenço reiterou que o Executivo vai continuar a apostar em infra-estruturas desportivas, de modo a massificar a prática do desporto no país, em particular do basquetebol.</p><p>Essa aposta, reiterou o Chefe de Estado, vai passar, entre outras soluções, pela construção de mais quadras nas comunidades. “Creio que o ministro já terá anunciado a decisão do Executivo de construir, nos próximos dois anos, cerca de 12 pavilhões multiusos”, ressaltou o Presidente, referindo-se a Rui Falcão, titular da pasta da Juventude e Desportos.</p><p>“Precisamos de massificar ainda mais a prática do basquetebol e de outras modalidades, mas em particular desta, uma vez que está provado
-que Angola tem um grande potencial ainda pela frente, e podemos ir muito mais longe em termos de basquetebol”, afirmou o Chefe de Estado.</p><p>O Presidente da República adiantou que a ideia é fazer com que haja um pavilhão multi-desportivo em todo o território nacional, para a prática do basquetebol e de todas as outras modalidades que utilizam este tipo de infra-estrutura, nomeadamente o andebol, o voleibol e o
-futebol de salão.</p><p>“Creio que, com este investimento, quer em infra-estruturas, quer na formação dos nossos jovens, Angola pode vir a
-se tornar numa grande potência desportiva”, vaticinou o Presidente, para quem é só uma questão de se acreditar em bons resultados.</p><p>O
-Chefe de Estado destacou o facto de existirem outras modalidades no país que também se destacam pelas conquistas que conseguem, numa alusão ao andebol feminino, modalidades de luta, artes marciais mistas, natação e ginástica.</p><p>Gelson Lukeny, capitão da Selecção Nacional, considerou o encontro com o Presidente da República um momento importante para o grupo.”O Presidente agradeceu a nossa presença e voltou a manifestar alegria por termos concretizado o troféu que muita falta falta aos angolanos”, ressaltou Gelson Lukeny.</p><p>Uma das ausências neste encontro foi a do treinador Pep Clarós, por razões familiares, tal como justificou à imprensa o presidente da Federação Angolana de Basquetebol, Moniz Silva.&nbsp;</p>',
-                'date' => '2025-08-27',
-                'category_id' => 4,
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 08:39:05',
-                'updated_at' => '2025-08-27 08:39:05',
-            ),
-            2 =>
-            array(
-                'id' => 3,
-                'image' => '63089f535b3f10ca72af3fd40ca737c3.jpg',
-                'font'=> null,
-                'title' => 'Monumento da Renascença Africana do Senegal acolhe eventos culturais de Angola',
-                'slug' => 'monumento-da-renascenca-africana-do-senegal-acolhe-eventos-culturais-de-angola',
-                'subtitle' => 'O Monumento da Renascença Africana, em Dakar, no Senegal, vai acolher, a partir de agora, eventos culturais
-angolanos realizados naquele país da África Ocidental.',
-                'detach' => 'normal',
-                'status' => 'publicado',
-                'description' => '<p>A informação foi avançada no final de um encontro entre o embaixador de Angola no Senegal, Adão Pinto, e o administrador-geral do Monumento da Renascença Africana,&nbsp;Birame Diouf, refere uma nota, enviada ao JA Online.</p><p>No âmbito da
-diplomacia cultural, o monumento passa a acolher exposições de arte de artistas angolanos, performances de grupos folclóricos e outras actividades conexas que fortaleçam a construção de pontes culturais no contexto da cooperação e intercâmbio entre os dois países.</p><p>O comunicado destaca, ainda, que o Monumento da Renascença Africana é uma estátua gigante de bronze,com 52 metros de altura, tendo no seu interior salas para visitas que retratam aspectos culturais do continente.</p><p>Considerada uma das maiores do mundo, o monumento recebe, mensalmente, mais de dez mil visitantes.</p><p>O espaço é, igualmente, considerado como um símbolo poderoso da unidade e resiliência do continente, funcionando como um elo de ligação cultural entre as nações africanas.</p>',
-                'date' => '2025-08-27',
-                'category_id' => 6,
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 08:54:34',
-                'updated_at' => '2025-08-27 08:54:34',
-            ),
-            3 =>
-            array(
-                'id' => 4,
-                'image' => '1b6fe48924a3be76d020228b77fa8a9c.jpg',
-                'font'=> null,
-                'title' => 'Pep Clarós deixa Selecção de Basquetebol após conquista do 12.° título',
-                'slug' => 'pep-claros-deixa-seleccao-de-basquetebol-apos-conquista-do-12-titulo',
-                'subtitle' => 'O técnico Pep Clarós terminou o vínculo contratual com a Federação Angolana (FAB) de Basquetebol e deixa de comandar os dodeca campeões africanos, dois dias após o fim do Afrobasket 2025.',
+                'image' => 'd5131bcb814b849f53c194f7b3ba08ef.jpg',
+                'font' => 'Assessorarte',
+                'title' => 'Angola conquista 15 medalhas na Feira Internacional de Ideias na Alemanha',
+                'slug' => 'angola-conquista-15-medalhas-na-feira-internacional-de-ideias-na-alemanha',
+            'subtitle' => 'Angola liderou as conquistas na Feira Internacional de Ideias, Invenções e Novos Produtos (iENA 2025), em Nuremberga, Alemanha, com 15 medalhas.',
                 'detach' => 'destaque',
                 'status' => 'publicado',
-                'description' => '<p>Importa recordar que em Janeiro de 2025, a FAB havia confirmado a recondução de Pep Clarós ao comando
-técnico da Selecção, noticiou a Rádio Nacional de Angola.</p><p>O técnico espanhol, de 58 anos, chegou a Angola em 2023 e foi reconduzido em Janeiro de 2025 para liderar a preparação da equipa rumo ao Afrobasket disputado no país. Sob o seu comando, Angola quebrou um jejum de dez anos sem títulos e voltou a erguer o troféu continental.</p>',
-                'date' => '2025-08-27',
-                'category_id' => 3,
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 08:57:14',
-                'updated_at' => '2025-08-27 08:57:14',
-            ),
-            4 =>
-            array(
-                'id' => 5,
-                'image' => '940f60efe69276b9d46aa0184a5f7c54.jpg',
-                'font'=> null,
-                'title' => 'Angola aposta em tecnologia de ponta para reforçar segurança aérea',
-                'slug' => 'angola-aposta-em-tecnologia-de-ponta-para-reforcar-seguranca-aerea',
-                'subtitle' => 'Com a instalação de um sistema de radar de superfície de última geração, o novo Aeroporto Internacional Dr.
-António Agostinho Neto dá mais um passo estratégico para se afirmar como hub de referência na aviação africana.',
-                'detach' => 'normal',
-                'status' => 'publicado',
-                'description' => '<p style="margin-left:0px;">O Aeroporto Internacional Dr. António Agostinho Neto (AIAAN) está a reforçar a segurança e a eficiência operacional com a implementação de um sistema de radar de superfície de ponta. O investimento inscreve-se na visão de modernização tecnológica que visa coloca Angola na linha da frente da segurança operacional no continente.</p><p style="margin-left:0px;">O novo equipamento, integrado no Programa de Modernização dos Sistemas de Ajuda à Navegação Aérea “AGO20801” da Empresa Nacional de Navegação Aérea (ENNA-EP), permite a monitorização contínua de aeronaves e veículos nas áreas mais críticas do aeroporto, incluindo pistas, caminhos de circulação e zonas de estacionamento.</p><p style="margin-left:0px;">Essa capacidade é considerada vital para garantir a segurança operacional, independentemente das condições meteorológicas.</p><p style="margin-left:0px;">“Mesmo em situações de visibilidade extremamente reduzida, como nevoeiro intenso ou chuva forte, a tecnologia assegura a gestão eficaz do tráfego aéreo e terrestre, reafirmando o compromisso de Angola com a modernização da aviação civil”, refere a ENNA-EP, em comunicado.</p><p style="margin-left:0px;">Aliado a outras soluções inovadoras, como os sistemas ADS/WAM e a expansão da cobertura VHF, o radar eleva os padrões de vigilância e segurança da aviação angolana a níveis internacionais. “O avanço tecnológico coloca Angola entre os países líderes da aviação civil no continente africano”, destaca a
-nota.</p><p style="margin-left:0px;">Ainda assim, a empresa sublinha que apenas o investimento contínuo em tecnologia e uma visão estratégica orientada para o futuro permitirão consolidar o país como referência regional.</p><p style="margin-left:0px;">A nova tecnologia de radar de superfície demonstra que, mesmo quando os olhos humanos não conseguem ver, a segurança de cada voo está garantida.</p>',
-                'date' => '2025-08-27',
-                'category_id' => 7,
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 09:00:44',
-                'updated_at' => '2025-08-27 09:00:44',
-            ),
-            5 =>
-            array(
-                'id' => 6,
-                'image' => '07315330f1d0fc789987af606f9b1280.jpg',
-                'font'=> null,
-                'title' => 'Vietnamita detida no Aeroporto 4 de Fevereiro com mais de 27 mil dólares',
-                'slug' => 'vietnamita-detida-no-aeroporto-4-de-fevereiro-com-mais-de-27-mil-dolares',
-                'subtitle' => 'Uma cidadã vietnamita foi detida, na segunda-feira, no Aeroporto Internacional 4 de Fevereiro, em Luanda, por tentar transportar ilegalmente para o exterior mais de 27 mil dólares, cujo valor não é permitido por lei.',
-                'detach' => 'normal',
-                'status' => 'publicado',
-                'description' => '<p>De acordo com a Polícia Nacional, a passageira, identificada como Trinh Thi Hanh, de 48 anos, foi interpelada durante o embarque no voo QR-1491 da Qatar Airways, com destino a Doha.</p><p>Durante uma operação conjunta entre a Polícia Fiscal Aduaneira e técnicos da Administração Geral Tributária (AGT), o dinheiro excedente foi encontrado escondido em fundos falsos de uma mochila e de uma mala de mão.</p><p>O caso enquadra-se no crime de fraude no transporte ou transferência de moeda para o exterior, punível com pena de prisão maior.</p><p>Após a detenção, a suspeita foi encaminhada ao estabelecimento prisional competente e será apresentada ao Ministério Público para o primeiro interrogatório judicial.</p>',
-                'date' => '2025-08-27',
-                'category_id' => 11,
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 09:13:29',
-                'updated_at' => '2025-08-27 09:13:29',
-            ),
-            6 =>
-            array(
-                'id' => 7,
-                'image' => '5f50cf807e0b170b17de91c1e7c40a18.jpg',
-                'font'=> null,
-                'title' => 'Mobilização de mais membros satisfaz OMA',
-                'slug' => 'mobilizacao-de-mais-membros-satisfaz-oma',
-                'subtitle' => 'O recrutamento de novos membros para integrarem a OMA, na província do Cuando, satisfaz a organização política feminina do MPLA, revelou, terça-feira, no município de Mavinga, a secretária-geral adjunta, Maria Esperança dos Santos.',
-                'detach' => 'normal',
-                'status' => 'publicado',
-                'description' => '<p>A dirigente partidária, citada pela Angop, manifestou a satisfação em declarações à imprensa, no fim da Assembleia Piloto n.º 1 do Processo Orgânico, que reconduziu a coordenadora de base do bairro Vila-Alice, em Mavinga, Adelina Mulonga, e
-mais três membros da direcção.</p><p>Em relação ao processo de eleição interna, Maria Esperança dos Santos considerou ter sido “um bom exercício democrático” e acredita que “a direcção eleita está em condições de continuar a conduzir, com êxito, os destinos da OMA na circunscrição”.</p><p>A secretária-geral adjunta da OMA admitiu, também, que as militantes em Mavin- ga estão comprometidas com a causa da organização, tendo adiantado que o processo de realização das assembleias ao nível das estruturas de base vai continuar no Cuando, nas próximas duas
-semanas, pelo facto de ter iniciado tardiamente em relação às demais províncias.</p><p>Terminada esta fase, esclareceu Maria Esperança dos
-Santos, dar-se-á início às assembleias constitutivas ao nível comunal, municipal e, em Novembro, a eleição das secretárias provinciais da OMA.</p><p>A agenda da secretária-geral adjunta da OMA reser- va, para o último dia de trabalho, em Mavinga, visitas a infra-estruturas de carácter social e económico em execução na capital da província do Cuando.</p>',
-                'date' => '2025-08-27',
+            'description' => '<p>Entre as várias instituições angolanas participantes no evento, o&nbsp;Instituto de Telecomunicações (ITEL)
+liderou a arrecadação de medalhas com três, dos quais uma de ouro, prata e bronze.</p><p>Além do ITEL, a&nbsp;delegação angolana foi representada pela Universidade Agostinho Neto, Metodista, Universidade do Namibe, Casa de Caminho André Luíz (SEAKA) e Paulino Calei Alves (freelancer do Namibe), avança uma nota enviada ao JA Online.</p><p>A participação do país na iENA é uma oportunidade para promover o intercâmbio de experiências e o estabelecimento de parcerias que impulsionam o desenvolvimento tecnológico e económico global.</p><p>O acto representa, ainda, o crescente reconhecimento internacional da capacidade criativa e tecnológica das instituições nacionais.</p>',
+                'date' => '2025-11-04',
                 'category_id' => 5,
                 'deleted_at' => NULL,
-                'created_at' => '2025-08-27 09:29:11',
-                'updated_at' => '2025-08-27 09:29:11',
+                'created_at' => '2025-11-04 13:41:12',
+                'updated_at' => '2025-11-04 13:41:12',
             ),
-            7 =>
-            array(
-                'id' => 8,
-                'image' => '309e8d78b1a878942b08784a3ce563cb.jpg',
-                'font'=> null,
-                'title' => 'Delegação angolana participa na 75.ª Sessão do Comité Regional da OMS para África',
-                'slug' => 'delegacao-angolana-participa-na-75a-sessao-do-comite-regional-da-oms-para-africa',
-                'subtitle' => 'A ministra da Saúde, Sílvia Lutucuta, chefia uma delegação angolana que participa na 75.ª Sessão do Comité Regional da Organização Mundial da Saúde (OMS) para África, que decorre de 25 a 27 de Agosto, em Lusaka, capital da República da Zâmbia',
+            2 =>
+            array (
+                'id' => 3,
+                'image' => '67a32607e506c0cc3ab7efbb8b5df193.jpg',
+                'font' => 'Assessorarte',
+                'title' => 'Comissão avalia preparação do acto central dos 50 anos da Independência Nacional',
+                'slug' => 'comissao-avalia-preparacao-do-acto-central-dos-50-anos-da-independencia-nacional',
+                'subtitle' => 'A Comissão Interministerial para a Organização das Acções Comemorativas Alusivas ao 50.º Aniversário da Independência Nacional avaliou, hoje, o grau de execução das actividades preparatórias do acto central das celebrações do 11 de Novembro.',
                 'detach' => 'destaque',
                 'status' => 'publicado',
-                'description' => '<p>O encontro reúne ministros da saúde africanos, líderes de agências multilaterais, representantes diplomáticos e parceiros estratégicos para avaliar progressos e definir estratégias de reforço dos sistemas de saúde pública na região.</p><p>Segundo uma nota de imprensa enviada ao Jornal de Angola Online, na cerimónia de abertura o Presidente da Zâmbia, Hakainde Hichilema, destacou a importância da cooperação entre Estados-Membros, com foco na vigilância epidemiológica, vacinação e resposta a surtos como cólera, MPOX e outras doenças infecciosas.</p><p>&nbsp;&nbsp;</p><p>O Chefe de Estado apelou, ainda, ao aumento das contribuições internas dos países africanos ao orçamento da OMS.</p><p>A participação angolana decorre num contexto em que o país, sob a liderança do Presidente da República
-e da União Africana, João Lourenço, actual líder da União Africana, tem reforçado a importância da diplomacia da saúde.</p><p>Na 78.ª Assembleia Mundial da Saúde, Angola fez uma contribuição financeira voluntária à OMS, incentivando outros países a seguir o mesmo exemplo. Durante a sessão, Angola reafirmou o compromisso com o acesso universal à saúde, a inclusão, a sustentabilidade e a resiliência dos sistemas sanitários, alinhando-se à abordagem “Uma Só Saúde” e aos objectivos da segurança sanitária regional.</p><p>&nbsp;</p><p>Entre os presentes estão o Director-Geral da OMS, Tedros Adhanom Ghebreyesus, o novo Director Regional da OMS para África, Yakub Janabi, o Director-Geral do CDC África, Jean Kaseya, o Presidente da Comissão da União Africana, Mahamoud Ali Youssouf, e o Embaixador de Angola na Zâmbia, Albino Malungo.</p><p>O evento reforça a importância do diálogo político multilateral para soluções regionais sustentáveis face aos desafios de saúde pública em África.</p>',
-                'date' => '2025-08-27',
-                'category_id' => 4,
+            'description' => '<p>De acordo com uma nota, enviada ao JA Online, esta é a 15.ª reunião ordinária da comissão interministerial presidida pelo ministro de Estado e Chefe da Casa Civil do Presidente da República, Adão de Almeida.</p><figure class="image"><img style="aspect-ratio:2560/1796;" src="http://127.0.0.1:8000/storage/news/1762264084_download (4).jpeg" width="2560" height="1796"></figure><p>&nbsp;</p><p>A agenda de trabalhos compreende, ainda, a apreciação do ponto de situação das acções complementares às comemorações centrais para garantir a plena operacionalidade das iniciativas programadas.</p>',
+                'date' => '2025-11-04',
+                'category_id' => 1,
                 'deleted_at' => NULL,
-                'created_at' => '2025-08-27 09:34:35',
-                'updated_at' => '2025-08-27 09:34:35',
+                'created_at' => '2025-11-04 13:48:16',
+                'updated_at' => '2025-11-04 13:49:01',
             ),
-            8 =>
-            array(
-                'id' => 9,
-                'image' => '69bf2cb804f036e09a0aace779a2d4d8.jpg',
-                'font'=> null,
-                'title' => 'Moda angolana inspirada na Palanca Negra ganha destaque na Alemanha',
-                'slug' => 'moda-angolana-inspirada-na-palanca-negra-ganha-destaque-na-alemanha',
-                'subtitle' => 'A moda angolana esteve em alta esta semana, na cidade de Berlim, Alemanha, pelas mãos da Kabuiza Couture, que realizou um desfile naquele que é um cenário internacional.',
+            3 =>
+            array (
+                'id' => 4,
+                'image' => '3a67533e92d2a0797f97156759763fab.jpg',
+                'font' => 'DR',
+                'title' => 'Angola quer afirma-se como actor na promoção da paz e segurança na região',
+                'slug' => 'angola-quer-afirma-se-como-actor-na-promocao-da-paz-e-seguranca-na-regiao',
+                'subtitle' => 'O ministro das Relações Exteriores, Téte António, sublinhou, hoje, em Luanda, que Angola ambiciona a responsabilidade de se afirmar como um actor imprescindível na promoção da paz e da segurança no continente africano, sobretudo nas regiões Central, Austral e Grandes Lagos.',
+                'detach' => 'destaque',
+                'status' => 'publicado',
+            'description' => '<p>O ministro falava na cerimónia de abertura do Curso de Formação de Formadores e Pré-Desdobramento em Operações de Manutenção de Paz, sob a égide das Nações Unidas, que arrancou hoje na Academia Diplomática Venâncio de Moura, conforme uma uma nota de imprensa do MIREX.</p><p>No seu entender, é imperativo fortalecer a capacidade de desdobramento ágil, consolidar as forças de reacção imediata e expandir as parcerias com as Nações Unidas, a União Africana e as organizações regionais.</p><figure class="image"><img style="aspect-ratio:1280/853;" src="http://127.0.0.1:8000/storage/news/1762264455_download (5).jpeg" width="1280" height="853"></figure><p>&nbsp;</p><p>Téte
+António disse, ainda, que longo da sua própria trajectória, Angola reconhece o valor inestimável da paz, e reafirmo comprometimento em contribuir para a causa da paz e da segurança internacionais, participando activamente em iniciativas de formação, cooperação técnica e intercâmbio de</p><p>experiências com as Nações Unidas e com os seus parceiros regionais.</p><p>Para o titular da pasta do Ministério das Relações Exteriores, este curso ora inaugurado tem como propósito primordial preparar e consolidar um corpo de formadores altamente qualificados, aptos para transmitir conhecimento, fomentar boas práticas e assegurar que as nossas forças estejam plenamente capacitadas para integrar missões de paz sob o mandato das Nações Unidas, em qualquer parte do globo.</p><p>O ministro enalteceu, igualmente, o papel da Academia Diplomática Venâncio de Moura, enquanto centro de excelência da diplomacia angolana, tem exercido um</p><p>papel crescente na formação de quadros civis e militares em áreas relacionadas à política externa, diplomacia preventiva, mediação e manutenção da paz.</p>',
+                'date' => '2025-11-04',
+                'category_id' => 1,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-04 13:54:39',
+                'updated_at' => '2025-11-04 13:54:39',
+            ),
+            4 =>
+            array (
+                'id' => 5,
+                'image' => 'ed7eb102ad1ad67fdc1cc8056239d1f9.jpg',
+                'font' => 'TPA',
+                'title' => 'Treze Chefes de Estado confirmam presença nas celebrações dos 50 anos da Independência',
+                'slug' => 'treze-chefes-de-estado-confirmam-presenca-nas-celebracoes-dos-50-anos-da-independencia',
+                'subtitle' => 'Treze Chefes de Estado já confirmaram a presença nas celebrações dos 50 anos da Independência Nacional de Angola, cujo acto central será realizado no dia 11 de Novembro, na Praça da República, em Luanda.',
+                'detach' => 'destaque',
+                'status' => 'publicado',
+                'description' => '<p>A informação foi avançada, esta terça-feira, aos jornalistas pela secretaria de Estado para Administração do Território, Teresa Quivienguele, à margem da reunião da Comisão Interministerial que avaliou os preparativos do evento.</p><p>Teresa Quivienguele disse, também, que o acto central contará acima de oito mil pessoas, incluindo delegações estrangeiras.</p><p>O Governo considera que a celebração do dia 11 de Novembro é uma oportunidade para reflectir sobre três momentos-chave da nossa trajetória: a luta pela independência, a conquista da paz e a construção do desenvolvimento nacional.</p>',
+                'date' => '2025-11-04',
+                'category_id' => 1,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-04 13:58:00',
+                'updated_at' => '2025-11-04 13:58:00',
+            ),
+            5 =>
+            array (
+                'id' => 6,
+                'image' => '3d1966b6cd7866eb5acf96f9fd2a056d.jpg',
+                'font' => 'DR',
+                'title' => 'Banco Mundial e UIP-PFRHS avaliam progressos do relatório trimestral',
+                'slug' => 'banco-mundial-e-uip-pfrhs-avaliam-progressos-do-relatorio-trimestral',
+            'subtitle' => 'Uma Missão do Banco Mundial reuniu-se, segunda-feira, em Luanda, com a Unidade de Implementação do Projecto de Formação de Recursos Humanos em Saúde (UIP-PFRHS), com objectivo de analisar o relatório trimestral.',
+                'detach' => 'destaque',
+                'status' => 'publicado',
+            'description' => '<p>Na reunião, segundo uma nota de imprensa, as entidades avaliaram, igualmente, o plano da missão técnica à província do Huambo, agendada para os dias 5 e 6 deste mês, que incluirá visitas de campo, encontros com formandos e sessões de avaliação da gestão do projecto.</p><p>O encontro marcou o início da Missão de Apoio à Implementação do Projecto de Formação dos Recursos Humanos para a Cobertura Universal de Saúde, uma iniciativa estratégica que visa fortalecer as competências técnicas e de gestão dos profissionais do sector da saúde em Angola.</p><p>Para o coordenador do projecto, Job Monteiro, o compromisso é garantir que o investimento na formação se traduza em melhorias reais na qualidade dos serviços de saúde prestados às populações.</p><figure class="image"><img style="aspect-ratio:4000/2252;" src="http://127.0.0.1:8000/storage/news/1762264871_download (6).jpeg" width="4000" height="2252"></figure><p>&nbsp;</p><p>No final do encontro, realizou-se, inda, o acto de despedida de nove bolseiros que partirão, a partir de quarta-feira, para Portugal e Índia, onde frequentarão cursos de especialização e mestrado nas áreas de Nefrologia, Gestão em Saúde e Transplante de Células-Tronco Hematopoéticas.</p>',
+                'date' => '2025-11-04',
+                'category_id' => 5,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-04 14:01:36',
+                'updated_at' => '2025-11-04 14:01:36',
+            ),
+            6 =>
+            array (
+                'id' => 7,
+                'image' => 'd122c203bfb365a4fd65cf66dc1f4b36.jpg',
+                'font' => 'Cedida pelo autor',
+                'title' => 'Adebayo Vunge lança "Impressões Digitais" no próximo dia 12 deste mês',
+                'slug' => 'adebayo-vunge-lanca-impressoes-digitais-no-proximo-dia-12-deste-mes',
+                'subtitle' => 'O jornalista e consultor Adebayo Vunge vai lançar, no próximo dia 12 deste mês, em Luanda, o seu novo livro intitulado "Impressões Digitais", sob chancela da editora Rosa de Porcelana.',
                 'detach' => 'normal',
                 'status' => 'publicado',
-                'description' => '<p>Na sua 1.ª edição a marca apresentou uma coleção de tecidos com designs próprios, inspirados na Palanca Negra Gigante, símbolo de elegância e identidade cultural de Angola, localizada no parque de Cangandala Província de Malange, utilizando materiais naturais e designs sofisticados, avança um comunicado de imprensa.</p><p>O evento contou com a presença de diplomatas, com destaque a embaixadora de Angola, na República Federal da Alemanha, a Maria Isabel Gomes Godinho de Resende Encoge e o embaixador de Moçambique na Alemanha o Elias Jaime Zimba, bem como altos funcionários das duas representações diplomáticas para além de empresários local e internacionais</p><p><strong>Desfile</strong></p><p>Desfilaram Modelos de várias nacionalidades reforçando o caráter cultural global e inclusivo da marca Kabuiza.</p><p>Segundo os CEOs, a missão da Kabuiza Couture é elevar a moda angolana ao nível do mundo, mostrando criatividade, autenticidade e inovação.</p><p>O evento contou com a colaboração da NIO House Deutschland, Edueni Academy, Eduini Acessoria, ABBB (ANGOLAN BUSINESS BEYOND BORDER), Michael Summer photos, e outros.</p>',
-                'date' => '2025-08-27',
+                'description' => '<p>Durante a sessão de lançamento, a apresentação do livro será feita pelo sociólogo e docente universitário Paulo de Carvalho, segundo um comunicado de imprensa enviado ao Jornal de Angola Online.</p><p>A obra reúne crónicas seleciondas entre as publicadas nos últimos anos, na sua coluna do Jornal de Angola, e aborda um vasto leque de temas ligados à realidade nacional - da política às finanças públicas e governação, da economia às autarquias, da saúde à cultura, passando ainda pela inclusão social e pelo jornalismo.</p><p>No geral, explica o autor, trata-se de “reflexões escritas no ritmo do tempo, entre notícias, memórias e inquietações, mas sempre com a convicção de que pensar o país implica sair do conforto e também participar nele”.</p><p>Na introdução, o jornalista sublinha que a obra resulta da necessidade de organizar aquilo que, ao longo dos anos, tenho vindo a escrever, reflectir e partilhar sobre Angola: as suas políticas públicas e os grandes desafios do seu desenvolvimento humano e económico, sem deixar, obviamente, de considerar o contexto geopolítico em que nos
+vamos inserindo.”</p><p>O prefácio é assinado pelo jornalista, político e nacionalista Aldemiro Vaz da Conceição, que considera a obra “uma leitura apropriada e útil para uma viagem realista sobre como Angola reage à nova ordem mundial”.</p>',
+                'date' => '2025-11-04',
                 'category_id' => 6,
                 'deleted_at' => NULL,
-                'created_at' => '2025-08-27 09:40:27',
-                'updated_at' => '2025-08-27 09:40:27',
+                'created_at' => '2025-11-04 15:04:28',
+                'updated_at' => '2025-11-04 15:04:28',
             ),
-            9 =>
-            array(
-                'id' => 10,
-                'image' => 'cd0440eae18d4ca252021f4c02653926.jpg',
-                'font'=> null,
-                'title' => 'Primeiro-ministro guineense levado para hospital de Dakar',
-                'slug' => 'primeiro-ministro-guineense-levado-para-hospital-de-dakar',
-                'subtitle' => 'O Primeiro-Ministro da Guiné-Bissau, Braima Camará, foi transportado ontem de urgência para um hospital em Dakar, no Senegal, após desmaiar numa cerimónia no palácio presidencial de Bissau, avançou a agência de notícias France-Presse (AFP).',
-                'detach' => 'destaque',
-                'status' => 'publicado',
-                'description' => '<p>“No final da cerimónia, ele sentiu-se mal e desmaiou”, confirmou à AFP uma fonte próxima do gabinete do Primeiro-Ministro, explicando que o Chefe do Governo se encontrava de pé, juntamente com outros responsáveis guineenses, enquan- to o Presidente discursava, tendo desmaiado.</p><p>O Chefe do Governo foi, então, levado a bordo de um avião militar médico senegalês para Dakar, para
-ser internado num hospital, acrescentou a mesma fonte.</p><p>Não foi feita qualquer declaração oficial pública sobre o assunto, noticia, ainda, a AFP. “O Primeiro-Ministro está fora de perigo; recebeu cuidados muito rápidos e eficazes” antes mesmo de ser retirado, disse outro membro da comitiva do Primeiro-Ministro.</p><p>Camará sucedeu a Rui de Barros, nomeado a 20 de Dezembro de 2023 para liderar um Governo de iniciativa presidencial, depois da dissolução do Parlamento pelo Chefe de Estado, meio ano depois das legislativas, ganhas pela coligação Plataforma Aliança Inclusiva (PAI) - Terra Ranka.</p><p>As presidenciais têm estado envoltas em polémica com a oposição a defender que já deviam ter sido marcadas antes de 27 de Fevereiro, data em que Sissoco Embaló completou cinco anos à frente da Presidência da Guiné-Bissau.</p>',
-                'date' => '2025-08-27',
-                'category_id' => 11,
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-27 09:43:22',
-                'updated_at' => '2025-08-27 09:43:22',
-            ),
-            10 =>
-            array(
-                'id' => 16,
-                'image' => '82ad18bc36ed174af020c796bf74e11a.jpg',
-                'font'=> null,
-                'title' => 'Ministro Mário Oliveira destaca importância da Feira de Inovação Tecnológica do ITEL na promoção de soluções inovadoras',
-                'slug' => 'ministro-mario-oliveira-destaca-importancia-da-feira-de-inovacao-tecnologica-do-itel-na-promocao-de-solucoes-inovadoras',
-                'subtitle' => 'ITEL realiza a 16ª edição da FITITEL - Feira de Inovação Tecnologica do ITEL',
-                'detach' => 'destaque',
-                'status' => 'publicado',
-                'description' => '<p style="margin-left:0px;">O Ministro das Telecomunicações tecnologias de informação e comunicação social destacou a importância da Feira de Inovação Tecnológica do ITEL, FITITEL como meio para fomentar a criatividade, intercambio e partilha de conhecimento.</p><p style="margin-left:0px;">Mário Oliveira que falava esta quinta-feira, 12 de setembro, na abertura da décima quinta edição do FITITEL sublinhou ainda o papel da feira para a promoção de soluções inovadoras e contribuir para transformação da economia digital de Angola.</p><p style="margin-left:0px;">O director do ITEL Cláudio Gonçalves, disse que a feira tem também como objectivo despertar os estudantes para a necessidade de se investir no sector do empreendedorismo.</p><p style="margin-left:0px;">A Feira de Inovação Tecnológica do ITEL decorre este ano sob o lema “Fintechs como Impulsionadoras da Economia Digital e Independência Financeira” e conta com 100 expositores, 60 projectos inovadores, 40 feitos pelos estudantes do ITEL e 12 mesas redondas.</p>',
-                'date' => '2025-08-28',
-                'category_id' => 9,
-                'deleted_at' => NULL,
-                'created_at' => '2025-08-28 09:56:28',
-                'updated_at' => '2025-08-28 09:56:28',
-            ),
-            11 =>
-            array(
-                'id' => 17,
-                'image' => '69926262745876b10fb9a24ad5587211.jpg',
-                'font'=> null,
-                'title' => 'Presidente da República a caminho de Cabinda',
-                'slug' => 'presidente-da-republica-a-caminho-de-cabinda',
-                'subtitle' => 'O Presidente da República, João Lourenço, desloca-se hoje, à Província de Cabinda, para uma visita
-de trabalho de dois dias.',
-                'detach' => 'destaque',
-                'status' => 'publicado',
-                'description' => '<p>A agenda inclui a inauguração da Refinaria de Cabinda e a visita às obras do Terminal do Caio.</p><p>Antes da partida, o chefe de Estado recebeu cumprimentos de despedida da Vice-presidente, Esperança Costa, do Governador Provincial de Luanda, Luís Nunes e demais entidades do aparelho do Estado.</p>',
-                'date' => '2025-09-01',
-                'category_id' => 4,
-                'deleted_at' => NULL,
-                'created_at' => '2025-09-01 08:31:39',
-                'updated_at' => '2025-09-01 08:31:39',
-            ),
-            12 =>
-            array(
-                'id' => 18,
-                'image' => 'e44eeae80391f0d3b4b042d084292a2e.jpg',
-                'font'=> null,
-                'title' => 'Governo investe 500 milhões de dólares para construção de mais escolas nos próximos dois anos',
-                'slug' => 'governo-investe-500-milhoes-de-dolares-para-construcao-de-mais-escolas-nos-proximos-dois-anos',
-                'subtitle' => 'O Executivo mobilizou mais 500 milhões de dólares para a construção, nos próximos dois anos, de escolas do ensino de base em todo o país, para inverter o quadro vigente de crianças fora do sistema de ensino.',
-                'detach' => 'destaque',
-                'status' => 'publicado',
-                'description' => '<p>O anúncio foi feito, sexta-feira, em Luanda, pelo Presidente da República, João Lourenço, no discurso de abertura da Conferência Nacional sobre o Capital Humano, que encerrou hoje (sábado), em Luanda.</p><p>De acordo com João Lourenço, para cobrir o déficit de escolas públicas do ensino de base, o Executivo disponibilizou, também, este ano 199 milhões de
-Euros, para atender só as províncias de Luanda e Icolo e Bengo.</p><p>"São inegáveis os progressos que Angola tem registado ao longo dos 50 anos, no que respeita ao acesso à educação e ao ensino, embora reconheçamos que ainda temos enormes desafios pela frente", disse o Presidente João Lourenço.</p><p>Antes da nossa Independência, apontou, a taxa de analfabetismo entre os angolanos era de 85%, acrescentando que, ao longo destas cinco décadas, a taxa de angolanos analfabetos reduziu consideravelmente, correspondendo hoje a 24% da população acima dos 15 anos de idade e com maior incidência nas mulheres e nas comunidades rurais, havendo a necessidade de reforçarmos as tarefas de alfabetização para a erradicação do analfabetismo em todo o país.</p><p>"Cerca de 85% das escolas públicas já disponibilizam a classe de Iniciação, cuja taxa bruta de escolarização atingiu os 64,4% no ano lectivo 2024/2025. A taxa de conclusão do ensino primário ainda não nos satisfaz, porquanto, no ano lectivo 2024/2025, não ultrapassou os 61%", sublinhou o Chefe de Estado.</p>',
-                'date' => '2025-09-01',
-                'category_id' => 4,
-                'deleted_at' => NULL,
-                'created_at' => '2025-09-01 09:33:15',
-                'updated_at' => '2025-09-01 09:33:15',
-            ),
-            13 =>
-            array(
-                'id' => 19,
-                'image' => '80fbd25c342242f37a3c7a465166b422.jpg',
-                'font'=> null,
-                'title' => '“Juntos podemos moldar um país onde o capital humano é valorizado”',
-                'slug' => 'juntos-podemos-moldar-um-pais-onde-o-capital-humano-e-valorizado',
-                'subtitle' => 'O Presidente da República defendeu, sexta-feira, em Luanda, a necessidade de se unir esforços para
-a elevação de Angola ao patamar em que o capital humano seja ainda mais valorizado e que cada angolano tenha a oportunidade de alcançar o seu pleno potencial.',
-                'detach' => 'destaque',
-                'status' => 'publicado',
-                'description' => '<p>João Lourenço lançou o repto durante o discurso de abertura da Conferência Nacional sobre o Capital Humano, que encerra hoje na capital angolana, sublinhando que “o verdadeiro poder de uma Nação reside na capacidade dos seus cidadãos de transformar ideias em soluções, face aos principais problemas da sociedade”.</p><p>O Presidente da República disse ser com base nesta meta que o Plano de Desenvolvimento Nacional (PDN), referente ao período 2023-2027, consagra o compromisso de promover o desenvolvimento do capital humano, através da expansão do acesso à saúde, à educação, à cultura, ao desporto, ao empreendedorismo e à inovação.</p><p>“Para que haja desenvolvimento do capital humano, é necessário um esforço, não só das instituições de formação, mas também dos vários agentes económicos, com realce para os que concedem capital e conhecimento aos empresários, pois são
-estes que criam os empregos no sector privado”, indicou.</p><p>João Lourenço fez saber que o PDN 2023-2027 está em perfeito alinhamento com a “Agenda 2063”, da União Africana, sobretudo no quadro da 1ª e 6ª aspirações, que defendem, entre outras, uma África próspera baseada no crescimento inclusivo e desenvolvimento sustentável, onde o desenvolvimento seja orientado para as pessoas, confiando no potencial do povo africano, especialmente na mulher e na juventude e nos cuidados à criança.</p><p>“Este Plano é um pacto com as futuras gerações, para que cada criança, jovem e adulto tenham as oportunidades necessárias para aprender, trabalhar e prosperar”, assegurou.</p><p>Nesta equação, João Lourenço ressaltou que a formação de professores, devidamente qualificados e motivados, é uma das grandes prioridades do Executivo, considerando o seu papel crítico na construção do capital humano.</p><p>Acrescentou, por isso, que todas as medidas em curso visam, acima de tudo, captar os melhores candidatos para a profissão docente e reter os que evidenciam melhor desempenho. “Estamos a trabalhar arduamente para a melhoria considerável das condições das infra-estruturas das instituições de ensino em todos os níveis, de modo que o ambiente do processo de ensino-aprendizagem seja o mais adequado para professores e alunos”, adiantou.</p><p>A título ilustrativo, o Presidente da República referiu-se à inauguração, há aproximadamente duas semanas, das novas instalações da Universidade Lueji A’Nkonde, no Dundo e Saurimo, bem como de outras infra-estruturas ligadas ao ensino em curso em Ndalatando, no Cuito, Luena, Ondjiva e, em breve, no Soyo.</p><p>No quadro do investimento em infra-estruturas adequadas para universidades, em várias províncias do país, João Lourenço anunciou, para breve, a conclusão das obras da
-infra-estrutura que acomodará, de forma condigna, o Instituto Superior Politécnico do Cuanza-Sul, na cidade do Sumbe.&nbsp;</p><p>A par destas empreitadas, o Presidente da República disse estarem a decorrer, na Universidade do Namibe, em Moçâmedes, obras de ampliação e melhorias, cuja conclusão está prevista para o final do ano de 2026, assim como de outras espalhadas um pouco por todo o país.&nbsp;</p><p>Sobre os investimento na área da formação, o Titular do Poder Executivo trouxe à liça o programa de envio anual de 300 licenciados e mestres angolanos com elevado desempenho e mérito académico para as melhores Universidades do mundo, que disse ser um exemplo peculiar do investimento do Executivo para o reforço do capital humano “altamente qualificado”.&nbsp;</p><p>João Lourenço informou que este programa permitiu a atribuição, até 2024, de 823 bolsas de estudo. “Angola não pode esperar, o nosso futuro depende das decisões que tomarmos hoje”, acentuou.</p><p>No domínio da formação profissional, João Lourenço avançou que estão a ser aplicadas várias medidas e desenvolvidas acções de capacitação de jovens em idade activa, com a finalidade de facilitar a
-sua inserção no mercado de trabalho e na actividade económica no geral.&nbsp;</p><p>Informou que foram matriculados, em 2024, 63.841 jovens nos programas de formação itinerante.</p><p><strong>Reformas no recrutamento de funcionários públicos</strong></p><p>O Titular do Poder Executivo reafirmou que o Governo tem efectuado a revisão dos diplomas com incidência sobre a gestão do capital humano, e salientou ser neste âmbito que estão em implementação medidas de regulamentação da Lei n.º 26/22, de 22 de Agosto, Lei de
-Bases da Função Pública.</p><p>“Estão a ser introduzidas reformas estruturais no modelo de recrutamento e selecção de funcionários públicos, que, hoje, é mais transparente, permitindo que ingressem para a Administração Pública candidatos motivados, competentes e preocupados com os serviços públicos”, asseverou.&nbsp;</p><p>O Presidente da República informou que, no quadro dessas reformas, a Escola Nacional de Administração e Políticas Públicas (ENAPP) ajustou a oferta formativa ao Plano de Desenvolvimento do Capital Humano, alterando o seu plano de formação.&nbsp;</p><p>Esta medida, precisou o Chefe de Estado e Titular do Poder Executivo, permitiu conceber cursos ajustados às necessidades da Administração Pública, assim como para a formação de pessoal da área de atendimento directo ao cidadão. Essas acções de formação, prosseguiu, permitiram capacitar, de 2023 a 2024, 56.434 funcionários públicos.&nbsp;</p><p>“Juntos podemos moldar um país onde o capital humano é valorizado, onde cada angolano tem a oportunidade de alcançar
-o seu pleno potencial”, acentuou o Chefe de Estado, João Manuel Gonçalves Lourenço.</p>',
-                'date' => '2025-09-01',
-                'category_id' => 4,
-                'deleted_at' => NULL,
-                'created_at' => '2025-09-01 09:35:21',
-                'updated_at' => '2025-09-01 09:35:21',
-            ),
-            14 =>
-            array(
-                'id' => 20,
-                'image' => '8b1eae014bd5491df55cca44af0c0b73.jpg',
-                'font'=> null,
-                'title' => 'Presidente da República inaugura Refinaria de Petróleo de Cabinda',
-                'slug' => 'presidente-da-republica-inaugura-refinaria-de-petroleo-de-cabinda',
-                'subtitle' => 'A primeira fase da Refinaria de Cabinda, a ser inaugurada hoje, pelo Presidente João Lourenço, assinala um marco histórico para a indústria petrolífera e a segurança energética do país.',
-                'detach' => 'destaque',
-                'status' => 'publicado',
-                'description' => '<p>A inauguração da infra-estrutura petrolífera acontece no quadro da visita de trabalho que o Titular do Poder Executivo realiza hoje e amanhã à província de Cabinda.</p><p>Informações avançadas pelo secretário do Presidente da República para os Assuntos de Comunicação Institucional e Imprensa, Luís Fernando, dão conta que este feito histórico coloca Cabinda como a primeira região, além de Luanda, a refinar petróleo bruto e a possuir uma indústria deste porte.</p><p>Depois da inauguração da Refinaria, João Lourenço prossegue com uma visita às obras do Terminal de Águas Profundas do Caio para tomar pulso do seu andamento.</p><p>Segundo o programa, está igualmente prevista para amanhã a inauguração da sede do Governo Provincial, e a seguir realiza-se uma reunião com o Governo Local, onde será feita uma avaliação exaustiva sobre o estado do território nos mais variados
-domínios, essencialmente o nível de execução das obras públicas, escolas, estradas e infra-estruturas sanitárias.</p><p><strong>Excedentes para a exportação de refinados</strong></p><p>A entrada em funcionamento da primeira fase da Refinaria de Petróleo de Cabinda, a partir de hoje, vai assegurar o abastecimento interno, reduzir a dependência de importações e criar excedentes para a exportação, segundo a Sonangol.</p><p>Em nota, divulgada ontem, a petrolífera estatal angolana considera a nova unidade industrial factor determinante para a criação de mais empregos aos jovens, capacitação e inovação.</p><p>A título de exemplo, até ao momento, já foram criados três mil e 300 postos de trabalho directos, e formados 700 quadros nacionais, com o compromisso de atingir cinco mil técnicos qualificados ao longo dos próximos meses.</p><p>Aponta, igualmente, a Refinaria de Cabinda como um empreendimento que se tornará num dos pilares estratégicos da indústria petrolífera nacional e um símbolo de confiança no futuro de Angola.</p><p>Acrescenta que a nova infra-estrutura foi desenhada com tecnologias de ponta, reforçando o compromisso da Sonangol com a sustentabilidade, segurança e as melhores práticas internacionais.</p><p>Esse será um passo decisivo para a soberania energética de Angola, consolidando o protagonismo da Sonangol como motor de desenvolvimento económico e social, em linha com a visão do Executivo para o futuro do país.</p><p>Com uma capacidade total de processar 60 mil barris de petróleo por dia, a unidade fabril entra em funcionamento com 30 mil barris diários, na primeira fase.</p><p>Nessa fase, que vai produzir gasóleo, combustível de aviação, fuel óleo pesado e nafta, o investimento global ascende 473 milhões de dólares, dos quais 335 milhões resultaram de financiamento internacional, evidenciando a credibilidade do país junto de parceiros globais.</p><p><strong>&nbsp;Produção comercial projectada em 30 mil barris</strong></p><p>A inauguração da Refinaria de Cabinda marca a conclusão da construção da primeira fase desta unidade fabril e o
-arranque do processo de comissionamento, que antecede a produção comercial projectada, inicialmente, para o processamento de 30 mil barris por dia.</p><p>Com a entrada em operação da refinaria, a produção e venda de combustíveis, como gasóleo, querosene (petróleo) de aviação (Jet A1), fuel óleo pesado e nafta, terá início dentro de aproximadamente três meses, segundo uma nota de imprensa a que a Angop teve ontem acesso.</p><p>De acordo com o documento, citado pela Angop, os 30 mil barris por dia que a refinaria vai processar, na primeira fase, representam uma fatia relevante, contribuindo para reduzir, significativamente, a importação de produtos refinados.</p><p>Até estar em plena operação, serão realizados testes de processamento durante cerca de três meses, até atingir os padrões exigidos de qualidade para comercialização.</p><p>A primeira fase da refinaria foi orçada em 473 milhões de dólares, sendo 38 milhões disponibilizados por parceiros e 335 milhões em financiamento sindicado.</p><p>Com uma capacidade para processar 60 mil barris por dia, em fases sucessivas, a produção de gasolina está prevista para uma fase posterior do projecto, processo que está em preparação.</p><p>De acordo com a nota, citada pela Angop, a redução das importações vai ser registada logo após o início da produção comercial, com im- pacto progressivo à medida que a refinaria atingir plena capacidade, permitindo que o Estado tenha menor dependência de importações e redução da factura cambial e maior segurança energética.</p><p>A prioridade é garantir o abastecimento interno, sendo os eventuais excedentes exportados, gerando receitas adicionais para o país.</p><p>A primeira fase contou com o apoio financeiro de um consórcio internacional de bancos, incluindo AFC, Afreximbank, BADEA, IDC e BFA. Também se espera que estes e outros parceiros mantenham o apoio na fase seguinte.</p><p>Durante a construção foram criados mais de três mil e 300 empregos, ocupados em grande parte por jovens angolanos.</p><p>Na componente formação de trabalhadores, foram realizadas 14 milhões de horas e estão em curso programas de capacitação, como o Projecto Kuma, que prevê formar mais de cinco mil jovens em 12 meses.</p><p>Além da criação de em- pregos e formação, as comunidades locais também foram apoiados com projectos de educação, saúde e programas comunitários na província de Cabinda.</p><p>Por outro lado, justifica-se a entrada em funcionamento tardia pelo facto de ser
-um projecto de grande complexidade que atravessou a pandemia da Covid-19 e enfrentou graves perturbações nas cadeias globais de fornecimento. Apesar disso, a Fase I foi concluída com sucesso.</p><p>Quanto à Fase II, já começou a ser realizada, na qual estão a
-ser investidos mais de seis milhões de dólares em engenharia básica e licenciamento de tecnologia, passos necessários antes do lançamento do concurso de construção.</p><p>A Refinaria de Cabinda resulta de uma parceria pú- blico-privada entre a Sonangol (empresa pública) e a Gemcorp (investidor privado).</p><p>Enquanto isso, a governança é partilhada entre a Sonangol e a Gemcorp, sob supervisão do Ministério dos Recursos Minerais, Petróleo e Gás.</p><p><strong>Autoridades garantem conformidade&nbsp;</strong></p><p>O secretário provincial do Ambiente, Gestão de Resíduos e Serviços Comunitários do Governo Provincial de Cabinda, Lourenço Domingos Bilolo, assegurou ontem que todas as medidas ambientais foram devidamente acauteladas no âmbito da construção da nova Refinaria,
-que será hoje inaugurada.Segundo o responsável, que falava à Angop e à TV Zimbo, o empreendimento obedeceu a estudos ambientais realizados por uma empresa especializada, validados pelo Ministério do Ambiente, incluindo consultas públicas à população local e visitas técnicas de monitorização.</p><p>“O estudo ambiental não se limitou apenas ao perímetro da Refinaria. Foi definido um coeficiente de segurança que abrange também áreas adjacentes, garantindo que não haverá impactos negativos para as comunidades vizinhas”, sublinhou.</p><p>Lourenço Bilolo destacou ainda que a captação e encaminhamento de águas, a gestão de resíduos sólidos e a preservação ambiental foram estruturadas de acordo com padrões internacionais.</p><p>“Existe já um mapa próprio para a recolha e tratamento de resíduos. O lixo é seleccionado, recolhido e depositado em locais adequados, sem riscos para a população”, assegurou.</p><p>De acordo com o secretário, a preocupação ambiental esteve sempre presente durante a execução do projecto, incluindo iniciativas de reflorestação no local.</p><p><strong>Impacto na criaçãode emprego e formação</strong></p><p>O secretário provincial da Juventude e Desportos de Cabinda, Leão Miranda, referiu que a inauguração da Refinaria, prevista para hoje, simboliza esperança para a região e principalmente para milhares de jovens.</p><p>Acrescentou que o empreendimento vai proporcionar cerca de 3.300 empregos a
-jovens locais, ao mesmo tempo que integra uma forte componente de formação e valorização do capital humano.</p><p>“É a primeira refinaria erguida em Angola após a independência, um motivo de orgulho para Cabinda e para a juventude, que vê aqui não apenas oportunidades de trabalho, mas também de capacitação profissional”, afirmou.</p><p>Leão Miranda sublinhou ainda que o projecto, denominado KUMA, recentemente lançado no quadro da refinaria, prevê formar perto de seis mil jovens, abrangendo não só os que estão directamente ligados ao complexo, mas também para aqueles que procuram qualificação em diversas áreas.</p><p><strong>* Com ANGOP</strong></p>',
-                'date' => '2025-09-01',
-                'category_id' => 4,
-                'deleted_at' => NULL,
-                'created_at' => '2025-09-01 09:39:26',
-                'updated_at' => '2025-09-01 09:39:26',
-            ),
-            15 =>
-            array(
-                'id' => 21,
-                'image' => '467d72695c33ecd49501249736eb7cb6.jpg',
-                'font'=> null,
-                'title' => 'Agência japonesa atribui notação de risco de “A”',
-                'slug' => 'agencia-japonesa-atribui-notacao-de-risco-de-a',
-                'subtitle' => 'A Agência de Classificação de Crédito do Japão, Ltd. (JCR) reafirmou, recentemente, o rating “A” do African Export-Import Bank (Afreximbank) com uma perspectiva estável.',
+            7 =>
+            array (
+                'id' => 8,
+                'image' => 'd324439ba571b3ec5495b6b917d23dff.jpg',
+                'font' => 'DR',
+                'title' => 'Angola busca parceria com Egipto no domínio da Cultura',
+                'slug' => 'angola-busca-parceria-com-egipto-no-dominio-da-cultura',
+                'subtitle' => 'O ministro da Cultura, Filipe Zau, reuniu-se domingo, na cidade do Cairo, com o seu homólogo egípcio, Ahmed Fouad Henno, com quem abordou o estabelecimento de parceria e cooperação no domínio cultural, com enfâse no domínio da formação de quadros e intercambio no sector das artes.',
                 'detach' => 'normal',
                 'status' => 'publicado',
-                'description' => '<p>A classificação reflecte a avaliação do JCR do forte posicionamento estratégico do Afreximbank, estrutura robusta de gestão de risco, lucro consistente, políticas prudentes de liquidez e base de capital resiliente.</p><p>A JCR
-também observou o importante papel do Banco no apoio ao financiamento comercial e ao desenvolvimento económico em África e no Caribe. Segundo uma nota, a agência de classificação afirmou esperar que a classificação do Afreximbank permaneça estável nos próximos 12 a 18 meses, apesar dos desafios macroeconómicos externos e das pressões potenciais no ambiente operacional.</p><p>Em reacção ao anúncio, o vice-presidente executivo sénior do Afreximbank, Denys Denya, disse que a afirmação reforça a credibilidade do banco
-nos mercados globais e destaca a sua importância sistémica para África.</p><p>“A classificação da JCR ressalta os nossos fortes fundamentos e práticas prudentes de gerenciamento de risco”, disse.Para Denys Denya, isto fortalece a capacidade de diversificar as
-fontes de financiamento, incluindo a entrada nos mercados de capitais do Japão para avançar ainda mais no mandato de promover e financiar o comércio intra e extra-africano.”</p><p>Denys Denya reafirmou o compromisso inabalável do Afreximbank com os Estados-membros, parceiros e clientes, observando que a entrega consistente, mesmo em tempos desafiadores, tem sido um factor-chave por trás
-da forte posição de crédito.</p><p>“Esta classificação é uma prova da resiliência e do foco estratégico do banco, permitindo-nos mobilizar recursos para impulsionar o comércio e o desenvol- vimento em África e no Caribe”, acrescentou.</p><p>Espera-se que a afirmação do JCR aumente a confiança entre os investidores e partes interessadas, apoiando os esforços contínuos do Afreximbank para
-expandir a base de financiamento global e aumentar a presença no mercado.De acordo com o posicionamento, o Afreximbank concluiu com sucesso a sua emissão inaugural de títulos Samurai no Japão em 2024, arrecadando 81,3 mil milhões de JPY (Usd 530 milhões).</p>',
-                'date' => '2025-09-01',
+                'description' => '<p>Durante o encontro, refere uma nota de imprensa, as partes abordaram a forma prática para o estabelecimento da pretendida parceria, estabelecendo, para o efeito, pontos focais para preparar um memorando destinado a identificação de áreas prioritárias de cooperação e consequente assinatura de acordos.</p><p>A troca de informação será conduzida pelas respectivas representações diplomáticas e técnicos, nomeados na ocasião, dos dois ministérios.</p><p>As partes se propõem a apoiar, reciprocamente, a participação em projectos
+de intercâmbio de eventos culturais e artísticos, com realce para as artes contemporâneas, visando a promoção do património e cultura africana.</p><p>A gestão cultural, intercâmbio das artes tradicionais, incluindo música, preservação do património e promoção e divulgação da identidade africana, foram igualmente abordadas durante o encontro, testemunhado pelo embaixador de Angola no Egipto, Maquento Sebastião Lopes, e técnicos da cultura dos dois países.</p><p>O ministro está na cidade do Cairo desde a última sexta-feira, onde representou o Presidente da República, João Lourenço, na cerimónia inaugural do Grande Museu Egípcio.</p>',
+                'date' => '2025-11-04',
+                'category_id' => 6,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-04 15:07:10',
+                'updated_at' => '2025-11-04 15:07:10',
+            ),
+            8 =>
+            array (
+                'id' => 9,
+                'image' => '487ce455de7e07e7bedaaf4e4176e7cd.jpg',
+                'font' => 'DR',
+                'title' => 'Filipe Zau testemunha inauguração do Grande Museu do Egipto',
+                'slug' => 'filipe-zau-testemunha-inauguracao-do-grande-museu-do-egipto',
+                'subtitle' => 'O ministro da Cultura, Filipe Zau, testemunhou, este sábado, em representação do Presidente da República, João Lourenço, a inauguração do Grande Museu Egípcio.',
+                'detach' => 'normal',
+                'status' => 'publicado',
+                'description' => '<p>De acordo com uma nota de imprensa, a instituição, que conserva e expõe uma incomparável colecção de tesouros faraônicos, está localizada no Planalto das Pirâmides, Cairo.</p><p>Considerada pelas autoridades egípcias como um evento internacional único, a cerimónia de inauguração foi orientada pelo Presidente do Egipto, Abdel-Fattah El-Sisi, e presenciada por vários líderes, dignatários e figuras da cultura do mundo árabe, de África, da Ásia, da Europa e da América.</p><p>Descrito como um marco civilizacional e cultural sem precedentes, o Grande Museu Egípcio oferece uma experiência única, contém mais de 100 mil peças antigas, entre outras valências.</p>',
+                'date' => '2025-11-04',
+                'category_id' => 6,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-04 15:10:25',
+                'updated_at' => '2025-11-04 15:10:25',
+            ),
+            9 =>
+            array (
+                'id' => 10,
+                'image' => '385993bf024460e65ee43f39018eb937.jpg',
+                'font' => 'DR',
+                'title' => 'Criada brigada de vigilância para garantir segurança nos cemitérios de Luanda',
+                'slug' => 'criada-brigada-de-vigilancia-para-garantir-seguranca-nos-cemiterios-de-luanda',
+            'subtitle' => 'Uma brigada de vigilância para garantir segurança nos cemitérios foi criada, recentemente, no âmbito do Dia dos Finados, que se assinala este domingo, anunciou Governo da Província de Luanda (GPL).',
+                'detach' => 'normal',
+                'status' => 'publicado',
+                'description' => '<p>Segundo uma nota de imprensa, controla actualmente sete cemitérios legalizados e três ilegais, estes últimos situados na zona do Bita Vacaria. Nos cemitérios regularizados são realizados, em média, de dez a cinquenta funerais por dia, consoante
+o período.</p><p>Segundo o chefe do Departamento de Serviços Comunitários do Gabinete Provincial do Ambiente, Jacinta Teixeira, citado na mesma nota, a movimentação de cidadãos nos cemitérios tem vindo a aumentar, sobretudo nos dias que antecederam o Dia dos Finados.</p><p>Jacinta
+Teixeira lamentou ainda a ocorrência de actos de vandalismo em alguns cemitérios, apesar de reconhecer que a situação tem melhorado consideravelmente nos últimos tempos, e referiu que, para prevenir tais práticas, foram criadas brigadas de vigilância nos cemitérios, com o apoio da
+Polícia Nacional.</p><p>‎</p><p>Apelou às famílias e visitantes a que mantenham uma postura exemplar e respeitosa nos cemitérios, em homenage
+m à memória dos que partiram.</p>',
+                'date' => '2025-11-04',
+                'category_id' => 5,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-04 15:13:54',
+                'updated_at' => '2025-11-04 15:13:54',
+            ),
+            10 =>
+            array (
+                'id' => 11,
+                'image' => '22ddd3465ed5bc7f62ca088165334668.jpg',
+                'font' => 'DR',
+                'title' => 'Inaugurado no Uíge Estádio Nacional Vici António para dez mil espectadores',
+                'slug' => 'inaugurado-no-uige-estadio-nacional-vici-antonio-para-dez-mil-espectadores',
+                'subtitle' => 'O Estádio Nacional Vici António foi inaugurado esta segunda-feira, na província do Uíge, pelo ministro da Juventude e Desportos, Rui Falcão.',
+                'detach' => 'normal',
+                'status' => 'publicado',
+                'description' => '<p>“O que inauguramos hoje é mais do que um estádio, é um símbolo e um compromisso com o futuro", disse o ministro da Juntude e Desporto, Rui Falcão, ao intervir na cerimónia de inauguração.</p><p>De acordo com o ministro, a infra-estrutura é também um tributo eterno ao “pequeno mago do Uíge” e uma porta aberta para novos talentos, novas vitórias e novos sonhos.</p>',
+                'date' => '2025-11-04',
                 'category_id' => 2,
                 'deleted_at' => NULL,
-                'created_at' => '2025-09-01 10:50:51',
-                'updated_at' => '2025-09-01 10:50:51',
+                'created_at' => '2025-11-04 15:18:49',
+                'updated_at' => '2025-11-04 15:18:49',
+            ),
+            11 =>
+            array (
+                'id' => 12,
+                'image' => 'ef03cc0bdf9c0b47c8a237977c62cae9.jpg',
+                'font' => 'Rafael Tati',
+                'title' => 'Proposta de Lei do Orçamento Geral do Estado 2026 entregue à Assembléia Nacional',
+                'slug' => 'proposta-de-lei-do-orcamento-geral-do-estado-2026-entregue-a-assembleia-nacional',
+                'subtitle' => 'A Proposta de Lei do Orçamento Geral do Estado referente ao exercício económico 2026 foi entregue, esta sexta-feira, ao Parlamento.',
+                'detach' => 'normal',
+                'status' => 'publicado',
+                'description' => '<p>O documento, que prevê receitas e despesas no valor de 33 biliões de Kwanzas, foi entregue pelo ministro de Estado para Coordenação Económica, José de Lima Massano, à presidente da Assembleia Nacional, Carolina Cerqueira.</p><p>O Orçamento Geral do Estado para 2026 foi preparado com base no preço do petróleo de 61 dólares e uma produção petrolífera de 1,05 milhão de barris por dia.</p>',
+                'date' => '2025-11-04',
+                'category_id' => 4,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-04 15:22:03',
+                'updated_at' => '2025-11-04 15:22:03',
+            ),
+            12 =>
+            array (
+                'id' => 13,
+                'image' => '96120b20c9069c38387b9802df63a6c2.jpg',
+                'font' => 'DR',
+                'title' => 'Bengo dispõe de 20 unidades industriais',
+                'slug' => 'bengo-dispoe-de-20-unidades-industriais',
+                'subtitle' => 'A província do Bengo conta, actualmente, com 20 unidades industriais que se dedicam na produção de vários produtos, inauguradas nos últimos 20 anos.',
+                'detach' => 'normal',
+                'status' => 'publicado',
+            'description' => '<p>A informação foi avançada pela governadora do Bengo, Maria Nelumba, no acto de inauguração da fábrica de silício metálico, que posiciona Angola como potência industrial regional.</p><figure class="image"><img style="aspect-ratio:1280/796;" src="http://127.0.0.1:8000/storage/news/1762330568_download (7).jpeg" width="1280" height="796"></figure><p>&nbsp;</p><p>Com esta unidade de produção, Angola deu mais um passo firme rumo à industrialização e reforça a confiança internacional na economia nacional, numa altura em que o país celebra 50 anos de Independência.</p><p>Com uma área total de 50,8 hectares, gerou 850 empregos, a unidade industrial ocupa, nesta primeira fase, cerca de 3,5 hectares. Estão instalados dois fornos com capacidade de produção de 1.000 toneladas de silício metálico por mês cada um, além de sistemas ambientais, subestação elétrica de 220 KVA e centro de tratamento de água com capacidade de 8.000 metros cúbicos.</p>',
+                'date' => '2025-11-05',
+                'category_id' => 4,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-05 08:18:02',
+                'updated_at' => '2025-11-05 08:18:02',
+            ),
+            13 =>
+            array (
+                'id' => 14,
+                'image' => '70d1c16f03679676fe67cb526f9821f9.jpg',
+                'font' => 'Assessorarte',
+                'title' => '“Aproveitemos esta oportunidade única para construirmos juntos uma sociedade inclusiva”',
+                'slug' => 'aproveitemos-esta-oportunidade-unica-para-construirmos-juntos-uma-sociedade-inclusiva',
+                'subtitle' => 'O Presidente da República defendeu, terça-feira, em Luanda, a necessidade de se valorizar mais a paz e o processo de reconciliação nacional para a construção de uma sociedade mais inclusiva e com igualdade de oportunidades para todos os angolanos.',
+                'detach' => 'destaque',
+                'status' => 'publicado',
+                'description' => '<p>João Lourenço lançou o repto durante o discurso proferido no acto central das comemorações do 50.º aniversário da Independência Nacional, realizado na Praça da República, contígua ao Memorial Dr. António Agostinho Neto.</p><p>O Chefe de Estado admitiu que os desafios por resolver no país são enormes e de grande complexidade, tendo, por essa razão, defendido a importância do foco em acções e iniciativas que contribuam para a solução dos problemas que hoje preocupam as populações.</p><p>Sobre este particular, João Lourenço
+disse que tudo está a ser feito para a resolução dos principais problemas com os quais o país ainda se debate.</p><p>“Estamos a dar passos firmes para romper o ciclo de subdesenvolvimento em que nos situamos”, declarou.</p><p>Entre as acções em curso para o alcance deste desiderato, o Presidente da República destacou as apostas “decisivas” em infra-estruturas de produção de energia eléctrica, sem as quais disse ser difícil industrializar o país, em alinhamento com as tecnologias mais modernas do mundo dos nossos dias. Fruto do investimento feito neste domínio, o Chefe de Estado referiu que o país dispõe, neste momento, de uma produção de energia eléctrica suficiente para as actuais necessidades,
+que se pretende levar a todos os cantos do território nacional, assim como vender aos países limítrofes.</p><p>“Temos procurado atrair investidores interessados na construção de linhas de transmissão e na comercialização de energia eléctrica”, realçou.</p><p>O Chefe de Estado apelou aos angolanos a trabalharem juntos para a consolidação da economia nacional e para o desenvolvimento económico e social do país, sublinhando que este deve constituir o principal foco. Mas, para tal, disse ser fundamental impedir que as disputas e querelas partidárias consumam grande parte do tempo e de energia dos angolanos.</p><p>No quadro do processo de desenvolvimento do país, o Chefe de Estado referiu a importância de se fazer um grande investimento na educação e ensino, acelerar o processo de redução da taxa de analfabetismo, retirar ao máximo as crianças que, por diferentes razões, como carência de escolas, gravidez precoce e outras, se encontram fora do sistema de ensino.</p><p>“Precisamos, por isso, de construir mais infra-estruturas escolares, mas, acima de tudo, investir mais na formação de formadores, de professores para
+todos os níveis de ensino”, frisou o Presidente da República.</p><p>Nesta equação, o Chefe de Estado falou da importância do trabalho conjunto e da criação da consciência de que o progresso e o desenvolvimento não vêm apenas da acção dos governos, mas, sim, do esforço colectivo e conjugado de toda uma sociedade.</p><p>Apelou, por isso, a todos os angolanos a trabalharem para o fortalecimento do sector privado e cooperativo da economia nacional, com vista à diversificação da economia, do aumento da oferta de bens e serviços, do aumento do leque dos produtos e bens de exportação e do aumento da oferta de emprego.</p><p>Num discurso que recordou os momentos difíceis enfrentados pelo país durante os
+50 anos de Independência, o Chefe de Estado disse que, após o período de guerra, elegeu, como prioridade, a resolução dos principais problemas herdados deste conflito, no âmbito de uma definição de prioridades em que, p além da reabilitação das principais infra-estruturas fundamentais para o desenvolvimento, destacou-se, também, o combate à fome, à pobreza e às desigualdades sociais, como centro de todos os esforços e atenções.</p><p>No quadro deste processo, o Presidente da República ressaltou que uma das prioridades passou pela resolução do problema de milhares de deslocados e refugiados, restituindo-lhes um mínimo de condições humanas de vida, para que acreditassem que a paz tinha valido a pena e que tinha chegado a hora de desarmar os espíritos e as mentes, para se dedicarem às tarefas do desenvolvimento.</p><p>O Presidente da República destacou a atenção dedicada pelo Executivo ao sector da Saúde nos últimos anos, com realce para a construção de infra-estruturas hospitalares de alta categoria destinadas a atender um vasto leque de especialidades médicas e dotadas de equipamentos e tecnologias modernas.</p><p>Essas infra-estruturas, referiu o Presidente da República, prestam um serviço melhor ao povo angolano. João Lourenço disse que essa aposta no sector da Saúde contempla, também, a formação de mais especialistas nas escolas e universidades e em instituições de referência mundial em outros países.</p><p><strong>Um grande esforço para a desminagem</strong></p><p>O Presidente da República fez saber que o país está a fazer, com o apoio de parceiros internacionais, um grande esforço para a desminagem, com o fim de garantir a livre circulação de pessoas e bens, viabilizar o desenvolvimento de projectos agro-pecuários e a implantação de outros projectos de desenvolvimento económico e social. A meta, frisou, é trabalhar para Angola ser declarada livre de minas nos próximos dois anos.</p><p>Além deste passo, disse que o país continua a trabalhar nas reformas para a melhoria contínua do ambiente de negócios, propício à atracção do investimento directo estrangeiro, na diversificação da economia e no aumento da oferta de bens e serviços para consumo doméstico e para a exportação. “Tudo isso tem como objectivo garantir o bem-estar social das nossas populações, através de maior oferta de serviços sociais como o acesso à escola, habitação, água, energia e assistência médica e medicamentosa”, ressaltou.</p><p>A ocasião serviu para o Chefe de Estado falar das várias realizações conseguidas, até aqui, pelo país, com destaque para o Corredor do Lobito, que considerou um projecto de grande envergadura, devido ao alcance e benefícios que disse irem muito além das fronteiras angolanas.</p><p>João Lourenço informou que o Corredor do Lobito tem despertado um grande interesse internacional, por causa do “grande potencial” de oportunidades para a realização de negócios com parceiros e investidores estrangeiros para alavancar o desenvolvimento de Angola e tornar a economia nacional mais robusta e mais capaz de responder às ingentes necessidades do país e da África Austral.</p><p>O Presidente da República disse estarem projectados um conjunto “bastante” variado de empreendimentos naquela infra-estrutura,
+que vão desde o transporte de mercadorias e minérios e o seu escoamento rápido a preços competitivos para o resto do mundo, passando pela agricultura, pelos serviços, até à criação de indústrias relevantes na região.</p><p>“O Corredor do Lobito é um pólo gigantesco de desenvolvimento que vai desempenhar um papel decisivo no conjunto das infra-estruturas essenciais de interconexão em África, no quadro da operacionalização da Zona de Livre Comércio Continental Africano”, declarou.</p><p>A questão das mudanças climáticas é outro tema que mereceu destaque no discurso do Presidente da República. Sobre essa matéria, João Lourenço ressaltou que Angola tem procurado contribuir com acções que ajudem a mitigar os efeitos nocivos que daí advêm, com especial destaque para a produção de energias limpas, que disse constituir, actualmente, a matriz
+fundamental da produção energética nacional.</p><p><strong>Apelo para o fim da guerra na Ucrânia</strong></p><p>O Chefe de Estado voltou a advogar&nbsp;o fim da guerra contra a Ucrânia, da resolução do conflito no Médio Oriente, que conduz ao cumprimento das resoluções do Conselho
+de Segurança das Nações Unidas sobre a imperiosa necessidade da criação do Estado da Palestina. Nessa conformidade, João Lourenço referiu que a situação “volátil” nos países do Sahel, as guerras no Sudão e na República Democrática do Congo, que ameaçam a balcanização desses países, devem merecer, igualmente, toda a atenção.</p><p>O Estadista angolano pronunciou-se, também, sobre os golpes de Estado e as mudanças inconstitucionais em África. “Estamos muito preocupados com o recrudescimento e a proliferação de grupos terroristas em determinados pontos do nosso Planeta e de África em particular”, ressaltou.</p><p>O Presidente da República afirmou que a Organização das Nações Unidas está a revelar-se “impotente” para ajudar a impor a ordem e fazer face aos excessos das grandes potências. “Defendemos, firmemente, o multilateralismo, por ser o único modelo inclusivo e capaz de congregar todas as nações do nosso Planeta à volta da abordagem dos grandes temas que afligem este mundo contemporâneo em que vivemos”, acentuou.</p><p>João Lourenço salientou que Angola tem uma sensibilidade muito especial para as questões da
+guerra, da paz e da liberdade e independência dos povos, por ter passado por essa experiência e por ter vivido várias décadas em conflito.</p><p>Disse ser por essa razão que o país se coloca, sempre, ao dispor dos países em conflito, para contribuir com a sua experiência para a resolução desses problemas, muitos dos quais de grande complexidade. “Pautamos a nossa política externa na necessidade do cumprimento dos princípios de não-agressão, da boa vizinhança, da resolução pacífica dos conflitos pela via negocial, do estrito cumprimento dos princípios da Carta das Nações Unidas e do Direito Internacional”, esclareceu.</p>',
+                'date' => '2025-11-12',
+                'category_id' => 1,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-12 10:49:20',
+                'updated_at' => '2025-11-12 14:09:25',
+            ),
+            14 =>
+            array (
+                'id' => 15,
+                'image' => '908f071d9d9000e228c46528be083f33.jpg',
+                'font' => 'Assessorarte',
+                'title' => 'Bandeira de Angola brilha no edifício mais alto de Adis Abeba',
+                'slug' => 'bandeira-de-angola-brilha-no-edificio-mais-alto-de-adis-abeba',
+                'subtitle' => 'A bandeira de Angola esteve em destaque no edifício mais alto de Adis Abeba, conhecido por CBE Tower, por ocasião do 50.° aniversário da Independência Nacional.',
+                'detach' => 'destaque',
+                'status' => 'publicado',
+                'description' => '<p>O edifício é a sede da Commercial Bank of Ethiopia, com 209 metros de altura e 52 andares, soube o JA Online de fonte oficial.</p>',
+                'date' => '2025-11-12',
+                'category_id' => 5,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-12 10:52:27',
+                'updated_at' => '2025-11-12 14:10:29',
+            ),
+            15 =>
+            array (
+                'id' => 16,
+                'image' => 'f6f7f0bb3e1be253cd086e735d3f0e52.jpg',
+                'font' => 'JA Online',
+                'title' => 'Festa dos 50 anos da Independência Nacional termina com corte de bolo',
+                'slug' => 'festa-dos-50-anos-da-independencia-nacional-termina-com-corte-de-bolo',
+                'subtitle' => 'Depois do acto central alusivo aos 50 anos da Independência Nacional, que decorreu, hoje, na Praça da República, em Luanda, a festa terminou com o corte do bolo pelo Presidente da República, João Lourenço.',
+                'detach' => 'normal',
+                'status' => 'arquivado',
+                'description' => '<p>A jornada, que reuniu delegações estrangeiras e cerca de dez mil convidados nacionais, foi marcada, igualmente, pela utilização do Salão Protocolar da Presidência da República.</p><p>&nbsp;</p><figure class="image"><img style="aspect-ratio:1280/770;" src="http://127.0.0.1:8000/storage/news/1762945313_bolo.jpeg" width="1280" height="770"></figure><p>&nbsp;</p><p>O referido espaço foi, também, o lugar onde as as demais delegações em representação de países amigos e convidados nacionais almoçaram esta terça-feira.</p><p>A inauguração do Salão Protocolar da Presidência da República aconteceu, segunda-feira, na Nova Marginal de Luanda.</p>',
+                'date' => '2025-11-12',
+                'category_id' => 1,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-12 11:02:41',
+                'updated_at' => '2025-11-12 11:02:41',
+            ),
+            16 =>
+            array (
+                'id' => 17,
+                'image' => '94f157fa9b79b3009e8d1afe29dceaa4.jpg',
+                'font' => 'Teresa Cabari | Jornalista',
+                'title' => 'Delegações deixam Angola após celebração do Dia da Independência',
+                'slug' => 'delegacoes-deixam-angola-apos-celebracao-do-dia-da-independencia',
+                'subtitle' => 'Várias delegações deixaram, hoje, Angola e estão de regresso aos países de origem, após a celebração do Dia da Independência, que decorreu na Praça da República, em Luanda.',
+                'detach' => 'normal',
+                'status' => 'arquivado',
+            'description' => '<p>Após o encerramento do acto central, a Presidente da Índia, que se encontrava em Luanda desde o último sábado, despediu-se de Angola e regressou a casa.</p><figure class="image"><img style="aspect-ratio:1600/900;" src="http://127.0.0.1:8000/storage/news/1762945672_download (8).jpeg" width="1600" height="900"></figure><p>&nbsp;</p><figure class="image"><img style="aspect-ratio:1600/900;"
+src="http://127.0.0.1:8000/storage/news/1762945715_download (9).jpeg" width="1600" height="900"></figure><p>&nbsp;</p><p>Por sua vez, os homólogos do Zimbabwe, Emmerson Mnangagwa, Namíbia, Nandi Netumbo Nandi-Ndaitwah, Comores, Azali Assoumani, Portugal, Marcelo Rebelo de Sousa, e
+demais delegações fizeram o mesmo.</p><p>&nbsp;</p><figure class="image"><img style="aspect-ratio:1280/720;" src="http://127.0.0.1:8000/storage/news/1762945775_download (10).jpeg" width="1280" height="720"></figure><p>&nbsp;</p><figure class="image"><img style="aspect-ratio:1600/900;" src="http://127.0.0.1:8000/storage/news/1762945941_download (16).jpeg" width="1600" height="900"></figure><figure class="image"><img style="aspect-ratio:1280/720;" src="http://127.0.0.1:8000/storage/news/1762945942_download (15).jpeg" width="1280" height="720"></figure><figure
+class="image"><img style="aspect-ratio:1280/720;" src="http://127.0.0.1:8000/storage/news/1762945943_download (14).jpeg" width="1280" height="720"></figure><figure class="image"><img style="aspect-ratio:1280/960;" src="http://127.0.0.1:8000/storage/news/1762945944_download (13).jpeg" width="1280" height="960"></figure><figure class="image"><img style="aspect-ratio:1280/720;" src="http://127.0.0.1:8000/storage/news/1762945945_download (12).jpeg" width="1280" height="720"></figure><figure class="image"><img style="aspect-ratio:1280/720;" src="http://127.0.0.1:8000/storage/news/1762945942_download (11).jpeg" width="1280" height="720"></figure><p>&nbsp;</p><p>As delegações presidenciais e de Chefes de Estados chegaram ao país, na segunda-feira, e prestigiaram o acto central com a sua presença que "reforça os laços que nos unem há décadas", conforme afirmou o Presidente da República, João Lourenço, enquanto discursava à nação.</p>',
+                'date' => '2025-11-12',
+                'category_id' => 1,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-12 11:15:13',
+                'updated_at' => '2025-11-12 11:15:13',
+            ),
+            17 =>
+            array (
+                'id' => 18,
+                'image' => '1c2455261136ef52cb161c4e51ebd6a5.jpg',
+                'font' => 'Assessorarte',
+                'title' => 'TAAG recebe terceiro Boeing 787 Dreamliner',
+                'slug' => 'taag-recebe-terceiro-boeing-787-dreamliner',
+            'subtitle' => 'A Transportadora Aérea de Angola (TAAG) recebeu, terça-feira, em Luanda, no Aeroporto Internacional Dr. António Agostinho Neto (AIAAN), a terceira aeronave Boeing 787 Dreamliner.',
+                'detach' => 'normal',
+                'status' => 'publicado',
+                'description' => '<p>A nova aeronave é o primeiro equipamento do modelo 787-10 a integrar a frota da TAAG. De acordo com o comunicado que o Jornal de Angola teve acesso, a incorporação da nova aeronave, em regime de leasing, reflecte o ambicioso processo de modernização e renovação da frota, um factor crítico de sucesso na jornada de transformação das Linhas Aéreas de Angola.&nbsp;</p><p>O comunicado adianta que esta aeronave com a matrícula D2-TES, com capacidade para 367 passageiros, 24 em classe executiva e 343 em classe económica.</p><p>Com esta aquisição, a aeronave junta-se aos modelos Boeing 787-9 e Boeing 787-10 incorporados pela TAAG durante este ano. O Boeing 787-10 representa a versão mais moderna e avançada da família Dreamliner, para além de possuir maior capacidade de transporte de passageiros e carga. A
+mesma garante também níveis optimizados de eficiência de combustível.</p><p>Com aquisição do modelo 787 Dreamliner, a TAAG demonstra o seu compromisso com a sustentabilidade ambiental, através de uma significativa redução nas emissões de gases nocivos para a atmosfera.</p><p>Esta aeronave de última geração não só reforçará a conectividade para os destinos de longo-curso existentes, como também dará suporte à prospecção
+de novas rotas, conforme previsto no Plano Estratégico 2024- 2029 da TAAG.&nbsp;</p><p>A nota indica que a aeronave 787 Dreamliner destaque-se pela sua recepção e ter a fuselagem o selo dos 50 anos da Independência de Angola, por ter pisado o solo angolano, na data da festa nacional.</p><p>Com este novo equipamento, a TAAG reafirma o seu compromisso com a excelência operacional, melhoria da experiência do passageiro e reforço da conectividade a uma escala global.</p><p><br>&nbsp;</p>',
+                'date' => '2025-11-12',
+                'category_id' => 4,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-12 11:19:09',
+                'updated_at' => '2025-11-12 14:13:36',
+            ),
+            18 =>
+            array (
+                'id' => 19,
+                'image' => '268dea22a581fd1a80e367113dbbe627.jpg',
+                'font' => 'Assessorarte',
+                'title' => 'Angola demonstra força e unidade nacional diante da Selecção da Argentina',
+                'slug' => 'angola-demonstra-forca-e-unidade-nacional-diante-da-seleccao-da-argentina',
+                'subtitle' => 'O Presidente da República, João Lourenço, considerou, este sábado, que Angola demonstrou força, resiliência, orgulho e unidade nacional diante da Selecção da Argentina, campeã mundial, que carrega como marca o melhor do mundo, Lionel Messi.',
+                'detach' => 'destaque',
+                'status' => 'publicado',
+            'description' => '<p>Numa mensagem publicada na sua conta oficial do Facebook, o Chefe de Estado sublinhou que, desta forma, no âmbito das festividades dos 50 anos, a Nação angolana mostrou ao mundo as suas potencialidades e a forma como celebra a sua cultura, o desporto e recebe os seus visitantes.</p><p>"Um agradecimento especial à Selecção da Argentina que não hesitou em juntar-se à nossa festa. O Desporto une paixões, aproxima povos, firma alianças e celebra a vida e a humanidade. Estamos juntos", escreveu João Lourenço.</p><figure class="image"><img style="aspect-ratio:1037/1600;" src="http://127.0.0.1:8000/storage/news/1763229817_download (1).jpeg" width="1037" height="1600"></figure>',
+                'date' => '2025-11-15',
+                'category_id' => 2,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-15 18:03:49',
+                'updated_at' => '2025-11-15 18:23:57',
+            ),
+            19 =>
+            array (
+                'id' => 20,
+                'image' => '82c32bc68226d8038842bd700bf99a12.jpg',
+                'font' => 'Assessorarte',
+                'title' => 'Palancas Negras dão trabalho à Argentina em dia de tolerância',
+                'slug' => 'palancas-negras-dao-trabalho-a-argentina-em-dia-de-tolerancia',
+                'subtitle' => 'Em dia de tolerância, na província de Luanda, as Palancas Negras deram trabalho aos Campeões do Mundo, Argentina, que se tiveram de aplicar para ganhar, por 0-2, no 11 de Novembro, com golos de Lautaro e Messi.',
+                'detach' => 'normal',
+                'status' => 'publicado',
+            'description' => '<p>Na última sexta-feira, a formação albiceleste teve uma pequena demonstração do carinho e do calor dos adeptos angolanos o que levou Lionel Scaloni a dizer na antevisão da partida com a Selecção Nacional de Honras que o sentimento vivido no seio do grupo era de satisfação.</p><p>O respeito pelo conjunto às ordens de Patrice Beaumelle também ficou patente, afinal de contas o técnico argentino foi o primeiro a destacar o valor das Palancas Negras e o talento dos múltiplos jogadores que actuam em diferentes campeonatos europeus.</p><p>A festa dos milhares que acorreram ao estádio foi audível e o nome de Lionel Messi foi o mais aplaudido e o mais ovacionado do dia.</p><p>Perante as críticas à realização do encontro, houve quem mostrasse o descontentamento a partir das bancadas, mas a festa da Dipanda e a fraternidade entre angolanos, argentinos e outros aficcionados da bola falou mais alto.</p><figure class="image"><img style="aspect-ratio:1600/1066;" src="http://127.0.0.1:8000/storage/news/1763230012_image.jpeg" width="1600" height="1066"></figure><p><strong>Agostinho Narciso| Edições Novembro</strong></p><figure class="image"><img style="aspect-ratio:1600/1066;" src="http://127.0.0.1:8000/storage/news/1763230011_image.jpeg" width="1600" height="1066"></figure><p><strong>Agostinho Narciso| Edições Novembro</strong></p><p>Quanto aos protagonistas no relvado, Angola teve razões para se orgulhar depois de revelar um maior entrosamento, transições rápidas, solidariedade e uma actuação física na primeira parte com Maestro, Rui Modesto, Zito e Tó Carneiro a darem indicações muito positivas.</p><p>Ao minuto 19, Lionel Messi quase abriu o marcador, mas Hugo Marques parou o remate.</p><p>Aos 37 minutos, Tó Carneiro visou a baliza de Gerónimo Rulli, mas foi por cima da barra.</p><p>Ainda antes do intervalo, Messi descobriu Lautaro Martinez para o golo inaugural aos 43 minutos.</p><figure class="image"><img style="aspect-ratio:1600/1066;" src="http://127.0.0.1:8000/storage/news/1763230011_image.jpeg" width="1600" height="1066"></figure><p><strong>Agostinho Narciso| Edições Novembro</strong></p><p>O público queria mais e gritava pelo 10 da albiceleste que se recriava com bola quando tinha espaço.</p><p>Aos 65 minutos, um choque aparatoso entre Thiago Almada e um jogador angolano obrigou a entrada da equipa médica.</p><p>Aos 70 minutos, teve mesmo de ser substituído por lesão para entrada de Emiliano Buendía.</p><p>Porém, foi preciso esperar até aos 82 minutos para que por fim
+Lionel Messi introduzisse a bola no fundo das redes e em uníssono os angolanos gritassem golo como se fosse a sua Selecção a marcar.</p><p>A
+festa terminou, mas não sem Patrice Beaumelle ter lançado Manuel Benson, Mabululu, Ary Papel, Show, Neblú, Núrio Fortuna e do lado argentino
+estreias para Kevin Mac Allister (irmão de Alexis), Gianluca Prestianni, Joaquin Panichelli, e Maximo Perrone, além de mais alguns minutos para Flaco López.</p><p>O balanço da partida foi positivo para ambas equipas, numa altura em que os pupilos de Lionel Scaloni fizeram o último
+desafio do ano enquanto Angola fez um ensaio antes do Campeonato Africano das Nações no Reino de Marrocos.</p><p>Se tivesse de atribuir o prémio de melhor jogador da partida, a distinção teria de ir para Messi por ter feito um golo e uma assistência ou para Lautaro Martinez que também fez um golo e uma assistência.</p>',
+                'date' => '2025-11-15',
+                'category_id' => 2,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-15 18:07:17',
+                'updated_at' => '2025-11-15 18:23:29',
+            ),
+            20 =>
+            array (
+                'id' => 21,
+                'image' => '43fd5ef21e0b75c1d133daeda642d9fb.jpg',
+                'font' => 'Assessorarte',
+                'title' => 'Lionel Scaloni: "Não teria problema algum de jogar novamente com Angola"',
+                'slug' => 'lionel-scaloni-nao-teria-problema-algum-de-jogar-novamente-com-angola',
+                'subtitle' => 'O técnico da Argentina, Lionel Scaloni, elogiou, hoje, o bom desempenho da Selecção Nacional de Honras e assegurou que "não teria problema algum de jogar novamente com Angola", embora saiba que não depende de si o agendamento desse duelo.',
+                'detach' => 'normal',
+                'status' => 'publicado',
+                'description' => '<p>"Aprendemos sempre quando jogamos um jogo contra adversários que não conhecemos tão bem e tão fortes fisicamente como Angola", explicou Scaloni à imprensa, citado pela Tyc Sports.</p><p>O seleccionador da albiceleste disse, igualmente, que foi um bom teste porque a Selecção Nacional de Honras tem jogadores rápidos.</p><p>"Creio que estivemos à altura do jogo, pese embora que em alguns momentos podíamos ter feito melhor", acrescentou.</p><p>Por outro lado, frisou, também, que "tentámos disputar o encontro com as nossas armas", mas foi um duelo difícil como antecipou.</p><p>Por último, o timoneiro dos Campeões do Mundo agradeceu, ainda, pelo apoio do povo angolano que torce pela Argentina e pela recepção calorosa com que foram recebidos no país.</p><p>&nbsp;</p>',
+                'date' => '2025-11-15',
+                'category_id' => 2,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-15 18:13:49',
+                'updated_at' => '2025-11-15 18:22:44',
+            ),
+            21 =>
+            array (
+                'id' => 22,
+                'image' => '7843ef52fecc4e1734bc25c88a5b05f6.jpg',
+                'font' => 'Assessorarte',
+                'title' => 'Detida jovem acusada de sequestrar filho da amiga',
+                'slug' => 'detida-jovem-acusada-de-sequestrar-filho-da-amiga',
+            'subtitle' => 'O Serviço de Investigação Criminal (SIC) deteve, uma jovem, de 29 anos, acusada de ter sequestrado um menor de dois meses de idade, no município da Camama, em Luanda.',
+                'detach' => 'normal',
+                'status' => 'publicado',
+                'description' => '<p>De acordo com uma nota, consultada, hoje, pelo JA Online, o crime ocorreu quando acusada entrou na casa
+da vítima que se encontrava a dormir com a sua progenitora em companhia da sua irmã, tirando o recém-nascido e levando consigo.</p><p>Na sequência, após ter constatado o desaparecimento do bebé, a progenitora acordou a irmã, que afirmou ter visto uma pessoa trajada de preto sair do quarto em direcção ao quintal, carregando algo ao colo.</p><p>‎</p><p>‎A testemunha tentou seguir a suspeita, porém sem sucesso, devido a ra
+pidez com que esta se deslocou, alcançando rapidamente a via pública. Já na rua, algumas pessoas relataram ter visto uma mulher com as mesmas características, vestida de preto a transportar uma criança, que posteriormente se pôs a correr em direcção a uma zona escura.</p><p>‎</p><p
+>‎Na sequência da denúncia, seis dias depois, o SIC localizou a bebé e a suposta sequestradora no&nbsp;interior de uma residência no bairro C
+alemba 2, município do Kilamba Kiaxi. Durante a operação, foi possível resgatar o recém-nascido em segurança, tendo sido imediatamente restituído à sua progenitora.</p><p>‎</p><p>‎Segundo as investigações, a cidadã perdeu recentemente, a gravidez e, temendo a reacção do marido que
+regressava de viagem, decidiu raptar o filho da amiga para apresentá-lo como se fosse seu, numa tentativa de manter o relacionamento conjugal.</p>',
+                'date' => '2025-11-15',
+                'category_id' => 5,
+                'deleted_at' => NULL,
+                'created_at' => '2025-11-15 18:18:22',
+                'updated_at' => '2025-11-15 18:22:02',
             ),
         ));
     }
