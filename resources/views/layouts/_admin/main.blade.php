@@ -135,12 +135,16 @@
     <script src="{{ url('assets/js/analytics-init.min.js') }}"></script>
     {{-- <script src="{{ url('assets/js/leads-init.min.js') }}"></script>
     <script src="{{ url('assets/js/proposal-init.min.js') }}"></script> --}}
-    <script src="assets/js/dashboard-init.min.js"></script>
+    <script src="{{ url('assets/js/dashboard-init.min.js') }}"></script>
+
     <!--! END: Apps Init !-->
     <!--! BEGIN: Theme Customizer  !-->
     <script src="{{ url('assets/js/widgets-charts-init.min.js') }}"></script>
     <script src="{{ url('assets/js/theme-customizer-init.min.js') }}"></script>
     <!--! END: Theme Customizer !-->
+
+    {{-- script do modal do relatorio --}}
+    <script src="{{ url('assets/js/modal-relatorio.js') }}"></script>
 
 </body>
 

@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\dashController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Admin\AlertsController;
 use App\Http\Controllers\Admin\ActivityLogController;
+use App\Http\Controllers\Admin\RelatorioController;
 
 /* end admin controllers */
 
@@ -102,6 +103,10 @@ Route::group([
         Route::resource('tags', TagController::class);
         Route::post('news/upload-image', [NewsController::class, 'uploadImage'])->name('news.uploadImage');
     });
+
+    /* Gerar Relatorio */
+    Route::get('relatorio', [RelatorioController::class, 'noticia'])->name('relatorio.noticia');
+
 
     /* comments routes */
     Route::prefix('admin/comments')->name('admin.')->group(function () {

@@ -41,16 +41,6 @@ class UserTableSeeder extends Seeder
                 'role' => 'jornalista',
                 'remember_token' => NULL,
             ),
-            3 =>
-            array (
-                'id' => 4,
-                'name' => 'Assinante',
-                'email' => 'admin@Assinante.com',
-                'email_verified_at' => NULL,
-                'password' => Hash::make('admin123'),
-                'role' => 'assinante',
-                'remember_token' => NULL,
-            ),
         ));
     }
 }
