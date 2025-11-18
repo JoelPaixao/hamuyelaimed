@@ -76,15 +76,15 @@
                             </div>
                         </div> --}}
                         <div class="dropdown">
-                            <a class="btn btn-icon btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 12"
+                            {{-- <a class="btn btn-icon btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 12"
                                 data-bs-auto-close="outside">
                                 <i class="feather-paperclip"></i>
-                            </a>
+                            </a> --}}
                             <div class="dropdown-menu dropdown-menu-end">
-                                <a href="javascript:void(0);" class="dropdown-item">
+                                {{-- <a href="javascript:void(0);" class="dropdown-item">
                                     <i class="bi bi-filetype-pdf me-3"></i>
                                     <span>PDF</span>
-                                </a>
+                                </a> --}}
                                 {{-- <a href="javascript:void(0);" class="dropdown-item">
                                     <i class="bi bi-filetype-csv me-3"></i>
                                     <span>CSV</span>
@@ -231,7 +231,7 @@
                                                         </div>
                                                     </a>
                                                 </td>
-                                                <td class="fw-bold text-dark">{{ $tag->description }}</td>
+                                                <td class="fw-bold text-dark">{{ $tag->description ?? 'Sem nenhuma descrição' }}</td>
                                                 <td>
                                                     <div class="hstack gap-2 justify-content-end">
                                                         <a class="avatar-text avatar-md"

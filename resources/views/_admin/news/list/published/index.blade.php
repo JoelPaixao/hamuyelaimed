@@ -89,7 +89,7 @@
                                 <i class="feather-paperclip"></i>
                             </a>
                             <div class="dropdown-menu dropdown-menu-end">
-                                <a href="javascript:void(0);" class="dropdown-item">
+                                <a href="{{ route('relatorio.noticia') }}" class="dropdown-item">
                                     <i class="bi bi-filetype-pdf me-3"></i>
                                     <span>PDF</span>
                                 </a>
