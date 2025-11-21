@@ -133,8 +133,8 @@
     <!--! BEGIN: Apps Init  !-->
     <script src="{{ url('assets/js/common-init.min.js') }}"></script>
     <script src="{{ url('assets/js/analytics-init.min.js') }}"></script>
-    {{-- <script src="{{ url('assets/js/leads-init.min.js') }}"></script>
-    <script src="{{ url('assets/js/proposal-init.min.js') }}"></script> --}}
+    {{-- <script src="{{ url('assets/js/leads-init.min.js') }}"></script>--}}
+    <script src="{{ url('assets/js/proposal-init.min.js') }}"></script>
     <script src="{{ url('assets/js/dashboard-init.min.js') }}"></script>
 
     <!--! END: Apps Init !-->
