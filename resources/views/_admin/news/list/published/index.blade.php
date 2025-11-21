@@ -30,90 +30,16 @@
                         </a>
                     </div>
                     <div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
-                        {{-- <a href="javascript:void(0);" class="btn btn-icon btn-light-brand" data-bs-toggle="collapse"
-                            data-bs-target="#collapseOne">
-                            <i class="feather-bar-chart"></i>
-                        </a> --}}
-                        {{-- <div class="dropdown">
-                            <a class="btn btn-icon btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 12"
-                                data-bs-auto-close="outside">
-                                <i class="feather-filter"></i>
-                            </a>
-                            <div class="dropdown-menu dropdown-menu-end">
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="feather-eye me-3"></i>
-                                    <span>All</span>
-                                </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="feather-send me-3"></i>
-                                    <span>Sent</span>
-                                </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="feather-book-open me-3"></i>
-                                    <span>Open</span>
-                                </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="feather-archive me-3"></i>
-                                    <span>Draft</span>
-                                </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="feather-bell me-3"></i>
-                                    <span>Revised</span>
-                                </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="feather-shield-off me-3"></i>
-                                    <span>Declined</span>
-                                </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="feather-check me-3"></i>
-                                    <span>Accepted</span>
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="feather-briefcase me-3"></i>
-                                    <span>Leads</span>
-                                </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="feather-wifi-off me-3"></i>
-                                    <span>Expired</span>
-                                </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="feather-users me-3"></i>
-                                    <span>Customers</span>
-                                </a>
-                            </div>
-                        </div> --}}
                         <div class="dropdown">
                             <a class="btn btn-icon btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 12"
                                 data-bs-auto-close="outside">
                                 <i class="feather-paperclip"></i>
                             </a>
                             <div class="dropdown-menu dropdown-menu-end">
-                                <a href="{{ route('relatorio.noticia') }}" class="dropdown-item">
+                                <a href="{{ route('form.reports') }}" class="dropdown-item">
                                     <i class="bi bi-filetype-pdf me-3"></i>
                                     <span>PDF</span>
                                 </a>
-                                {{-- <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="bi bi-filetype-csv me-3"></i>
-                                    <span>CSV</span>
-                                </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="bi bi-filetype-xml me-3"></i>
-                                    <span>XML</span>
-                                </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="bi bi-filetype-txt me-3"></i>
-                                    <span>Text</span>
-                                </a>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="bi bi-filetype-exe me-3"></i>
-                                    <span>Excel</span>
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                <a href="javascript:void(0);" class="dropdown-item">
-                                    <i class="bi bi-printer me-3"></i>
-                                    <span>Print</span>
-                                </a> --}}
                             </div>
                         </div>
                         <a href="{{ route('admin.news.create') }}" class="btn btn-danger">

@@ -1,62 +1,48 @@
-<!-- Modal Filtros de Relatório -->
-<div class="modal fade" id="modalRelatorio" tabindex="-1">
-    <div class="modal-dialog">
-        <form action="{{ route('relatorio.noticia') }}" method="GET" target="_blank" class="modal-content">
+@extends('layouts._admin.main')
 
-            <div class="modal-header">
-                <h5 class="modal-title">Gerar Relatório de Notícias</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-
-            <div class="modal-body">
-
-                <!-- Tipo de Relatório -->
-                <label class="form-label">Tipo de Relatório</label>
-                <select name="tipo" id="tipoRelatorio" class="form-select" required>
-                    <option value="">-- selecione --</option>
-                    <option value="category_id">Por Categoria</option>
-                    <option value="status">Por Status</option>
-                    <option value="detach">Por Destaque</option>
-                </select>
-
-                <!-- Filtro por Categoria -->
-                {{-- <div class="mt-3 d-none" id="divCategoria">
-                    <label class="form-label">Categoria</label>
-                    <select name="category_id" class="form-select">
-                        @foreach ($categorias as $categoria)
-                            <option value="{{ $categoria->id }}">{{ $categoria->name }}</option>
-                        @endforeach
-                    </select>
-                </div> --}}
-
-                <!-- Filtro por Status -->
-                <div class="mt-3 d-none" id="divStatus">
-                    <label class="form-label">Status</label>
-                    <select name="status" class="form-select">
-                        <option value="rascunho">Rascunho</option>
-                        <option value="publicado">Publicado</option>
-                        <option value="arquivado">Arquivado</option>
-                    </select>
+@section('content')
+    <div class="nxl-content">
+        <div class="main-content">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card stretch stretch-full">
+                        <div class="card-body lead-status">
+                            <div class="mb-5 d-flex align-items-center justify-content-between">
+                                <h5 class="fw-bold mb-0 me-4">
+                                    <span class="d-block mb-2">Lead Status :</span>
+                                    <span class="fs-12 fw-normal text-muted text-truncate-1-line">Typically refers to adding
+                                        a
+                                        new
+                                        potential customer or sales prospect</span>
+                                </h5>
+                                <a href="javascript:void(0);" class="btn btn-sm btn-light-brand">Create Invoice</a>
+                            </div>
+                            <form action="{{ route('relatorio.noticia') }}" method="GET">
+                                <div class="row">
+                                    <div class="col-lg-4 mb-4">
+                                        <label class="form-label" for="form_reports">Estado da Notícia</label>
+                                        <select class="form-control" name="form_reports" id="form_reports">
+                                            <option value="">--- Seleciona o Tipo de Relatório ---</option>
+                                            <option value="todas">Toda Notícia</option>
+                                            <option value="publicado" data-bg="bg-success">Notícias Publicadas</option>
+                                            <option value="arquivado" data-bg="bg-secondary">Notícias Arquivadas</option>
+                                            <option value="rascunho" data-bg="bg-primary">Notícias em Rascunho</option>
+                                            <option value="premium" data-bg="bg-warning">Notícias Premium</option>
+                                            <option value="destaque" data-bg="bg-warning">Notícias em Destaques</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                {{-- Botão de Enviar --}}
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-danger"> Gerar Relatório
+                                        {{-- <i class="feather-save ms-2"></i> --}}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
                 </div>
-
-                <!-- Filtro por Destaque -->
-                <div class="mt-3 d-none" id="divDetach">
-                    <label class="form-label">Destaque</label>
-                    <select name="detach" class="form-select">
-                        <option value="normal">Normal</option>
-                        <option value="destaque">Destaque</option>
-                        <option value="premium">Premium</option>
-                    </select>
-                </div>
-
             </div>
-
-            <div class="modal-footer">
-                <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-filetype-pdf me-1"></i> Gerar PDF
-                </button>
-            </div>
-
-        </form>
+        </div>
     </div>
-</div>
+@endsection
