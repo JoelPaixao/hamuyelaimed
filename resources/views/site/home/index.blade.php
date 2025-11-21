@@ -11,7 +11,7 @@
             @forelse ($newsDetach as $item)
                 <div class="th-hero-slide">
                     <div class="th-hero-bg" data-overlay="black" data-opacity="6"
-                        data-bg-src="{{ url('storage/news/' . $item->image) }}">
+                        data-bg-src="{{ url('img/news/' . $item->image) }}">
                     </div>
                     <div class="container">
                         <div class="blog-bg-style1">
@@ -51,7 +51,7 @@
                 <div class="hero-tab" data-asnavfor=".hero-slider-1">
                     @forelse ($newsDetach as $item)
                         <div class="tab-btn active img-detach">
-                            <img src="{{ asset('storage/news/' . $item->image) }}" alt="Image">
+                            <img src="{{ asset('img/news/' . $item->image) }}" alt="Image">
                         </div>
                     @empty
                         <div class="tab-btn active img-detach">
@@ -93,7 +93,7 @@
                     <div class="col-sm-6 col-lg-4 col-xl-3 dark-theme {{ $key == 0 ? 'active' : '' }}">
                         <div class="blog-style3">
                             <div class="blog-img img-card">
-                                <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
+                                <img src="{{ asset('img/news/' . $item->image) }}" alt="blog image">
                             </div>
                             <div class="blog-content">
                                 @foreach ($categories as $category)
@@ -154,7 +154,7 @@
                             <div class="col-xl-12 col-sm-6" {{ $key == 0 ? 'active' : '' }}>
                                 <div class="blog-style1">
                                     <div class="blog-img img-today">
-                                        <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
+                                        <img src="{{ asset('img/news/' . $item->image) }}" alt="blog image">
                                         @foreach ($categories as $category)
                                             @if ($category->id == $item->category_id)
                                                 <a data-theme-color="#6234AC" href="#" class="category">
@@ -191,7 +191,7 @@
                         @if ($today1)
                             <div class="blog-style3">
                                 <div class="blog-img img-big1">
-                                    <img src="{{ asset('storage/news/' . $today1->image) }}" alt="blog image">
+                                    <img src="{{ asset('img/news/' . $today1->image) }}" alt="blog image">
                                 </div>
                                 <div class="blog-content">
                                     @foreach ($categories as $category)
@@ -274,7 +274,7 @@
                     <div class="col-xl-4 col-md-6 filter-item cat1">
                         <div class="blog-style3 dark-theme">
                             <div class="blog-img img-general">
-                                <img src="{{ asset('storage/news/' . $today1->image) }}" alt="blog image">
+                                <img src="{{ asset('img/news/' . $today1->image) }}" alt="blog image">
                             </div>
                             <div class="blog-content">
                                 @foreach ($categories as $category)
@@ -306,7 +306,7 @@
                     <div class="col-xl-4 col-md-6 filter-item cat1">
                         <div class="blog-style2">
                             <div class="blog-img img-big img-allnews">
-                                <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
+                                <img src="{{ asset('img/news/' . $item->image) }}" alt="blog image">
                             </div>
                             <div class="blog-content">
                                 @foreach ($categories as $category)
@@ -336,7 +336,7 @@
                     <div class="col-xl-4 col-md-6 filter-item cat2">
                         <div class="blog-style2">
                             <div class="blog-img img-big img-allnews">
-                                <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
+                                <img src="{{ asset('img/news/' . $item->image) }}" alt="blog image">
                             </div>
                             <div class="blog-content">
                                 @foreach ($categories as $category)
@@ -366,7 +366,7 @@
                     <div class="col-xl-4 col-md-6 filter-item cat3">
                         <div class="blog-style2">
                             <div class="blog-img img-big img-allnews">
-                                <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
+                                <img src="{{ asset('img/news/' . $item->image) }}" alt="blog image">
                             </div>
                             <div class="blog-content">
                                 @foreach ($categories as $category)
@@ -407,7 +407,7 @@
                             <div class="dark-theme img-overlay2 space-40">
                                 <div class="blog-style3">
                                     <div class="blog-img img-tech1">
-                                        <img src="{{ asset('storage/news/' . $newsTech1->image) }}"
+                                        <img src="{{ asset('img/news/' . $newsTech1->image) }}"
                                             alt="{{ $newsTech1->title }}">
                                     </div>
                                     <div class="blog-content">
@@ -449,7 +449,7 @@
                             <div class="col-md-6">
                                 <div class="blog-style2">
                                     <div class="blog-img img-tech">
-                                        <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
+                                        <img src="{{ asset('img/news/' . $item->image) }}" alt="blog image">
                                     </div>
                                     <div class="blog-content">
                                         @foreach ($categories as $category)
@@ -499,7 +499,7 @@
                             <div class="mb-4">
                                 <div class="blog-style4">
                                     <div class="blog-img w-270">
-                                        <img src="{{ url('storage/news/' . $item->image) }}" alt="blog image">
+                                        <img src="{{ url('img/news/' . $item->image) }}" alt="blog image">
                                     </div>
                                     <div class="blog-content">
                                         @foreach ($categories as $category)
@@ -561,7 +561,7 @@
                                     <div class="col-xl-12 col-md-6">
                                         <div class="blog-style2">
                                             <div class="blog-img img-society">
-                                                <img src="{{ asset('storage/news/' . $item->image) }}" alt="blog image">
+                                                <img src="{{ asset('img/news/' . $item->image) }}" alt="blog image">
                                             </div>
                                             <div class="blog-content">
                                                 @foreach ($categories as $category)

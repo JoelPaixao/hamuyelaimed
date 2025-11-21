@@ -14,7 +14,7 @@
             <div class="popup-subscribe ">
                 @if ($subscription)
                     <div class="box-img img-sub">
-                        <img src="{{ asset('storage/news/' . $subscription->image) }}" alt="Image">
+                        <img src="{{ asset('img/news/' . $subscription->image) }}" alt="Image">
                     </div>
                 @else
                     <div class="box-img img-sub">

@@ -5,7 +5,7 @@
             <div class="recent-post">
                 <div class="media-img img-footer">
                     <a href="{{ route('site.newsView', ['news' => $recents->slug]) }}"><img
-                            src="{{ asset('storage/news/' . $recents->image) }}" alt="Blog Image" /></a>
+                            src="{{ asset('img/news/' . $recents->image) }}" alt="Blog Image" /></a>
                 </div>
                 <div class="media-body">
                     <h4 class="post-title">

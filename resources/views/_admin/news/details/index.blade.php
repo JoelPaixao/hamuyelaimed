@@ -76,8 +76,8 @@
             </div>
 
             <div class="news-image-container">
-                <a href="{{ asset('storage/news/' . $news->image) }}">
-                    <img src="{{ asset('storage/news/' . $news->image) }}" alt="{{ $news->title }}"
+                <a href="{{ asset('img/news/' . $news->image) }}">
+                    <img src="{{ asset('img/news/' . $news->image) }}" alt="{{ $news->title }}"
                         class="news-image rounded shadow/">
                 </a>
 
