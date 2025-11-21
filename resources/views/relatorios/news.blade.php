@@ -95,7 +95,7 @@
     <header>
         <img src="{{ public_path('site/assets/img/logoNgolaLong.png') }}" alt="Logo">
         <div style="font-size:16px; font-weight: bold;">
-            RELATÓRIO DE NOTÍCIAS
+            {{ $titulo }}
         </div>
     </header>
 
@@ -113,14 +113,15 @@
                     <th>#</th>
                     <th>Título / Subtítulo</th>
                     <th>Categoria</th>
-                    <th>Tipo</th>
-                    <th>Status</th>
+                    <th>Tipo de Notícia</th>
+                    <th>Estado da Notícia</th>
                     <th>Publicação</th>
                 </tr>
             </thead>
 
             <tbody>
-                @foreach ($noticias as $item)
+
+                @forelse ($reports as $item)
                     <tr>
                         <td>{{ $item->id }}</td>
 
@@ -137,7 +138,12 @@
 
                         <td>{{ \Carbon\Carbon::parse($item->date)->format('d/m/Y') }}</td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="8" style="text-align:center;">Nenhuma Notícia encontrada de momento.</td>
+                    </tr>
+                @endforelse
+
             </tbody>
         </table>
 

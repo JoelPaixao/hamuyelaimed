@@ -105,6 +105,7 @@ Route::group([
     });
 
     /* Gerar Relatorio */
+    Route::get('formulario/relatorio', [RelatorioController::class, 'formReports'])->name('form.reports');
     Route::get('relatorio', [RelatorioController::class, 'noticia'])->name('relatorio.noticia');
 
 
