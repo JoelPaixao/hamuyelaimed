@@ -17,12 +17,6 @@ class HomeController extends Controller
         /* Noticia da Categoria Politica com mais destaques */
         $response['newsDetach'] = News::where('status', 'publicado')
             ->whereIn('detach', ['destaque','premium']) // apenas notícias destaque
-            ->whereHas('category', function ($query) {
-                $query->whereIn('name', [
-                    'Politica',
-                    'Politicas'
-                ]);
-            })
             ->orderByDesc('id') // pega a mais recente
             ->take(6)
             ->get();
