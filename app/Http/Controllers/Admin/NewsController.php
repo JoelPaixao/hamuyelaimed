@@ -96,7 +96,7 @@ class NewsController extends Controller
             $image = $request->file('image');
             $extension = $image->extension();
             $imageName = md5($image->getClientOriginalName() . strtotime('now')) . '.' . $extension;
-            $image->storeAs('public/news', $imageName);
+            $image->move(public_path('img/news'), $imageName);
             $data['image'] = $imageName;
         }
 
@@ -231,14 +231,14 @@ class NewsController extends Controller
         // Processar imagem se for enviada
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
             // Remover imagem antiga se existir
-            if ($news->image && file_exists(public_path('storage/news/' . $news->image))) {
-                unlink(public_path('storage/news/' . $news->image));
+            if ($news->image && file_exists(public_path('img/news/' . $news->image))) {
+                unlink(public_path('img/news/' . $news->image));
             }
 
             $image = $request->file('image');
             $extension = $image->extension();
             $imageName = md5($image->getClientOriginalName() . strtotime('now')) . '.' . $extension;
-            $image->storeAs('storage/news', $imageName);
+            $image->move('img/news', $imageName);
             $data['image'] = $imageName;
         }
 
@@ -379,10 +379,10 @@ class NewsController extends Controller
         $filename = time() . '_' . $file->getClientOriginalName();
 
         // Diretório onde será salvo
-        $file->move(public_path('storage/news/'), $filename);
+        $file->move(public_path('img/news/'), $filename);
 
         // URL pública da imagem
-        $url = asset('storage/news/' . $filename);
+        $url = asset('img/news/' . $filename);
 
         // Retorna a resposta no formato esperado pelo CKEditor
         return response()->json([

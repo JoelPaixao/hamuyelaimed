@@ -28,7 +28,7 @@
                         {{-- <span><i
                                 class="far fa-book-open"></i>5 Mins Read</span> --}}</div>
                     <div class="blog-img mb-40 img-view">
-                        <img src="{{ asset('/storage/news/' . $news->image) }}" alt="Blog Image" class="fixed-img">
+                        <img src="{{ asset('/img/news/' . $news->image) }}" alt="Blog Image" class="fixed-img">
                     </div>
                 </div>
                 <div class="col-xxl-9 col-lg-8">
@@ -319,7 +319,7 @@
                                 <div class="col-sm-6 col-xl-4">
                                     <div class="blog-style1">
                                         <div class="blog-img">
-                                            <img src="{{ url('storage/news/' . $related->image) }}" alt="blog image">
+                                            <img src="{{ url('img/news/' . $related->image) }}" alt="blog image">
                                             <a data-theme-color="#00D084"
                                                 href="{{ route('site.newsView', $related->slug) }}" class="category">
                                                 {{ $related->category->name }}

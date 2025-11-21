@@ -78,8 +78,8 @@
                                                         class="hstack gap-3">
                                                         <div class="avatar-image avatar-md">
                                                             @if ($news->image)
-                                                                <a href="{{ url('storage/news/' . $news->image) }}">
-                                                                    <img src="{{ url('storage/news/' . $news->image) }}"
+                                                                <a href="{{ url('img/news/' . $news->image) }}">
+                                                                    <img src="{{ url('img/news/' . $news->image) }}"
                                                                         alt="News Image" class="img-thumbnail"
                                                                         style="max-width:50px; max-height:50px;">
                                                                 </a>

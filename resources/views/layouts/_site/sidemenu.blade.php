@@ -39,7 +39,7 @@
                     <div class="recent-post">
                         <div class="media-img img-footer">
                             <a href="blog-details.html">
-                                <img src="{{ asset('storage/news/' . $dados->image) }}" alt="Blog Image">
+                                <img src="{{ asset('img/news/' . $dados->image) }}" alt="Blog Image">
                             </a>
                         </div>
                         <div class="media-body">
