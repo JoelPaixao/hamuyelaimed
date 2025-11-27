@@ -5,7 +5,7 @@
         </button>
         <div class="mobile-logo">
             <a href="/">
-                <img src="{{ url('site/assets/img/logoNgolaLong1.png') }}"alt="Assessorarte">
+                <img src="{{ url('site/assets/img/3-Photoroom.png') }}"alt="Assessorarte">
             </a>
         </div>
         <div class="th-mobile-menu">

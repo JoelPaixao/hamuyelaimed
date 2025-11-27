@@ -1,7 +1,7 @@
 @component('mail::message')
     {{-- Logo personalizada --}}
     <div style="text-align: center; margin-bottom: 20px; width: 100%; height: auto;">
-        <img src="{{ url('assets/images/logoNgolaLong1.png') }}" alt="Assessorarte" width="150">
+        <img src="{{ url('assets/images/1-Photoroom.png') }}" alt="Assessorarte" width="150">
     </div>
 
     {{-- Saudação --}}

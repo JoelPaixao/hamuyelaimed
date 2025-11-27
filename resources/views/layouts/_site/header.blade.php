@@ -5,7 +5,7 @@
                 <div class="col-lg-2 d-none d-lg-inline-block">
                     <div class="header-logo">
                         <a href="/">
-                            <img src="{{ url('site/assets/img/logoNgolaLong1.png') }}" alt="Assessorarte">
+                            <img src="{{ url('site/assets/img/1-Photoroom.png') }}" alt="Assessorarte">
                         </a>
                     </div>
                 </div>
@@ -61,12 +61,12 @@
                             </div>
                             <div class="col-auto d-lg-none d-block">
                                 <div class="header-logo">
-                                    <a href="/" >
-                                        <img class="light-img" src="{{ url('site/assets/img/logoNgolaLong1.png') }}"
+                                    <a href="/">
+                                        <img class="light-img" src="{{ url('site/assets/img/1-Photoroom.png') }}"
                                             alt="Assessorarte">
                                     </a>
                                     <a href="/" style="width: 10rem">
-                                        <img class="dark-img" src="{{ url('site/assets/img/logoNgolaLong1.png') }}"
+                                        <img class="dark-img" src="{{ url('site/assets/img/1-Photoroom.png') }}"
                                             alt="Assessorarte">
                                     </a>
                                 </div>
